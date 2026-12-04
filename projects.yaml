@@ -3008,3 +3008,9 @@ projects:
   pypi_id: vexy-mkdocs-page-import
   labels: [plugin]
   category: nav-pages
+- name: mkdocs-releasekit
+  mkdocs_plugin: releasekit
+  github_id: sahiljhawar/mkdocs-releasekit
+  pypi_id: mkdocs-releasekit
+  labels: [plugin]
+  category: git-info
