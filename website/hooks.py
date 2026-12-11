@@ -6,6 +6,11 @@ category tables, the index pages (best.md, reports.md) and search, so the sideba
 lists only the handful of overview pages. Without this, every page would carry a
 nav of ~600 links.
 
+Pages whose front matter has ``store: <path>`` show ``store/<path>`` (written by
+storefront.py) in place of their rendered Markdown. The Markdown stays plain for
+llms.txt, "Copy as Markdown" and text readers; the store HTML is the card grid,
+filters and app-style project page that readers see.
+
 Front matter can also carry ``seo_title`` (the browser and search result title,
 when it should say more than the page's heading) and ``schema`` (JSON-LD that
 describes the page's subject, added next to the theme's own).
@@ -16,6 +21,7 @@ from __future__ import annotations
 import html
 import json
 import re
+from pathlib import Path
 
 from mkdocs.structure.nav import Navigation, Section
 from mkdocs.structure.pages import Page
@@ -67,6 +73,16 @@ def on_nav(nav: Navigation, **kwargs) -> Navigation:
     for page in hidden:
         page.previous_page = page.next_page = None
     return nav
+
+
+STORE = Path(__file__).resolve().parent / "store"
+
+
+def on_page_content(html_out: str, page: Page, config, **kwargs) -> str:
+    store = page.meta.get("store")
+    if not store:
+        return html_out
+    return (STORE / store).read_text(encoding="utf-8")
 
 
 _TITLE = re.compile(r"<title>.*?</title>", re.S)

@@ -1,0 +1,8 @@
+{#- Catalog pages from storefront.py: full width, no docs article chrome (breadcrumbs,
+    page actions, table of contents, prose styles). See hooks.py. -#}
+{% extends "main.html" %}
+{% block content %}
+<div class="cg" data-pagefind-body>
+  {{ page.content }}
+</div>
+{% endblock %}

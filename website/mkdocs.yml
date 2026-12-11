@@ -12,6 +12,8 @@ copyright: Copyright &copy; 2026 The MkDocs NG contributors · CC-BY-SA-4.0
 
 theme:
   name: sumi
+  # catalog.html: the card grids and project pages from storefront.py.
+  custom_dir: overrides
   # The letterless book reads at header size; logo.svg (with M | NG) is for large uses.
   logo: img/logo-mark.svg
   logo_dark: img/logo-mark-dark.svg
@@ -41,6 +43,7 @@ theme:
 
 extra_css:
   - css/extra.css
+  - css/store.css
 
 extra_javascript:
   - js/catalog.js
