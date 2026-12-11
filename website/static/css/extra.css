@@ -123,14 +123,43 @@
     display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
     color: var(--sumi-fg-2); font-size: 13px; text-decoration: none;
 }
-.sumi-prose a.catalog-user { color: var(--sumi-fg-2); text-decoration: none; }
-.sumi-prose a.catalog-user:hover { color: var(--sumi-link); }
+.sumi-prose a.catalog-user, .catalog-users a.catalog-user { color: var(--sumi-fg-2); text-decoration: none; }
+.sumi-prose a.catalog-user:hover, .catalog-users a.catalog-user:hover { color: var(--sumi-link); }
 .catalog-user img { border-radius: 4px; background: var(--sumi-line); flex: none; }
 .catalog-user small { color: var(--sumi-fg-3); font-variant-numeric: tabular-nums; }
 .catalog-notable .catalog-users { gap: 8px; }
-.sumi-prose .catalog-notable a.catalog-user {
+.catalog-notable .catalog-users a.catalog-user {
     padding: 4px 10px 4px 6px; border: 1px solid var(--sumi-line-2); border-radius: 999px;
     color: var(--sumi-fg); font-size: 14px;
 }
-.sumi-prose .catalog-notable a.catalog-user:hover { border-color: var(--sumi-link); color: var(--sumi-link); }
+.catalog-notable .catalog-users a.catalog-user:hover { border-color: var(--sumi-link); color: var(--sumi-link); }
 .catalog-used td:last-child { white-space: normal; }
+.cg-m--used { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='6' cy='5.5' r='2.5'/%3E%3Cpath d='M1.8 13.5c.4-2.3 2.1-3.7 4.2-3.7s3.8 1.4 4.2 3.7M10.5 3.2a2.5 2.5 0 0 1 0 4.6m1.6 2.3c1.1.6 1.9 1.8 2.1 3.4'/%3E%3C/svg%3E"); }
+.cg-panel .catalog-notable { margin: 14px 0 4px; }
+
+/* Home: "Most used on GitHub" ranked list */
+.cg-used {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; margin: 0; padding: 0; list-style: none;
+}
+.cg-used li { margin: 0; }
+.cg-used a {
+    display: grid; grid-template-columns: 1.6em 32px minmax(0, 1fr) 72px 5.6em auto; align-items: center; gap: 12px;
+    padding: 10px 14px; background: var(--cg-card); border: 1px solid var(--sumi-line); border-radius: 12px;
+    color: var(--sumi-fg); text-decoration: none; transition: border-color .15s;
+}
+.cg-used a:hover { border-color: var(--sumi-accent); }
+.cg-used-n { color: var(--sumi-fg-3); font-variant-numeric: tabular-nums; font-size: 13px; text-align: right; }
+.cg-used-id { display: flex; flex-direction: column; min-width: 0; }
+.cg-used-id b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cg-used-id span { color: var(--sumi-fg-3); font-size: 12.5px; }
+.cg-used-bar { height: 6px; border-radius: 3px; background: var(--sumi-line); overflow: hidden; }
+.cg-used-bar i { display: block; height: 100%; border-radius: 3px; background: var(--sumi-accent); }
+.cg-used-count { color: var(--sumi-fg-2); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cg-used-who { display: flex; min-width: 48px; }
+.cg-used-who img { border-radius: 6px; box-shadow: 0 0 0 2px var(--cg-card); margin-left: -6px; background: var(--sumi-line); }
+.cg-used-who span:first-child img { margin-left: 0; }
+@media (max-width: 900px) { .cg-used { grid-template-columns: 1fr; } }
+@media (max-width: 520px) {
+    .cg-used a { grid-template-columns: 1.4em 28px minmax(0, 1fr) 5.2em; }
+    .cg-used-bar, .cg-used-who { display: none; }
+}

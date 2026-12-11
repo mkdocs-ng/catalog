@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import html
 import json
+import urllib.parse
 
 MIN_REPOS = 3  # fewer than this and a project shows no usage numbers
 LEADERBOARD = 100
@@ -45,11 +46,15 @@ def stars_text(n: int, g) -> str:
     return f"★ {g.short_number(n) if n >= 1000 else n}"
 
 
+def owner_avatar(repo: str, size: int = 18) -> str:
+    owner = urllib.parse.quote(repo.split("/")[0])
+    return (f'<img src="https://avatars.githubusercontent.com/{owner}?s={size * 2}" alt="" width="{size}" '
+            f'height="{size}" loading="lazy" decoding="async">')
+
+
 def user_chip(repo: str, stars: int | None, g) -> str:
-    owner = repo.split("/")[0]
     star = f" <small>{stars_text(stars, g)}</small>" if stars is not None else ""
-    return (f'<a class="catalog-user" href="https://github.com/{repo}">'
-            f'<img src="https://github.com/{owner}.png?size=40" alt="" width="18" height="18" loading="lazy">'
+    return (f'<a class="catalog-user" href="https://github.com/{repo}">{owner_avatar(repo)}'
             f"{html.escape(repo)}{star}</a>")
 
 
@@ -283,3 +288,92 @@ def home_section(projects: list[dict], usage: dict, g) -> dict | None:
         "markdown": "\n".join(leaderboard_rows(items, "plugins/", g, 10, total=usage["repos"])),
         "actions": [{"text": "Most used projects", "link": "most-used.md", "icon": "users", "primary": True}],
     }
+
+
+# Storefront (the card pages readers see) ---------------------------------------
+
+
+def repos(p: dict) -> int:
+    """Repositories using the project, for the cards' "Most used" sort; 0 when unknown."""
+    return p["usage"]["repos"] if p.get("usage") else 0
+
+
+def card_meta(p: dict, g) -> str:
+    if not p.get("usage"):
+        return ""
+    n = p["usage"]["repos"]
+    return f'<span class="cg-m cg-m--used" title="Used by {n:,} public MkDocs sites on GitHub">{g.short_number(n)}</span>'
+
+
+def panel(p: dict, meta: dict, g) -> str:
+    """The "Used by" panel of a project page."""
+    e = p.get("usage")
+    used = meta.get("usage")
+    if not e or not used:
+        return ""
+    share = e["repos"] / used["repos"] * 100
+    share_text = f"{share:.1f}%" if share >= 0.1 else "under 0.1%"
+    out = [
+        '<section class="cg-panel" id="used-by"><h2>Used by</h2>',
+        f'<p><b>{e["repos"]:,}</b> public GitHub repositories turn on {html.escape(p["name"])} in their '
+        f'<code>mkdocs.yml</code>, {share_text} of the {used["repos"]:,} MkDocs sites found.</p>',
+    ]
+    if e["notable"]:
+        out.append(f'<p class="catalog-notable">{user_chips(e, len(e["notable"]), g, stars=True)}</p>')
+    companions = []
+    for other, n in e["with"]:
+        q = meta["by_pypi"].get(other)
+        if q:
+            companions.append(f'<a href="../{q["slug"]}/">{html.escape(q["name"])}</a> {round(n / e["repos"] * 100)}%')
+    if companions:
+        out.append(f'<p class="cg-small">Often used with: {" · ".join(companions)}</p>')
+    out.append(f'<p class="cg-small">From a scan of public <code>mkdocs.yml</code> files on {used["updated"]}. '
+               '<a href="../../most-used/#how-its-counted">How it\'s counted</a></p></section>')
+    return "".join(out)
+
+
+def badge_html(p: dict, g) -> str:
+    """The "used by" badge under the rank badge on a project page."""
+    if not p.get("usage"):
+        return ""
+    import storefront  # imports this module
+
+    image = f"{g.SITE_URL}badge/{p['slug']}-usage.svg"
+    alt = f"Used by {repos_text(p['usage']['repos'], g)}"
+    md = f"[![{alt}]({image})]({g.SITE_URL}plugins/{p['slug']}/#used-by)"
+    return (
+        f'<p class="cg-small">Or show how many MkDocs sites use it:</p>'
+        f'<p><img class="cg-badge" src="../../badge/{p["slug"]}-usage.svg" alt="{html.escape(alt)}" height="20"></p>'
+        f'<div class="cg-cmd cg-cmd--wrap"><code>{html.escape(md)}</code><button type="button" class="cg-copy" '
+        f'data-copy="{html.escape(md)}" aria-label="Copy the usage badge Markdown">{storefront.icon("copy")}'
+        f'{storefront.icon("check", "cg-copied")}</button></div>'
+    )
+
+
+def home_html(projects: list[dict], used: dict, g, limit: int = 10) -> str:
+    """The home page's "Most used" section: a ranked list with bars and notable users."""
+    items = [p for p in ranked(projects) if not g.guides.own(p, g)][:limit]
+    if not items:
+        return ""
+    import storefront  # imports this module
+
+    top = items[0]["usage"]["repos"]
+    rows = []
+    for n, p in enumerate(items, 1):
+        e = p["usage"]
+        users = "".join(f'<span title="{html.escape(r)}">{owner_avatar(r, 20)}</span>' for r, _ in e["notable"][:4])
+        width = max(2, round(e["repos"] / top * 100))
+        rows.append(
+            f'<li><a href="plugins/{p["slug"]}/"><span class="cg-used-n">{n}</span>{storefront.avatar(p, 32)}'
+            f'<span class="cg-used-id"><b>{html.escape(p["name"])}</b>'
+            f'<span>{html.escape(g.SHORT_CATEGORIES.get(p["category"], ""))}</span></span>'
+            f'<span class="cg-used-bar"><i style="width:{width}%"></i></span>'
+            f'<span class="cg-used-count">{repos_text(e["repos"], g)}</span>'
+            f'<span class="cg-used-who">{users}</span></a></li>'
+        )
+    return (
+        '<section class="cg-section">'
+        f'<div class="cg-section-head"><h2>Most used on GitHub</h2><p>What {used["repos"]:,} public MkDocs sites turn on '
+        f'in their mkdocs.yml.</p><a href="most-used/">All {storefront.icon("arrow")}</a></div>'
+        f'<ol class="cg-used">{"".join(rows)}</ol></section>'
+    )

@@ -22,6 +22,10 @@ from ``.github/scripts/compat_test.py``), ``zensical.json`` (from
 ``.github/scripts/scan_usage.py``) and ``replacements.yaml``. Any of them
 may be missing; the pages then leave that part out.
 
+The pages readers see (home, All projects, categories and project pages) are
+card grids and app-style pages from ``storefront.py``; the Markdown written here
+stays plain text and tables for ``llms.txt`` and text readers (see hooks.py).
+
 Run it before ``mkdocs build``:
 
     python website/generate.py && mkdocs build -f website/mkdocs.yml
@@ -43,6 +47,7 @@ from urllib.parse import quote, urlencode
 import yaml
 
 import guides
+import storefront
 import usage
 from markdown.extensions.toc import slugify, unique
 
@@ -822,65 +827,6 @@ def summary_table(items: list[dict], link_prefix: str, now: datetime) -> list[st
     return rows + ["{.striped .compact .wide .catalog-summary .catalog-board}"]
 
 
-ENGINE_FILTER = "".join(f'<option value="{e}">{info["name"]}</option>' for e, info in ENGINES.items())
-
-
-def all_projects_table(projects: list[dict], categories: dict, now: datetime) -> list[str]:
-    """Every project in one HTML table. static/js/catalog.js adds the filters and sorting."""
-    options = "".join(
-        f'<option value="{key}">{html.escape(title)}</option>' for key, title in categories.items()
-    )
-    types = "".join(f'<option value="{key}">{label}</option>' for key, label in TYPES.items())
-    controls = (
-        '<div class="catalog-filters" hidden>'
-        '<input type="search" name="q" placeholder="Filter by name or description" aria-label="Filter by name or description">'
-        f'<select name="category" aria-label="Category"><option value="">All categories</option>{options}</select>'
-        f'<select name="type" aria-label="Type"><option value="">All types</option>{types}</select>'
-        f'<select name="works" aria-label="Works on"><option value="">Works on any engine</option>{ENGINE_FILTER}</select>'
-        '<label><input type="checkbox" name="active"> Active in the last year</label>'
-        '<span class="catalog-count" aria-live="polite"></span>'
-        "</div>"
-    )
-    head = (
-        "<thead><tr>"
-        '<th data-sort="text">Project</th><th data-sort="text">Type</th><th data-sort="text">Category</th>'
-        '<th data-sort="number">Downloads/month</th><th data-sort="number">3 months</th><th data-sort="number">Stars</th>'
-        '<th data-sort="number">Last commit</th><th data-sort="number">Works on</th>'
-        "</tr></thead>"
-    )
-    rows = []
-    for index, p in enumerate(projects):
-        last = p["last_commit"]
-        active = is_active(p, now)
-        name = html.escape(p["name"])
-        description = shorten(p["description"])
-        works = " ".join(e for e, s in p["compat"].items() if STATE_CLASS[s] == "ok")
-        growth = p["growth"] if p["growth"] is not None else -99
-        rows.append(
-            f'<tr data-rank="{index}" data-category="{p["category"]}" data-type="{p["type"]}" '
-            f'data-works="{works}" data-active="{int(active)}">'
-            f'<td data-value="{name.lower()}"><a href="../plugins/{p["slug"]}/">{name}</a>'
-            + (f'<br><small>{description}</small>' if description else "")
-            + "</td>"
-            f"<td>{TYPES[p['type']]}</td>"
-            f'<td data-value="{html.escape(categories[p["category"]])}">'
-            f'<a href="../categories/{p["category"]}/">{html.escape(categories[p["category"]])}</a></td>'
-            f'<td data-value="{p["downloads"]}">{short_number(p["downloads"]) if p["downloads"] else ""}</td>'
-            f'<td data-value="{growth:.3f}">{growth_text(p)}</td>'
-            f'<td data-value="{p["stars"]}">{short_number(p["stars"]) if p["stars"] else ""}</td>'
-            f'<td data-value="{int(last.timestamp()) if last else 0}"'
-            + ("" if active or not last else ' class="catalog-inactive"')
-            + f'>{f"{last:%Y-%m-%d}" if last else ""}</td>'
-            f'<td data-value="{compat_sort_value(p["compat"])}">{compat_chips(p["compat"])}</td>'
-            "</tr>"
-        )
-    table = (
-        '<div class="sumi-table sumi-table--striped sumi-table--compact sumi-table--wide catalog-all">'
-        f"<table>{head}<tbody>{''.join(rows)}</tbody></table></div>"
-    )
-    return [controls, "", table, "", CHIP_LEGEND]
-
-
 CHIP_LEGEND = (
     '<p class="catalog-legend">Works on: <b>1.6</b> MkDocs 1.6.1 · <b>NG</b> MkDocs NG · <b>PD</b> ProperDocs · '
     "<b>Zen</b> Zensical. "
@@ -889,6 +835,16 @@ CHIP_LEGEND = (
     '<span class="catalog-chip catalog-chip--na">?</span> not tested. '
     'See <a href="{base}compatibility/">how the test works</a>.</p>'
 )
+
+
+def with_store(markdown: str, store: str, title: str = "") -> str:
+    """Front matter that makes the page show its HTML from storefront.py (see hooks.py)."""
+    extra = f"template: catalog.html\nstore: {store}\n"
+    if "\nlayout:" not in markdown.split("\n---", 1)[0]:
+        extra += "layout: wide\n"
+    if title:
+        extra += "title: " + json.dumps(title, ensure_ascii=False) + "\n"
+    return markdown.replace("---\n", "---\n" + extra, 1)
 
 
 def write(name: str, content: str) -> None:
@@ -1043,6 +999,8 @@ def main() -> None:
     if DOCS.exists():
         shutil.rmtree(DOCS)
     shutil.copytree(STATIC, DOCS)  # logo, favicon, CSS, JS
+    storefront.reset()
+    g = sys.modules[__name__]
 
     by_category = {key: [p for p in projects if p["category"] == key] for key in categories}
     legend = CHIP_LEGEND.format(base="../")
@@ -1050,8 +1008,11 @@ def main() -> None:
     compares = guides.write_all(projects, categories, data_date, meta, sys.modules[__name__])
     for p in projects:
         alternatives = [a for a in by_category[p["category"]] if a is not p][:MAX_ALTERNATIVES]
-        write(f"plugins/{p['slug']}.md", project_page(p, categories, alternatives, now, data_date, meta,
-                                                       compares.get(p["slug"], [])))
+        write(f"plugins/{p['slug']}.md", with_store(
+            project_page(p, categories, alternatives, now, data_date, meta, compares.get(p["slug"], [])),
+            f"plugins/{p['slug']}.html", p["name"]))
+        storefront.write(f"plugins/{p['slug']}.html", storefront.project_page(
+            p, categories, alternatives, g, meta, data_date, now, compares.get(p["slug"], [])))
     write_badges(projects)
     usage_badges = usage.write_badges(projects, sys.modules[__name__])
     if meta["usage"]:
@@ -1095,28 +1056,43 @@ def main() -> None:
             "earlier. Grey dates are over a year old. [Filter all projects](../all.md) by type, engine or activity.",
             "",
         ]
-        write(f"categories/{key}.md", "\n".join(page))
+        write(f"categories/{key}.md", with_store("\n".join(page), f"categories/{key}.html", title))
+        storefront.write(f"categories/{key}.html", storefront.category_page(key, items, categories, g, data_date, now, up))
 
+    # The page readers see is storefront.all_page; this Markdown is what text readers and llms.txt get.
+    all_rows = [
+        f"| [{cell(p['name'])}](plugins/{p['slug']}.md) | {TYPES[p['type']]} | {cell(categories[p['category']])} "
+        f"| {short_number(p['downloads']) if p['downloads'] and not guides.own(p, g) else ''} "
+        f"| {', '.join(ENGINES[k]['short'] for k, s in p['compat'].items() if STATE_CLASS[s] == 'ok')} "
+        f"| {cell(shorten(p['description'], 90))} |"
+        for p in projects
+    ]
     write(
         "all.md",
-        "\n".join(
-            [
-                "---",
-                f"description: All {len(projects)} MkDocs plugins, themes and Markdown extensions in one table.",
-                "layout: wide",
-                "---",
-                "",
-                "# All projects",
-                "",
-                f"{len(projects)} plugins, themes and Markdown extensions, most used and most active first. "
-                f"Click a column to sort it. Data from {data_date}.",
-                "",
-                *[line.replace(CHIP_LEGEND.format(base="{base}"), CHIP_LEGEND.format(base="../"))
-                  for line in all_projects_table(projects, categories, now)],
-                "",
-            ]
+        with_store(
+            "\n".join(
+                [
+                    "---",
+                    f"description: All {len(projects)} MkDocs plugins, themes and Markdown extensions, with search and filters.",
+                    "layout: wide",
+                    "---",
+                    "",
+                    "# All projects",
+                    "",
+                    f"{len(projects)} plugins, themes and Markdown extensions, most used and most active first. "
+                    f"Data from {data_date}. *Works on*: 1.6 MkDocs 1.6.1, NG MkDocs NG, PD ProperDocs, Zen Zensical.",
+                    "",
+                    "| Project | Type | Category | Downloads/month | Works on | Description |",
+                    "| --- | --- | --- | --- | --- | --- |",
+                    *all_rows,
+                    "",
+                ]
+            ),
+            "all.html",
+            "All projects",
         ),
     )
+    storefront.write("all.html", storefront.all_page(projects, categories, g, data_date, now))
 
     write("compatibility.md", compat_page(projects, categories, meta))
 
@@ -1174,11 +1150,8 @@ def main() -> None:
         ),
     )
 
-    cards = []
-    for key, title in categories.items():
-        items = by_category[key]
-        if items:
-            cards.append(f"- :lucide-{ICONS.get(key, 'package')}: [{title}](categories/{key}.md)\n  {len(items)} projects")
+    cards = [f"- [{title}](categories/{key}.md): {len(by_category[key])} projects"
+             for key, title in categories.items() if by_category[key]]
 
     # Projects by type and state, like the overview table of a package repository.
     stats = ["| | Projects | Tested every week | Active in the last year | Unmaintained | New this week |",
@@ -1193,137 +1166,70 @@ def main() -> None:
             f"| {sum(p['health'] == 'active' for p in items)} | {sum(p['health'] == 'unmaintained' for p in items)} "
             f"| {sum(p['new'] for p in items)} |"
         )
-    stats.append("{.striped}")
 
     ranked = sorted(projects, key=lambda p: -p["downloads"])
     top_rows = [
         f"| {n} | [{cell(p['name'])}](plugins/{p['slug']}.md) | {SHORT_CATEGORIES.get(p['category'], '')} | "
-        f"{short_number(p['downloads'])} | {growth_text(p)} | {compat_chips(p['compat'])} |"
-        for n, p in enumerate(ranked[:15], 1)
+        f"{short_number(p['downloads'])} | {growth_text(p, html_tags=False)} | "
+        f"{', '.join(ENGINES[k]['short'] for k, s in p['compat'].items() if STATE_CLASS[s] == 'ok')} |"
+        for n, p in enumerate([p for p in ranked if not guides.own(p, g)][:15], 1)
     ]
-    # The hero's side card: the fastest risers, as a plain-text leaderboard.
     hot = rising(projects, RISING_HOME_MIN)
-    board = [f"{'#':>2}  {'Project':<24}{'3 months':>9}"]
-    for n, p in enumerate(hot[:8], 1):
-        name = p["name"] if len(p["name"]) <= 23 else p["name"][:22] + "…"
-        board.append(f"{n:>2}  {name:<24}{growth_text(p, html_tags=False):>9}")
     total = len(projects)
-    downloads = sum(p["downloads"] for p in projects)
     weekly = len({normalize(p["pypi"]) for p in projects if p["pypi"] and (p["compat_entry"] or p["tested"])})
-    front_matter = {
-        "template": "landing.html",
-        "title": "MkDocs Catalog",
-        "description": f"{total} plugins, themes and Markdown extensions for MkDocs, ranked by usage, with download "
-        "trends and weekly compatibility tests on MkDocs NG, ProperDocs and Zensical.",
-        "hero": {
-            "eyebrow": f"Updated every week · data from {data_date}",
-            "title": "Find the right<br>*MkDocs plugin*.",
-            "text": f"{total} plugins, themes and Markdown extensions, ranked by usage. See which ones are rising, "
-            "which are unmaintained, and which build on MkDocs 1.6.1, MkDocs NG, ProperDocs and Zensical.",
-            "actions": [
-                {"text": "Browse categories", "link": "#categories", "icon": "layers", "primary": True},
-                {"text": "Compatibility", "link": "compatibility.md", "icon": "badge-check"},
-            ],
-            "code": {"title": "Rising fastest", "lang": "text", "content": "\n".join(board)},
-        },
-        "sections": [
-            {
-                "type": "stats",
-                "items": [
-                    {"value": str(total), "label": "projects"},
-                    {"value": str(len(cards)), "label": "categories"},
-                    {"value": str(weekly), "label": "built on 3 engines every week"},
-                    {"value": short_number(downloads), "label": "PyPI downloads a month"},
-                ],
-            },
-            {
-                "type": "markdown",
-                "id": "categories",
-                "class": "catalog-wide",
-                "title": "Browse by category",
-                "text": f"{len(cards)} categories, from themes and API docs to search, i18n and AI.",
-                "markdown": "\n".join([*cards, '{.cards cols="3"}']),
-            },
-            {
-                "type": "markdown",
-                "class": "catalog-wide catalog-top",
-                "title": "Rising",
-                "text": "Downloads in the last 30 days compared with three months earlier.",
-                "markdown": "\n".join(rising_rows(hot[:10], "plugins/")),
-                "actions": [{"text": "All rising projects", "link": "rising.md", "icon": "trending-up", "primary": True}],
-            },
-            {
-                "type": "markdown",
-                "class": "catalog-wide catalog-top",
-                "title": "Most downloaded",
-                "text": "PyPI downloads in the last month, and where each project builds.",
-                "markdown": "\n".join(
-                    ["| # | Project | Category | Downloads/month | 3 months | Works on |",
-                     "| --- | --- | --- | --- | --- | --- |", *top_rows, "{.striped .catalog-board}", "",
-                     CHIP_LEGEND.format(base="")]
-                ),
-                "actions": [
-                    {"text": "All projects", "link": "all.md", "icon": "table", "primary": True},
-                    {"text": "Compatibility", "link": "compatibility.md", "icon": "badge-check"},
-                ],
-            },
-            {
-                "type": "markdown",
-                "class": "catalog-wide",
-                "title": "The catalog at a glance",
-                "markdown": "\n".join(
-                    [
-                        *stats,
-                        "",
-                        f"Active means a commit in the last {INACTIVE_DAYS} days, unmaintained none in two years. "
-                        "[Filter all projects](all.md) by type, category, engine or activity.",
-                    ]
-                ),
-            },
-            {
-                "type": "features",
-                "tone": "soft",
-                "title": "How the catalog works",
-                "columns": 3,
-                "items": [
-                    {
-                        "icon": "chart-column",
-                        "title": "Ranked by real use",
-                        "text": "A quality score from GitHub and PyPI data: stars, downloads, dependents, "
-                        "contributors and recent activity. Download trends come from "
-                        "[ClickPy](https://clickpy.clickhouse.com/). Refreshed every week.",
-                    },
-                    {
-                        "icon": "badge-check",
-                        "title": "Tested on every engine",
-                        "text": f"The {weekly} most used projects are built every week on MkDocs 1.6.1, MkDocs NG and "
-                        "ProperDocs; Zensical's support comes from its own docs. [How it works](compatibility.md).",
-                    },
-                    {
-                        "icon": "award",
-                        "title": "Show your rank",
-                        "text": "Every project page has a README badge with the project's place in its category, "
-                        f"such as *{badge_message(projects[0])}*"
-                        + (", and one with how many MkDocs sites use it" if usage_badges else "") + ". "
-                        f"[Add or update a project]({REPO}/edit/main/projects.yaml) with a pull request.",
-                    },
-                ],
-            },
-        ],
-    }
-    home_used = usage.home_section(projects, meta["usage"], sys.modules[__name__])
-    if home_used:  # after "Most downloaded"
-        front_matter["sections"].insert(4, home_used)
+    description = (f"{total} plugins, themes and Markdown extensions for MkDocs, ranked by usage, with download "
+                   "trends and weekly compatibility tests on MkDocs NG, ProperDocs and Zensical.")
+    # Readers see storefront.home; this Markdown is for search engines, llms.txt and "Copy as Markdown".
     body = [
-        "Plugins, themes and Markdown extensions for MkDocs, ranked by usage and activity. "
-        "Browse by [category](#categories), see what's [rising](rising.md), check [compatibility](compatibility.md) "
-        "or see [every project](all.md).",
+        "---",
+        "template: catalog.html",
+        "store: index.html",
+        "title: MkDocs Catalog",
+        "layout: wide",
+        f"description: {description}",
+        "---",
+        "",
+        "# Find the right MkDocs plugin",
+        "",
+        f"{total} plugins, themes and Markdown extensions, ranked by usage and activity, and built every week on "
+        f"MkDocs 1.6.1, MkDocs NG, ProperDocs and Zensical. Data from {data_date}. "
+        "See [every project](all.md), what's [rising](rising.md) and [compatibility](compatibility.md).",
+        "",
+        "## Most downloaded",
+        "",
+        "| # | Project | Category | Downloads/month | 3 months | Works on |",
+        "| --- | --- | --- | --- | --- | --- |",
+        *top_rows,
+        "",
+        *([f"## Most used on GitHub", "", f"What {meta['usage']['repos']:,} public MkDocs sites turn on in their "
+           "mkdocs.yml. [All of them](most-used.md).", "",
+           *usage.leaderboard_rows([p for p in usage.ranked(projects) if not guides.own(p, g)], "plugins/", g, 10,
+                                   users=2, total=meta["usage"]["repos"]), ""] if meta["usage"] else []),
+        "## Rising",
+        "",
+        "Downloads in the last 30 days compared with three months earlier.",
+        "",
+        "| # | Project | Category | 3 months |",
+        "| --- | --- | --- | --- |",
+        *[f"| {n} | [{cell(p['name'])}](plugins/{p['slug']}.md) | {SHORT_CATEGORIES.get(p['category'], '')} "
+          f"| {growth_text(p, html_tags=False)} |" for n, p in enumerate([p for p in hot if not guides.own(p, g)][:10], 1)],
+        "",
+        "## Categories",
+        "",
+        *cards,
+        "",
+        "## The catalog at a glance",
+        "",
+        *stats,
+        "",
+        f"Active means a commit in the last {INACTIVE_DAYS} days, unmaintained none in two years. The {weekly} most "
+        "used projects are built every week on MkDocs 1.6.1, MkDocs NG and ProperDocs; Zensical's support comes "
+        "from its own docs.",
         "",
     ]
-    write(
-        "index.md",
-        "---\n" + yaml.safe_dump(front_matter, sort_keys=False, allow_unicode=True) + "---\n\n" + "\n".join(body),
-    )
+    write("index.md", "\n".join(body))
+    storefront.write("index.html", storefront.home(projects, categories, g, data_date, now, hot, weekly,
+                                                   usage.home_html(projects, meta["usage"], g)))
     print(
         f"Wrote {len(projects)} project pages, {len(projects) + usage_badges} badges and {len(cards) + 5} other pages "
         f"({weekly} tested every week) from {data_date}."
