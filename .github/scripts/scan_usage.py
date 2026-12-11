@@ -301,16 +301,21 @@ def search_all(gh: GitHub, state: dict, state_path: Path | None, deadline: float
 
 
 def fetch_raw(f: dict, token: str) -> str | None:
+    """The file's text, or None if it is gone. The token raises the rate limit; a
+    token raw.githubusercontent.com doesn't take gets a 404, so that is retried without."""
     path = urllib.parse.quote(f["path"])
     url = f"https://raw.githubusercontent.com/{f['repo']}/{f['ref']}/{path}"
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Authorization": f"token {token}"})
+    headers = {"User-Agent": USER_AGENT}
+    if token:
+        headers["Authorization"] = f"token {token}"
+    request = urllib.request.Request(url, headers=headers)
     for attempt in range(4):
         try:
             with urllib.request.urlopen(request, timeout=30) as response:
                 return response.read(MAX_SIZE).decode("utf-8", "replace")
         except urllib.error.HTTPError as e:
-            if e.code == 404:
-                return None
+            if e.code in (401, 404):
+                return fetch_raw(f, "") if token else None
             if e.code == 429:
                 time.sleep(30 * (attempt + 1))
                 continue
