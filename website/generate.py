@@ -32,11 +32,14 @@ import html
 import json
 import re
 import shutil
+import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 
 import yaml
+
+import guides
 from markdown.extensions.toc import slugify, unique
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -235,6 +238,8 @@ def current_categories(config: dict):
 def load():
     config = yaml.safe_load((ROOT / "projects.yaml").read_text(encoding="utf-8"))
     labels = {p["name"]: as_list(p.get("labels")) for p in config["projects"]}
+    claims = {p["name"]: (as_list(p.get("maintainers")), str(p.get("notes") or "").strip())
+              for p in config["projects"] if p.get("maintainers")}
     categories = {c["category"]: plain_title(c["title"]) for c in config["categories"]}
     lines = yaml_lines()
     category_of = current_categories(config)
@@ -271,6 +276,8 @@ def load():
                 "new": row.get("new_addition", "") == "True",
                 "tested": "ng-tested" in project_labels,
                 "line": lines.get(row["name"]),
+                "maintainers": claims.get(row["name"], ([], ""))[0],
+                "notes": claims.get(row["name"], ([], ""))[1],
             }
         )
     if any(p["category"] == "other" for p in projects):
@@ -626,19 +633,38 @@ def badge_section(p: dict) -> list[str]:
     ]
 
 
-def project_page(p: dict, categories: dict, alternatives: list[dict], now: datetime, data_date: str, meta: dict) -> str:
+def project_page(p: dict, categories: dict, alternatives: list[dict], now: datetime, data_date: str, meta: dict,
+                 compares: list[tuple[str, str]] = ()) -> str:
     category = categories[p["category"]]
     badges = [f"**{TYPES[p['type']]}**{{.badge .accent}}"]
     if p["health"] in HEALTH_BADGES:
         badges.append(HEALTH_BADGES[p["health"]])
     if p["new"]:
         badges.append("**New**{.badge .new}")
+    if p["maintainers"]:
+        badges.append("**Claimed by maintainers**{.badge .success}")
     badges.append(f"**#{p['category_rank']}** in [{category}](../categories/{p['category']}.md){rank_change(p)}")
 
     description = p["description"] or f"An MkDocs {TYPES[p['type']].lower()}."
+    kind = TYPES[p["type"]].lower() if p["type"] != "project" else "project"
+    schema = {
+        "@type": "SoftwareApplication", "name": p["name"], "description": html.unescape(shorten(description, 300)),
+        "applicationCategory": "DeveloperApplication", "applicationSubCategory": f"MkDocs {kind}",
+        "operatingSystem": "Any", "url": f"{SITE_URL}plugins/{p['slug']}/",
+        "sameAs": [u for u in (p["github"], f"https://pypi.org/project/{p['pypi']}/" if p["pypi"] else "") if u],
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+    }
+    if p["release"]:
+        schema["softwareVersion"] = p["release"]
+    if p["license"]:
+        schema["license"] = p["license"]
+    if p["release_date"]:
+        schema["dateModified"] = f"{p['release_date']:%Y-%m-%d}"
     page = [
         "---",
+        "seo_title: " + json.dumps(f"{p['name']}: MkDocs {kind}, downloads and compatibility", ensure_ascii=False),
         "description: " + yaml.safe_dump(html.unescape(shorten(description, 160)), default_style='"', width=1000).strip(),
+        guides.schema_line(schema),
         "---",
         "",
         f"# {text(p['name'])}",
@@ -663,6 +689,10 @@ def project_page(p: dict, categories: dict, alternatives: list[dict], now: datet
             f"> No commits since {p['last_commit']:%Y-%m-%d}. Some projects are simply finished; check its issues before you depend on it.",
             "",
         ]
+
+    if p["maintainers"] and p["notes"]:
+        people = guides.and_list([f"[@{m}](https://github.com/{m})" for m in p["maintainers"]])
+        page += ["## From the maintainers", "", p["notes"], "", f"<small>Written by {people}.</small>", ""]
 
     snippet = config_snippet(p)
     if p["pypi"] or snippet:
@@ -727,16 +757,29 @@ def project_page(p: dict, categories: dict, alternatives: list[dict], now: datet
             for a in alternatives
         ]
         page += ["{.compact .catalog-board}", ""]
+    if compares:
+        page += ["Head to head: " + " · ".join(f"[{cell(t)}](../{path})" for t, path in compares), ""]
 
     page += badge_section(p)
 
     edit = f"{REPO}/blob/main/projects.yaml" + (f"#L{p['line']}" if p["line"] else "")
     issue = NG_ISSUE_URL + quote(f"Plugin compatibility: {p['name']}")
+    claim = f"{REPO}/issues/new?" + urlencode(
+        {"template": "06_claim-project.yml", "title": f"Claim: {p['name']}", "project": p["pypi"] or p["name"]},
+        quote_via=quote,
+    )
+    if p["maintainers"]:
+        people = guides.and_list([f"[@{m}](https://github.com/{m})" for m in p["maintainers"]])
+        owner_line = f"Claimed by {people}. Maintainers can [update the note]({claim})."
+    else:
+        owner_line = f"Maintain this project? [Claim this page]({claim}) to add a note for readers."
     page += [
         "---",
         "",
         f"Something wrong or missing? [Edit this entry]({edit}) in `projects.yaml` "
         f"or [open an issue]({REPO}/issues/new/choose). A problem on MkDocs NG? [Report it]({issue}).",
+        "",
+        owner_line,
         "",
     ]
     return "\n".join(page)
@@ -995,9 +1038,11 @@ def main() -> None:
     by_category = {key: [p for p in projects if p["category"] == key] for key in categories}
     legend = CHIP_LEGEND.format(base="../")
 
+    compares = guides.write_all(projects, categories, data_date, meta, sys.modules[__name__])
     for p in projects:
         alternatives = [a for a in by_category[p["category"]] if a is not p][:MAX_ALTERNATIVES]
-        write(f"plugins/{p['slug']}.md", project_page(p, categories, alternatives, now, data_date, meta))
+        write(f"plugins/{p['slug']}.md", project_page(p, categories, alternatives, now, data_date, meta,
+                                                       compares.get(p["slug"], [])))
     write_badges(projects)
 
     for key, title in categories.items():
@@ -1010,11 +1055,19 @@ def main() -> None:
             intro += " Rising fastest: " + ", ".join(
                 f"[{cell(p['name'])}](../plugins/{p['slug']}.md) ({growth_text(p, html_tags=False)})" for p in up
             ) + "."
+        schema = {
+            "@type": "ItemList", "name": f"MkDocs {title}", "numberOfItems": len(items), "dateModified": data_date,
+            "itemListOrder": "https://schema.org/ItemListOrderDescending",
+            "itemListElement": [{"@type": "ListItem", "position": n, "name": p["name"], "url": f"{SITE_URL}plugins/{p['slug']}/"}
+                                for n, p in enumerate(items, 1)],
+        }
         page = [
             "---",
+            "seo_title: " + json.dumps(f"MkDocs {title}: {len(items)} projects ranked", ensure_ascii=False),
             f"description: The {len(items)} MkDocs {title.lower()} projects, ranked by usage, with download trends "
             "and compatibility with MkDocs NG, ProperDocs and Zensical.",
             "layout: wide",
+            guides.schema_line(schema),
             "---",
             "",
             f"# {title}",

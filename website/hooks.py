@@ -1,19 +1,29 @@
-"""Keep the project pages out of the sidebar.
+"""Keep the generated detail pages out of the sidebar, and give pages search metadata.
 
-generate.py writes one page per project under plugins/. They are reached from the
-category tables, the All projects table and search, so the sidebar lists only the
-handful of overview pages. Without this, every page would carry a nav of ~500 links.
+generate.py writes one page per project under plugins/, and use-case, comparison
+and report pages under best/, compare/ and reports/. They are reached from the
+category tables, the index pages (best.md, reports.md) and search, so the sidebar
+lists only the handful of overview pages. Without this, every page would carry a
+nav of ~600 links.
+
+Front matter can also carry ``seo_title`` (the browser and search result title,
+when it should say more than the page's heading) and ``schema`` (JSON-LD that
+describes the page's subject, added next to the theme's own).
 """
 
 from __future__ import annotations
 
+import html
+import json
+import re
+
 from mkdocs.structure.nav import Navigation, Section
 from mkdocs.structure.pages import Page
 
-HIDDEN = "plugins/"
+HIDDEN = ("plugins/", "best/", "compare/", "reports/")
 # Top-level order of the overview pages; anything else follows. ng-tested.md is
 # linked from compatibility.md and old links, but kept out of the nav.
-ORDER = ["index.md", "all.md", "rising.md", "compatibility.md"]
+ORDER = ["index.md", "all.md", "best.md", "rising.md", "compatibility.md", "reports.md"]
 UNLISTED = {"ng-tested.md"}
 
 
@@ -57,3 +67,19 @@ def on_nav(nav: Navigation, **kwargs) -> Navigation:
     for page in hidden:
         page.previous_page = page.next_page = None
     return nav
+
+
+_TITLE = re.compile(r"<title>.*?</title>", re.S)
+
+
+def on_post_page(output: str, page: Page, config, **kwargs) -> str:
+    title = page.meta.get("seo_title")
+    if title:
+        name = html.escape(f"{title} · {config.site_name}")
+        output = _TITLE.sub(lambda _: f"<title>{name}</title>", output, count=1)
+        output = output.replace(f'content="{html.escape(page.title or "")}"', f'content="{html.escape(title)}"')
+    schema = page.meta.get("schema")
+    if schema:
+        data = json.dumps(schema, ensure_ascii=False).replace("</", "<\\/")
+        output = output.replace("</head>", f'<script type="application/ld+json">{data}</script></head>', 1)
+    return output

@@ -103,3 +103,11 @@
 .catalog-trend text { fill: var(--sumi-fg-3); font-size: 12px; font-family: var(--sumi-font); }
 .catalog-badge img { display: block; height: 20px; }
 .catalog-state :is(.sumi-icon-inline, svg) { color: inherit; stroke: currentColor; }
+
+/* Comparison pages: two download lines, the second in a neutral ink. */
+.catalog-duel .line--b { stroke: var(--sumi-fg-3); stroke-dasharray: 5 4; }
+.catalog-duel figcaption { display: flex; gap: 14px; align-items: center; margin-top: 6px; font-size: 13px; color: var(--sumi-fg-2); }
+.catalog-duel .key { display: inline-block; width: 18px; height: 0; border-top: 2px solid var(--sumi-accent); margin-right: -8px; }
+.catalog-duel .key--b { border-top: 2px dashed var(--sumi-fg-3); }
+.catalog-versus td:first-child { color: var(--sumi-fg-2); white-space: nowrap; }
+.catalog-versus td:not(:first-child) { width: 40%; }

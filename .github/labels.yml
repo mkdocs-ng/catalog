@@ -40,3 +40,6 @@
 - name: "further input needed"
   color: cfd3d7
   description: "Not enough detail is provided by the creator"
+- name: claim
+  color: 0061fe
+  description: "A maintainer claims a project's page"
