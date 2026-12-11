@@ -1,0 +1,140 @@
+# The "Best MkDocs ... plugins" pages (website/generate.py writes best/<slug>.md).
+#
+# Each use case picks projects from the catalog:
+#   categories:  catalog categories to take projects from (all if left out)
+#   match:       regex on the project's name, PyPI name and description; a project must match
+#   skip:        regex; a project that matches is left out
+#   type:        only this project type (theme, plugin, markdown)
+#   include:     PyPI names (or project names) added whatever the rules above say
+# `what` names the projects in titles ("PDF plugins"); `guide` is a short, neutral
+# note on how to choose, shown above the comparison.
+
+- slug: themes
+  what: themes
+  categories: [theming]
+  type: theme
+  guide: >-
+    Several themes build on Material for MkDocs and keep its plugins and Markdown extensions;
+    the others need their own setup for features like search, dark mode or tabs. Check the
+    last commit: a theme follows MkDocs changes only while someone works on it.
+
+- slug: pdf
+  what: PDF plugins
+  categories: [site-conversion]
+  match: pdf|print
+  guide: >-
+    There are two approaches. Some plugins render pages to PDF at build time with WeasyPrint or a
+    headless browser; others combine every page into one print page that the reader saves as
+    PDF. Browser-based exporters keep JavaScript content such as Mermaid diagrams; WeasyPrint
+    needs no browser but skips JavaScript.
+
+- slug: diagrams
+  what: diagram plugins
+  categories: [charts]
+  skip: \bcharts?\b|plotly|matplotlib|vega|\btables?\b
+  guide: >-
+    Mermaid plugins draw diagrams in the reader's browser and need no build tools. Kroki,
+    PlantUML and D2 plugins render images at build time, so diagrams also show in PDF output
+    and without JavaScript. draw.io and Excalidraw plugins embed files made in those editors.
+
+- slug: python-api-docs
+  what: plugins for Python API docs
+  categories: [api-docs]
+  match: python|docstring|mkdocstrings|autoapi|api.autonav|mkapi|numpy
+  skip: crystal|matlab|vba|shell scripts
+  guide: >-
+    mkdocstrings with its Python handler renders docstrings where you reference them. The
+    other plugins generate the reference pages and their navigation for you, on top of
+    mkdocstrings or on their own.
+
+- slug: openapi
+  what: OpenAPI and Swagger plugins
+  match: openapi|swagger|redoc|asyncapi
+  guide: >-
+    Swagger UI and Redoc render the spec in the browser: Swagger UI with a console to try
+    requests, Redoc as a three-panel reference. Plugins that turn the spec into Markdown at
+    build time make it part of the site's search and print output.
+
+- slug: versioning
+  what: versioning plugins
+  categories: [versions-repos]
+  match: version|\bmike\b
+  guide: >-
+    mike builds each version of the docs into a Git branch, usually gh-pages, and adds a version
+    selector. It needs a static host that serves that branch.
+
+- slug: monorepo
+  what: monorepo and multi-repo plugins
+  categories: [versions-repos]
+  match: repo|merge|multiple|partial
+  guide: >-
+    Monorepo plugins build the docs folders of one repository into one site. Multi-repo plugins
+    fetch other repositories at build time, which needs access to them in CI.
+
+- slug: i18n
+  what: translation plugins
+  categories: [i18n-l10n]
+  guide: >-
+    Most plugins build one site per language from suffixed files (page.fr.md) or language
+    folders. PO-file workflows suit translators who work in translation tools.
+
+- slug: blog
+  what: blog plugins
+  categories: [blogging]
+  guide: >-
+    Material for MkDocs has a blog plugin built in. The plugins here also work with other
+    themes, or add RSS feeds and newsletters.
+
+- slug: ai-llms
+  what: AI and llms.txt plugins
+  categories: [ai-llm]
+  guide: >-
+    llms.txt plugins write an index of the site, often with a full-text file, for AI tools to
+    read. Others add a copy-as-Markdown button, or a chat assistant that answers from your pages.
+
+- slug: last-updated
+  what: plugins for last updated dates and authors
+  categories: [git-info]
+  match: date|revision|author|committer|contributor|updated
+  guide: >-
+    These plugins read dates and authors from the Git history, so CI needs a full clone: on
+    GitHub Actions, set fetch-depth: 0 on the checkout step.
+
+- slug: navigation
+  what: navigation plugins
+  categories: [nav-pages]
+  match: \bnav|navigation|section|order|sort|breadcrumb|page ?tree|literate|directory
+  guide: >-
+    Some plugins let you write the navigation in Markdown or in files next to the pages, so
+    mkdocs.yml stays short. Others sort, number or hide pages for you.
+
+- slug: includes
+  what: include and snippet plugins
+  categories: [snippets-include]
+  guide: >-
+    Python-Markdown extensions (like markdown-include, or Snippets in PyMdown Extensions)
+    work in any Markdown pipeline. MkDocs plugins can also pull files from other repositories
+    or URLs at build time.
+
+- slug: notebooks
+  what: Jupyter and runnable code plugins
+  categories: [notebooks]
+  guide: >-
+    mkdocs-jupyter and mknotebooks render .ipynb files as pages. markdown-exec runs code blocks
+    at build time and shows their output. JupyterLite and marimo plugins run the code in the
+    reader's browser.
+
+- slug: lightbox
+  what: image lightbox plugins
+  categories: [media]
+  match: lightbox|zoom|gallery
+  guide: >-
+    A lightbox opens an image full screen when it is clicked. Some plugins also let readers zoom
+    and pan, which helps with large diagrams.
+
+- slug: seo
+  what: SEO plugins
+  categories: [seo-social]
+  guide: >-
+    These plugins add meta descriptions, Open Graph images for link previews and structured data,
+    or change what goes into the sitemap.

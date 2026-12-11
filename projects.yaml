@@ -858,7 +858,7 @@ projects:
   github_id: termynal/termynal.py
   pypi_id: termynal
   labels: [plugin]
-  category: notebooks
+  category: markdown
 - name: placeholder
   mkdocs_plugin: placeholder
   github_id: six-two/mkdocs-placeholder-plugin

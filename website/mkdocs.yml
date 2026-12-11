@@ -31,6 +31,7 @@ theme:
       links:
         - {text: Add a project, link: "https://github.com/mkdocs-ng/catalog/edit/main/projects.yaml"}
         - {text: Suggest a project, link: "https://github.com/mkdocs-ng/catalog/issues/new/choose"}
+        - {text: Claim your project, link: "https://github.com/mkdocs-ng/catalog/issues/new?template=06_claim-project.yml"}
         - {text: Source on GitHub, link: "https://github.com/mkdocs-ng/catalog"}
     - title: MkDocs NG
       links:
