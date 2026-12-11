@@ -48,3 +48,58 @@
     .catalog-wide .sumi-cards > li { padding: 10px 14px; }
     .catalog-wide .sumi-cards .sumi-icon-inline { width: 22px; height: 22px; }
 }
+
+/* Leaderboards: rank column, moves, trends and engine chips. */
+.catalog-board td:first-child, .catalog-board th:first-child {
+    width: 3.2em; color: var(--sumi-fg-3); font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.catalog-board td small { color: var(--sumi-fg-2); }
+.catalog-board td:nth-child(n+3) { white-space: nowrap; }
+.catalog-move { font-size: 11px; font-weight: 600; margin-left: 2px; }
+.catalog-move--up { color: var(--c-tip); }
+.catalog-move--down { color: var(--c-caution); }
+.catalog-growth { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.catalog-growth--up { color: var(--c-tip); }
+.catalog-growth--down { color: var(--c-caution); }
+.catalog-growth--flat { color: var(--sumi-fg-3); }
+.catalog-spark { vertical-align: middle; margin-right: 6px; overflow: visible; }
+.catalog-spark polyline {
+    fill: none; stroke: var(--sumi-accent); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round;
+}
+.catalog-chips { display: inline-flex; gap: 3px; vertical-align: middle; }
+.catalog-chip {
+    display: inline-block; min-width: 2.3em; padding: 0 5px; border-radius: 5px; border: 1px solid transparent;
+    font-size: 11px; font-weight: 600; line-height: 18px; text-align: center; letter-spacing: .01em;
+    font-variant-numeric: tabular-nums; cursor: default;
+}
+.catalog-chip--ok { color: var(--c-tip); background: color-mix(in srgb, var(--c-tip) 13%, transparent); }
+.catalog-chip--part { color: var(--c-warning); background: color-mix(in srgb, var(--c-warning) 13%, transparent); }
+.catalog-chip--no { color: var(--c-caution); background: color-mix(in srgb, var(--c-caution) 11%, transparent); }
+.catalog-chip--na { color: var(--sumi-fg-3); border-color: var(--sumi-line-2); }
+.catalog-legend { color: var(--sumi-fg-2); font-size: 13px; line-height: 1.9; }
+.catalog-legend b { font-weight: 600; color: var(--sumi-fg); }
+.catalog-legend .catalog-chip { min-width: 0; margin: 0 2px; }
+.catalog-quiet { color: var(--sumi-fg-3); }
+.catalog-unmaintained { color: var(--c-caution); }
+.catalog-instead { color: var(--sumi-fg-2); font-size: 13px; white-space: nowrap; }
+.catalog-rising td:last-child { width: 90px; }
+
+/* Project pages: engine results, download chart and README badge. */
+.catalog-works thead { display: none; }
+.catalog-works td:first-child { width: 11em; }
+.catalog-state { white-space: nowrap; }
+.catalog-state .sumi-icon-inline, .catalog-state svg { vertical-align: -.15em; }
+.catalog-state--ok { color: var(--c-tip); }
+.catalog-state--part { color: var(--c-warning); }
+.catalog-state--no { color: var(--c-caution); }
+.catalog-state--na { color: var(--sumi-fg-3); }
+.catalog-matrix td:nth-child(n+3) { white-space: nowrap; font-size: 13px; }
+.catalog-trend { margin: 4px 0 8px; }
+.catalog-trend svg { display: block; width: 100%; height: auto; overflow: visible; }
+.catalog-trend .area { fill: color-mix(in srgb, var(--sumi-accent) 12%, transparent); }
+.catalog-trend .line { fill: none; stroke: var(--sumi-accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.catalog-trend .dot { fill: var(--sumi-accent); }
+.catalog-trend .grid { stroke: var(--sumi-line); stroke-width: 1; }
+.catalog-trend text { fill: var(--sumi-fg-3); font-size: 12px; font-family: var(--sumi-font); }
+.catalog-badge img { display: block; height: 20px; }
+.catalog-state :is(.sumi-icon-inline, svg) { color: inherit; stroke: currentColor; }

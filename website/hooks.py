@@ -11,6 +11,15 @@ from mkdocs.structure.nav import Navigation, Section
 from mkdocs.structure.pages import Page
 
 HIDDEN = "plugins/"
+# Top-level order of the overview pages; anything else follows. ng-tested.md is
+# linked from compatibility.md and old links, but kept out of the nav.
+ORDER = ["index.md", "all.md", "rising.md", "compatibility.md"]
+UNLISTED = {"ng-tested.md"}
+
+
+def _key(item) -> int:
+    uri = item.file.src_uri if isinstance(item, Page) else ""
+    return ORDER.index(uri) if uri in ORDER else len(ORDER)
 
 
 def _visible(items: list) -> list:
@@ -20,7 +29,7 @@ def _visible(items: list) -> list:
             item.children = _visible(item.children)
             if item.children:
                 out.append(item)
-        elif isinstance(item, Page) and item.file.src_uri.startswith(HIDDEN):
+        elif isinstance(item, Page) and (item.file.src_uri.startswith(HIDDEN) or item.file.src_uri in UNLISTED):
             item.parent = None
         else:
             out.append(item)
@@ -38,8 +47,8 @@ def _pages(items: list) -> list[Page]:
 
 
 def on_nav(nav: Navigation, **kwargs) -> Navigation:
-    hidden = [p for p in nav.pages if p.file.src_uri.startswith(HIDDEN)]
-    nav.items = _visible(nav.items)
+    hidden = [p for p in nav.pages if p.file.src_uri.startswith(HIDDEN) or p.file.src_uri in UNLISTED]
+    nav.items = sorted(_visible(nav.items), key=_key)
     pages = _pages(nav.items)
     nav.pages = pages  # llms.txt then lists the project pages as pages outside the nav
     for i, page in enumerate(pages):

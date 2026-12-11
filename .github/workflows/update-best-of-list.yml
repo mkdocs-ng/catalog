@@ -56,8 +56,9 @@ jobs:
         # doesn't list yet (see .github/scripts/discover.py). A package listed
         # in discovery/ignore.yaml is never added. If PyPI can't be reached,
         # or more than 50 new packages turn up at once, nothing changes.
+        # Guessed categories that need a look go to the release notes.
         continue-on-error: true
-        run: python .github/scripts/discover.py --add
+        run: python .github/scripts/discover.py --add --review "$RUNNER_TEMP/category-review.md"
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
@@ -89,11 +90,25 @@ jobs:
           GITHUB_KEY: ${{ secrets.BEST_OF_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
           LIBRARIES_KEY: ${{ secrets.LIBRARIES_KEY }}
 
+      - name: List guessed categories in the release notes
+        run: |
+          if [ -f "$RUNNER_TEMP/category-review.md" ]; then
+            cat "$RUNNER_TEMP/category-review.md" >> latest-changes.md
+          fi
+
       - name: Check the result
         run: |
           python .github/scripts/check_update.py \
             "$RUNNER_TEMP/README.old.md" README.md \
             "$(ls history/*_projects.csv | sort | tail -n 1)"
+
+      - name: Fetch download trends and Zensical support
+        # data/trends.json (PyPI download history from ClickPy) and
+        # data/zensical.json (Zensical's plugin list) feed the website. If a
+        # source can't be reached, its file stays as it was.
+        run: |
+          python .github/scripts/fetch_trends.py
+          python .github/scripts/fetch_zensical.py
 
       - name: Upload result
         if: always()
@@ -104,6 +119,7 @@ jobs:
             README.md
             latest-changes.md
             history/${{ env.HISTORY_DATE }}_*
+            data/
           if-no-files-found: ignore
 
       - name: Commit, tag and push
@@ -111,7 +127,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md latest-changes.md history/ projects.yaml
+          git add README.md latest-changes.md history/ projects.yaml data/
           git commit -m "Update best-of list for version $VERSION"
           # main may have moved during the run; the generated files rarely conflict.
           git pull --rebase origin main

@@ -1,0 +1,239 @@
+{
+ "checked": "2026-12-11",
+ "projects": {
+  "markdown-exec": {
+   "plugins": [
+    "markdown-exec"
+   ],
+   "since": "0.0.47",
+   "status": "native"
+  },
+  "mike": {
+   "plugins": [
+    "mike"
+   ],
+   "since": "0.0.30",
+   "status": "native"
+  },
+  "mkdocs-api-autonav": {
+   "plugins": [
+    "api-autonav"
+   ],
+   "since": "0.0.66",
+   "status": "native"
+  },
+  "mkdocs-audio": {
+   "plugins": [
+    "audio"
+   ],
+   "since": "0.0.68",
+   "status": "native"
+  },
+  "mkdocs-autoapi": {
+   "plugins": [
+    "autoapi"
+   ],
+   "since": "0.0.66",
+   "status": "native"
+  },
+  "mkdocs-autorefs": {
+   "plugins": [
+    "autorefs"
+   ],
+   "since": "0.0.22",
+   "status": "native"
+  },
+  "mkdocs-awesome-nav": {
+   "plugins": [
+    "awesome-nav"
+   ],
+   "since": "0.0.58",
+   "status": "native"
+  },
+  "mkdocs-callouts": {
+   "plugins": [
+    "callouts"
+   ],
+   "since": "0.0.62",
+   "status": "native"
+  },
+  "mkdocs-exclude": {
+   "plugins": [
+    "exclude"
+   ],
+   "since": "0.0.67",
+   "status": "native"
+  },
+  "mkdocs-gen-files": {
+   "plugins": [
+    "gen-files"
+   ],
+   "status": "unsupported"
+  },
+  "mkdocs-git-authors-plugin": {
+   "plugins": [
+    "git-authors"
+   ],
+   "since": "0.1.5",
+   "status": "native"
+  },
+  "mkdocs-git-committers-plugin": {
+   "plugins": [
+    "git-committers"
+   ],
+   "status": "planned"
+  },
+  "mkdocs-git-committers-plugin-2": {
+   "plugins": [
+    "git-committers"
+   ],
+   "status": "planned"
+  },
+  "mkdocs-git-revision-date-localized-plugin": {
+   "plugins": [
+    "git-revision-date-localized"
+   ],
+   "since": "0.1.3",
+   "status": "native"
+  },
+  "mkdocs-github-admonitions-plugin": {
+   "plugins": [
+    "gh-admonitions"
+   ],
+   "since": "0.0.67",
+   "status": "native"
+  },
+  "mkdocs-glightbox": {
+   "plugins": [
+    "glightbox"
+   ],
+   "since": "0.0.35",
+   "status": "native"
+  },
+  "mkdocs-include-markdown-plugin": {
+   "plugins": [
+    "include-markdown"
+   ],
+   "since": "0.0.71",
+   "status": "native"
+  },
+  "mkdocs-literate-nav": {
+   "plugins": [
+    "literate-nav"
+   ],
+   "since": "0.0.58",
+   "status": "native"
+  },
+  "mkdocs-llmstxt": {
+   "plugins": [
+    "llmstxt"
+   ],
+   "since": "0.0.67",
+   "status": "native"
+  },
+  "mkdocs-macros-plugin": {
+   "plugins": [
+    "macros"
+   ],
+   "since": "0.0.40",
+   "status": "native"
+  },
+  "mkdocs-markdownextradata-plugin": {
+   "plugins": [
+    "markdownextradata"
+   ],
+   "since": "0.0.69",
+   "status": "native"
+  },
+  "mkdocs-material": {
+   "plugins": [
+    "blog",
+    "meta",
+    "offline",
+    "optimize",
+    "privacy",
+    "social",
+    "tags"
+   ],
+   "since": "0.0.74",
+   "status": "native"
+  },
+  "mkdocs-meta-descriptions-plugin": {
+   "plugins": [
+    "meta-descriptions"
+   ],
+   "since": "0.1.1",
+   "status": "native"
+  },
+  "mkdocs-minify-plugin": {
+   "plugins": [
+    "minify"
+   ],
+   "since": "0.0.58",
+   "status": "native"
+  },
+  "mkdocs-nav-weight": {
+   "plugins": [
+    "nav-weight"
+   ],
+   "since": "0.0.69",
+   "status": "native"
+  },
+  "mkdocs-open-in-new-tab": {
+   "plugins": [
+    "open-in-new-tab"
+   ],
+   "status": "unsupported"
+  },
+  "mkdocs-redirects": {
+   "plugins": [
+    "redirects"
+   ],
+   "since": "0.0.58",
+   "status": "native"
+  },
+  "mkdocs-rss-plugin": {
+   "plugins": [
+    "rss"
+   ],
+   "since": "0.0.65",
+   "status": "native"
+  },
+  "mkdocs-section-index": {
+   "plugins": [
+    "section-index"
+   ],
+   "since": "0.0.3",
+   "status": "native"
+  },
+  "mkdocs-table-reader-plugin": {
+   "plugins": [
+    "table-reader"
+   ],
+   "since": "0.0.41",
+   "status": "native"
+  },
+  "mkdocs-video": {
+   "plugins": [
+    "video"
+   ],
+   "since": "0.0.68",
+   "status": "native"
+  },
+  "mkdocstrings": {
+   "plugins": [
+    "mkdocstrings"
+   ],
+   "since": "0.0.11",
+   "status": "native"
+  },
+  "mkdocstrings-python": {
+   "plugins": [
+    "mkdocstrings"
+   ],
+   "since": "0.0.11",
+   "status": "native"
+  }
+ },
+ "source": "https://zensical.org/compatibility/plugins/"
+}
