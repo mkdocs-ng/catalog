@@ -8,14 +8,19 @@ read from the wheel, through HTTP range requests, so a full scan takes a few
 minutes and needs no token.
 
 A package is skipped when it is already in projects.yaml, is listed in
-discovery/ignore.yaml, has no public, unarchived GitHub repository, points to
-a repository the catalog already lists (forks, re-uploads and renamed
-repositories), or had no release in the last two years. The rest become
+discovery/ignore.yaml, had no release in the last two years, or points to a
+repository the catalog already lists (forks, re-uploads and renamed
+repositories). Its source can be a public, unarchived repository on GitHub or
+GitLab.com, or any other source page (Codeberg, a self-hosted forge) linked
+from PyPI. A package that links no source at all needs at least
+--min-downloads PyPI downloads in the last 30 days (from ClickPy), so empty
+placeholder packages stay out. The rest become
 projects.yaml entries with a best-guess category: printed by default, written
 to a file with --output, or appended to projects.yaml with --add (the weekly
 update does this). Set GITHUB_TOKEN for the repository checks.
 
 Usage: discover.py [--add] [--max-added 50] [--output FILE] [--max-age-days 730]
+                   [--min-downloads 500] [--review FILE]
 """
 
 from __future__ import annotations
@@ -29,6 +34,7 @@ import os
 import re
 import sys
 import time
+import urllib.parse
 import urllib.request
 import zipfile
 from datetime import datetime, timedelta, timezone
@@ -39,6 +45,11 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 USER_AGENT = "mkdocs-ng-catalog-discovery (+https://github.com/mkdocs-ng/catalog)"
 GITHUB_REPO = re.compile(r"github\.com/([\w.-]+)/([\w.-]+)", re.IGNORECASE)
+GITLAB_REPO = re.compile(r"gitlab\.com/((?:[\w.-]+/)+?[\w.-]+?)(?:\.git)?(?:/-/|/?$|[?#])", re.IGNORECASE)
+GITLAB_PAGES = re.compile(r"https?://([\w-]+)\.gitlab\.io/([\w.-]+)", re.IGNORECASE)
+# Hosts that are not a project's source, so a link there says nothing.
+NOT_SOURCE_HOSTS = ("github.com", "pypi.org", "readthedocs", "mkdocs.org", "python.org", "github.io", "gitlab.io")
+CLICKPY = "https://sql-clickhouse.clickhouse.com/?user=demo"
 NOT_REPO_OWNERS = {"sponsors", "orgs", "topics", "features", "marketplace"}
 # project_urls keys that point to the source, best first.
 SOURCE_KEYS = ("source", "source code", "repository", "code", "github", "homepage", "home", "documentation")
@@ -137,14 +148,67 @@ def wheel_entry_points(url: str, size: int) -> dict[str, list[str]]:
 
 
 def github_repo(info: dict) -> str | None:
-    urls = {k.lower(): v for k, v in (info.get("project_urls") or {}).items() if v}
-    ordered = [urls[k] for k in SOURCE_KEYS if k in urls] + list(urls.values()) + [info.get("home_page") or ""]
-    for url in ordered:
+    for url in source_links(info):
         match = GITHUB_REPO.search(url)
         if match and match.group(1).lower() not in NOT_REPO_OWNERS:
             repo = match.group(2).removesuffix(".git").rstrip(".")
             return f"{match.group(1)}/{repo}"
     return None
+
+
+def source_links(info: dict) -> list[str]:
+    urls = {k.lower(): v for k, v in (info.get("project_urls") or {}).items() if v}
+    return [urls[k] for k in SOURCE_KEYS if k in urls] + list(urls.values()) + [info.get("home_page") or ""]
+
+
+def gitlab_repo(info: dict) -> str | None:
+    """A GitLab.com project path from the package's links, if it has one."""
+    for url in source_links(info):
+        if match := GITLAB_REPO.search(url):
+            return match.group(1).rstrip("/")
+        if match := GITLAB_PAGES.match(url):
+            return f"{match.group(1)}/{match.group(2)}"
+    return None
+
+
+def source_page(info: dict) -> str | None:
+    """Any other link that looks like the project's source or home page."""
+    for url in source_links(info):
+        if url.startswith("http") and not any(host in url.lower() for host in NOT_SOURCE_HOSTS):
+            return url
+    return None
+
+
+def canonical_gitlab(repo: str) -> str | None:
+    """The GitLab.com project's current path, or None if it is gone, private or archived."""
+    url = "https://gitlab.com/api/v4/projects/" + urllib.parse.quote(repo, safe="")
+    try:
+        data = json.loads(get(url))
+    except Exception as e:  # noqa: BLE001 - tried again next week
+        print(f"  could not check gitlab.com/{repo}: {e}", file=sys.stderr)
+        return None
+    if data.get("archived") or data.get("visibility", "public") != "public":
+        return None
+    return data["path_with_namespace"]
+
+
+def monthly_downloads(names: list[str]) -> dict[str, int] | None:
+    """PyPI downloads in the last 30 days per package, from ClickPy; None if it can't be reached."""
+    if not names:
+        return {}
+    listed = ", ".join("'" + normalize(n).replace("'", "") + "'" for n in names)
+    sql = (
+        "SELECT project, sum(count) FROM pypi.pypi_downloads_per_day "
+        f"WHERE date >= today() - 30 AND project IN ({listed}) GROUP BY project FORMAT TSV"
+    )
+    request = urllib.request.Request(CLICKPY, data=sql.encode(), headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(request, timeout=120) as response:
+            rows = response.read().decode().splitlines()
+    except OSError as e:
+        print(f"  could not get downloads from ClickPy: {e}", file=sys.stderr)
+        return None
+    return {project: int(count) for project, count in (row.split("\t") for row in rows if row)}
 
 
 def guess_category(name: str, summary: str, is_theme: bool) -> tuple[str | None, bool]:
@@ -193,6 +257,8 @@ def inspect(name: str) -> dict:
         "summary": (info.get("summary") or "").strip(),
         "released": min((f["upload_time_iso_8601"] for f in files), default=None),
         "github_id": github_repo(info),
+        "gitlab_id": gitlab_repo(info),
+        "homepage": source_page(info),
         "yanked": all(f.get("yanked") for f in files) if files else False,
     }
     wheels = [f for f in files if f["packagetype"] == "bdist_wheel"]
@@ -211,8 +277,9 @@ def catalog_ids(config: dict) -> tuple[set[str], set[str]]:
     for project in config["projects"]:
         if project.get("pypi_id"):
             pypi.add(normalize(project["pypi_id"]))
-        if project.get("github_id"):
-            repos.add(project["github_id"].lower())
+        for key in ("github_id", "gitlab_id"):
+            if project.get(key):
+                repos.add(project[key].lower())
     return pypi, repos
 
 
@@ -225,7 +292,9 @@ def to_project(package: dict, category: str | None) -> dict:
         project["mkdocs_theme"] = themes[0] if len(themes) == 1 else themes
     if plugins:
         project["mkdocs_plugin"] = plugins[0] if len(plugins) == 1 else plugins
-    project["github_id"] = package["github_id"]
+    for key in ("github_id", "gitlab_id", "homepage"):
+        if package.get(key):
+            project[key] = package[key]
     project["pypi_id"] = package["name"].replace("_", "-")
     labels = (["theme"] if themes else []) + (["plugin"] if plugins else [])
     project["labels"] = labels
@@ -279,6 +348,8 @@ def main() -> int:
     parser.add_argument("--add", action="store_true", help="append the candidates to projects.yaml")
     parser.add_argument("--max-added", type=int, default=50, help="with --add, refuse to add more than this")
     parser.add_argument("--workers", type=int, default=16)
+    parser.add_argument("--min-downloads", type=int, default=500,
+                        help="downloads in 30 days a package needs when it links no source")
     parser.add_argument("--review", type=Path, help="with --add, write the unsure categories to this Markdown file")
     args = parser.parse_args()
 
@@ -309,29 +380,45 @@ def main() -> int:
 
     cutoff = (datetime.now(timezone.utc) - timedelta(days=args.max_age_days)).isoformat()
     skipped: dict[str, list[str]] = {}
+    sourceless = [
+        p["name"] for p in packages
+        if not p.get("error") and (p.get("entry_points") or {}).keys() & {"mkdocs.plugins", "mkdocs.themes"}
+        and not (p["github_id"] or p["gitlab_id"] or p["homepage"])
+    ]
+    downloads = monthly_downloads(sourceless)
+
     candidates, seen_repos = [], set()
     for package in sorted(packages, key=lambda p: p.get("released") or "", reverse=True):
         entry_points = package.get("entry_points") or {}
         is_theme = "mkdocs.themes" in entry_points
+        repo = None
         if package.get("error"):
             reason = package["error"].split(":")[0]
         elif not is_theme and "mkdocs.plugins" not in entry_points:
             reason = "no mkdocs entry point"
         elif package["yanked"]:
             reason = "yanked"
-        elif not package["github_id"]:
-            reason = "no GitHub repository"
         elif (package["released"] or "") < cutoff:
             reason = f"no release in {args.max_age_days} days"
-        elif not (repo := canonical_repo(package["github_id"])):
+        elif package["github_id"] and not (repo := canonical_repo(package["github_id"])):
             reason = "GitHub repository not found or not checked"
-        elif repo.lower() in known_repos:
+        elif not package["github_id"] and package["gitlab_id"] and not (repo := canonical_gitlab(package["gitlab_id"])):
+            reason = "GitLab repository not found or not checked"
+        elif repo and repo.lower() in known_repos:
             reason = "repository already listed"
-        elif repo.lower() in seen_repos:
+        elif repo and repo.lower() in seen_repos:
             reason = "same repository as another candidate"
+        elif not (repo or package["homepage"]) and downloads is None:
+            reason = "no source link, downloads not checked"
+        elif not (repo or package["homepage"]) and downloads.get(normalize(package["name"]), 0) < args.min_downloads:
+            reason = f"no source link and under {args.min_downloads} downloads a month"
         else:
-            package["github_id"] = repo
-            seen_repos.add(repo.lower())
+            if package["github_id"]:
+                package["github_id"], package["gitlab_id"], package["homepage"] = repo, None, None
+            elif package["gitlab_id"]:
+                package["gitlab_id"], package["homepage"] = repo, None
+            if repo:
+                seen_repos.add(repo.lower())
             category, sure = guess_category(package["name"], package["summary"], is_theme)
             category = category if category in categories else None
             package["unsure"] = not (category and sure)

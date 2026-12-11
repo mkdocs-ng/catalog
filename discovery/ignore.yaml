@@ -35,3 +35,22 @@
 
 # No longer an MkDocs plugin (2.x ships a standalone tool, no mkdocs.plugins entry point).
 - mkdocs-mknodes
+
+# Built for one organization's own sites (found once packages without a
+# GitHub repository were considered).
+- mkdocs-dsfr
+- mkdocs-dsfr-men
+- mkdocs-kern-ux
+- mkdocs-traefiklabs
+- mkdocs-ab6459
+- mkdocs-bionformatic-izsam-theme
+- mkdocs-bioinformatic-izsam-theme
+- mkdocs-doubleslash-theme
+- papermoon-mkdocs-plugins
+
+# Advertising for a paid service, not a docs plugin.
+- mkdocs-movoa
+- mkdocs-freeimagetovideo
+
+# Re-upload of a plugin the catalog already lists (same entry point, no source).
+- mkdocs-obsidian-links
