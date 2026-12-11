@@ -25,7 +25,8 @@ theme:
       links:
         - {text: Categories, link: "/#categories"}
         - {text: All projects, link: all/}
-        - {text: Tested on MkDocs NG, link: ng-tested/}
+        - {text: Rising, link: rising/}
+        - {text: Compatibility, link: compatibility/}
     - title: Contribute
       links:
         - {text: Add a project, link: "https://github.com/mkdocs-ng/catalog/edit/main/projects.yaml"}

@@ -13,7 +13,7 @@
     q: bar.querySelector('[name="q"]'),
     category: bar.querySelector('[name="category"]'),
     type: bar.querySelector('[name="type"]'),
-    ng: bar.querySelector('[name="ng"]'),
+    works: bar.querySelector('[name="works"]'),
     active: bar.querySelector('[name="active"]'),
   };
   rows.forEach(function (row) {
@@ -28,7 +28,7 @@
     var q = value(fields.q).toLowerCase();
     var category = value(fields.category);
     var type = value(fields.type);
-    var ng = value(fields.ng);
+    var works = value(fields.works);
     var active = value(fields.active);
     var shown = 0;
     rows.forEach(function (row) {
@@ -36,7 +36,7 @@
         (!q || row._text.indexOf(q) !== -1) &&
         (!category || row.dataset.category === category) &&
         (!type || row.dataset.type === type) &&
-        (!ng || row.dataset.ng === "1") &&
+        (!works || (" " + row.dataset.works + " ").indexOf(" " + works + " ") !== -1) &&
         (!active || row.dataset.active === "1");
       row.hidden = !ok;
       if (ok) shown++;
@@ -54,6 +54,8 @@
   }
 
   var params = new URLSearchParams(location.search);
+  // Old links used ?ng=1 for "Tested on MkDocs NG".
+  if (params.get("ng") === "1" && !params.get("works")) params.set("works", "ng");
   Object.keys(fields).forEach(function (key) {
     var field = fields[key];
     var v = params.get(key);

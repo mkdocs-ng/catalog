@@ -1,8 +1,9 @@
 # Builds the catalog website (https://catalog.mkdocs-ng.org/) with
 # MkDocs NG and Sumi, and publishes it to GitHub Pages.
 #
-# The weekly update pushes with the workflow token, which doesn't start other
-# workflows, so this one also runs when update-best-of-list finishes.
+# The weekly update and the compatibility test push with the workflow token,
+# which doesn't start other workflows, so this one also runs when
+# update-best-of-list or compat finishes.
 #
 # Pull requests from this repository also get a preview on Cloudflare Pages
 # (https://pr-<number>.mkdocs-catalog.pages.dev/), linked from the PR as a
@@ -18,14 +19,16 @@ on:
       - "website/**"
       - "projects.yaml"
       - "history/**"
+      - "data/**"
       - ".github/workflows/website.yml"
   pull_request:
     paths:
       - "website/**"
       - "projects.yaml"
+      - "data/**"
       - ".github/workflows/website.yml"
   workflow_run:
-    workflows: [update-best-of-list]
+    workflows: [update-best-of-list, compat]
     types: [completed]
     branches: [main]
   workflow_dispatch:

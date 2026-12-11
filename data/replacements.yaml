@@ -1,0 +1,29 @@
+# Projects that have a maintained successor or a built-in replacement.
+#
+# The website shows "Consider ... instead" on the project's page and in its
+# category table. Add an entry only when the replacement does the same job
+# with the same or a very similar configuration, and say why in `note`.
+#
+# Keys are PyPI names. Use `use:` for another catalog project (its PyPI name)
+# or `builtin:` for a setting that MkDocs 1.x (and so MkDocs NG and ProperDocs)
+# already has.
+
+mkdocs-exclude:
+  builtin: exclude_docs
+  note: MkDocs 1.5 added `exclude_docs`, which takes the same gitignore-style patterns.
+
+mkdocs-simple-hooks:
+  builtin: hooks
+  note: MkDocs 1.4 added `hooks:`, which loads plain Python files as plugins.
+
+mkdocs-git-revision-date-plugin:
+  use: mkdocs-git-revision-date-localized-plugin
+  note: The localized plugin is the maintained one and also shows creation dates and relative times.
+
+mkdocs-with-pdf:
+  use: mkdocs-to-pdf
+  note: mkdocs-to-pdf is a maintained fork with the same configuration.
+
+mkdocs-git-committers-plugin:
+  use: mkdocs-git-committers-plugin-2
+  note: The "-2" fork is the maintained one and works with Material for MkDocs.
