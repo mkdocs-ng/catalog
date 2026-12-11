@@ -13,6 +13,9 @@ writes, per project:
 - ``notable``: the most starred of those repositories;
 - ``with``: the projects most often used next to it;
 
+``unknown`` lists the plugin names sites use that no catalog project provides,
+which points discovery at what the catalog is missing;
+
 and, for the whole scan, the most common pairs of plugins and a short weekly
 history of the counts, so the website can show how use grows.
 
@@ -71,6 +74,7 @@ NOTABLE_MIN_STARS = 50
 WITH = 6  # projects listed as "often used with"
 PAIRS = 60
 HISTORY = 26  # weekly counts kept for trends
+UNKNOWN = 50  # plugin names not in the catalog, most used first
 REST_STARS_MAX = 12_000  # REST lookups when GraphQL isn't available
 
 
@@ -170,8 +174,9 @@ def parse_config(text: str) -> dict | None:
     }
 
 
-def projects_in(parsed: dict, catalog: dict) -> set[str]:
-    """The catalog projects one parsed mkdocs.yml uses."""
+def projects_in(parsed: dict, catalog: dict, unknown: set | None = None) -> set[str]:
+    """The catalog projects one parsed mkdocs.yml uses; plugin names no project
+    provides go into unknown."""
     names = catalog["names"]
     found = set()
     theme = parsed["t"]
@@ -182,6 +187,8 @@ def projects_in(parsed: dict, catalog: dict) -> set[str]:
         key = f"{theme}/{plugin}" if theme and "/" not in plugin and f"{theme}/{plugin}" in names["plugin"] else plugin
         if key in names["plugin"]:
             found.add(names["plugin"][key])
+        elif unknown is not None and plugin not in BUILTIN_PLUGINS and re.fullmatch(r"[\w./-]{1,60}", plugin):
+            unknown.add(plugin)
     for ext in parsed["x"]:
         if ext in names["extension"]:
             found.add(names["extension"][ext])
@@ -391,13 +398,15 @@ def stars_for(gh: GitHub, repos: dict[str, dict], deadline: float) -> dict[str, 
 def summarize(files: dict, cache: dict, catalog: dict, stars: dict[str, int] | None = None) -> dict:
     """Per-project repository counts, notable users and pairs from the parsed files."""
     by_repo: dict[str, set[str]] = {}
+    unknown_by_repo: dict[str, set[str]] = {}
     parsed_files = 0
     for f in files.values():
         parsed = cache.get(f["sha"])
         if not parsed:
             continue
         parsed_files += 1
-        by_repo.setdefault(f["repo"], set()).update(projects_in(parsed, catalog))
+        by_repo.setdefault(f["repo"], set()).update(projects_in(parsed, catalog, unknown_by_repo.setdefault(f["repo"], set())))
+    unknown = Counter(name for names in unknown_by_repo.values() for name in names)
     own_repo = catalog["repos"]
     for repo, used in by_repo.items():
         used -= {p for p in used if own_repo.get(p) == repo.lower()}
@@ -440,6 +449,8 @@ def summarize(files: dict, cache: dict, catalog: dict, stars: dict[str, int] | N
         "repos": len(by_repo),
         "projects": dict(sorted(projects.items())),
         "pairs": [[a, b, k] for (a, b), k in pairs.most_common(PAIRS)],
+        # Plugins that sites turn on but the catalog doesn't list: leads for discovery.
+        "unknown": [[name, k] for name, k in unknown.most_common(UNKNOWN) if k >= 3],
     }
 
 
@@ -458,6 +469,8 @@ def check(path: Path) -> None:
             assert other in report["projects"] and n <= entry["repos"]
     for a, b, n in report["pairs"]:
         assert a in report["projects"] and b in report["projects"] and n > 0
+    for name, n in report.get("unknown", []):
+        assert isinstance(name, str) and len(name) <= 60 and n > 0
     print(f"{path}: {len(report['projects'])} projects in {report['repos']} repositories, OK")
 
 
