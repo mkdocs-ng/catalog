@@ -21,7 +21,9 @@ file size until every slice fits; it allows 10 requests a minute, so a full
 scan takes two to three hours. Files are fetched from raw.githubusercontent.com
 and remembered by their blob SHA in a cache file (--cache), so the next week only
 fetches the files that changed. The search state is saved to --state as it
-goes, so an interrupted scan can carry on where it stopped.
+goes, so an interrupted scan can carry on where it stopped, and the size slices
+of a finished search go to --plan, so the next search skips most of the
+splitting.
 
 MkDocs NG's own projects (OWN) are left out: the catalog doesn't rank them.
 
@@ -30,7 +32,7 @@ workflow token can't search other repositories) in GITHUB_TOKEN. Stars come
 from the GraphQL API, or from the REST API for repositories owned by an
 organization when GraphQL isn't available.
 
-Usage: scan_usage.py [--out data/usage.json] [--cache FILE] [--state FILE]
+Usage: scan_usage.py [--out data/usage.json] [--cache FILE] [--state FILE] [--plan FILE]
                      [--budget-minutes 330] [--check FILE]
 """
 
@@ -60,6 +62,7 @@ FILENAMES = ("mkdocs.yml", "mkdocs.yaml")
 MAX_SIZE = 400_000  # code search skips files over 384 KB
 SEARCH_LIMIT = 1000  # results code search returns for one query
 SEARCH_INTERVAL = 6.2  # seconds between searches: 10 a minute
+SLICE_TARGET = 850  # files per slice to aim for, leaving room for growth
 OWN = {"mkdocs-ng", "mkdocs-sumi", "mkdocs-ng-material"}
 # Names that come with MkDocs or Python-Markdown, not from a catalog project.
 BUILTIN_PLUGINS = {"search"}
@@ -238,10 +241,27 @@ def slice_query(filename: str, lo: int, hi: int) -> str:
     return f"site_name filename:{filename} size:{lo}..{hi}"
 
 
-def search_all(gh: GitHub, state: dict, state_path: Path | None, deadline: float) -> None:
-    """Fill state["files"] with every mkdocs.yml code search finds, slice by slice."""
+def split(filename: str, lo: int, hi: int, total: int) -> list[list]:
+    """Equal-width parts that should each hold about SLICE_TARGET files."""
+    parts = min(-(-total // SLICE_TARGET), hi - lo + 1)
+    if hi > 4 * max(lo, 1):
+        # Most files are small: a wide range gets parts of equal ratio, not width.
+        base = max(lo, 1)
+        edges = sorted({lo, *(round(base * ((hi + 1) / base) ** (i / parts)) for i in range(1, parts)), hi + 1})
+    else:
+        edges = [lo + round(i * (hi - lo + 1) / parts) for i in range(parts + 1)]
+    return [[filename, a, b - 1] for a, b in zip(edges, edges[1:]) if b > a]
+
+
+def search_all(gh: GitHub, state: dict, state_path: Path | None, deadline: float, plan: list | None = None) -> None:
+    """Fill state["files"] with every mkdocs.yml code search finds, slice by slice.
+
+    The slices start from the last scan's (plan), so most need no splitting;
+    the ones that are done are kept in state["plan"] for the next scan.
+    """
     files = state.setdefault("files", {})
-    todo = state.setdefault("todo", [[f, 0, MAX_SIZE] for f in FILENAMES])
+    todo = state.setdefault("todo", [list(x) for x in plan] if plan else [[f, 0, MAX_SIZE] for f in FILENAMES])
+    done = state.setdefault("plan", [])
     state.setdefault("capped", 0)
     while todo and time.time() < deadline:
         filename, lo, hi = todo[0]
@@ -250,8 +270,7 @@ def search_all(gh: GitHub, state: dict, state_path: Path | None, deadline: float
         total = first["total_count"]
         if total > SEARCH_LIMIT and hi > lo:
             print(f"  {query}: {total} files, splitting", file=sys.stderr)
-            mid = (lo + hi) // 2
-            todo[0:1] = [[filename, lo, mid], [filename, mid + 1, hi]]
+            todo[0:1] = split(filename, lo, hi, total)
             continue
         if total > SEARCH_LIMIT:
             state["capped"] += total - SEARCH_LIMIT
@@ -274,6 +293,7 @@ def search_all(gh: GitHub, state: dict, state_path: Path | None, deadline: float
                     "sha": item["sha"],
                     "ref": commit.group(1) if commit else "HEAD",
                 }
+        done.append([filename, lo, hi, total])
         todo.pop(0)
         print(f"  {query}: {total} files, {len(files)} so far, {len(todo)} slices left", file=sys.stderr)
         if state_path:
@@ -441,6 +461,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, default=ROOT / "data" / "usage.json")
     parser.add_argument("--cache", type=Path, help="parsed files by blob SHA, kept between runs")
     parser.add_argument("--state", type=Path, help="search progress, to resume an interrupted scan")
+    parser.add_argument("--plan", type=Path, help="the size slices of the last full search, kept between runs")
     parser.add_argument("--budget-minutes", type=float, default=330)
     parser.add_argument("--min-share", type=float, default=0.8,
                         help="keep the old report when this scan found fewer repositories than this share of it")
@@ -460,8 +481,19 @@ def main(argv: list[str] | None = None) -> int:
 
     state = json.loads(args.state.read_text(encoding="utf-8")) if args.state and args.state.exists() else {}
     cache = json.loads(args.cache.read_text(encoding="utf-8")) if args.cache and args.cache.exists() else {}
-    search_all(gh, state, args.state, deadline - 40 * 60)  # leave time to fetch and count
+    plan = json.loads(args.plan.read_text(encoding="utf-8")) if args.plan and args.plan.exists() else None
+    search_all(gh, state, args.state, deadline - 40 * 60, plan)  # leave time to fetch and count
     complete = not state["todo"]
+    if args.plan and complete:
+        # Merge slices that came out small, so next week needs fewer searches.
+        merged: list[list] = []
+        for filename, lo, hi, total in sorted(state["plan"], key=lambda x: (x[0], x[1])):
+            last = merged[-1] if merged else None
+            if last and last[0] == filename and last[2] + 1 == lo and last[3] + total <= SLICE_TARGET:
+                last[2], last[3] = hi, last[3] + total
+            else:
+                merged.append([filename, lo, hi, total])
+        args.plan.write_text(json.dumps([x[:3] for x in merged]), encoding="utf-8")
     files = state["files"]
     fetch_all(files, cache, token, deadline - 10 * 60)
     if args.cache:
