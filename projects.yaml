@@ -2552,12 +2552,6 @@ projects:
   pypi_id: mkdocs-confluence-publisher
   labels: [plugin]
   category: site-conversion
-- name: mkdocs-mknodes
-  mkdocs_plugin: mknodes
-  github_id: phil65/mkdocs_mknodes
-  pypi_id: mkdocs-mknodes
-  labels: [plugin]
-  category: code-exec-templating
 - name: mkdocs-graph-view
   mkdocs_plugin: graph-view
   github_id: sawyerrensel/mkdocs-graph-view

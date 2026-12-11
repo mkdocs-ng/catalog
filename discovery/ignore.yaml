@@ -32,3 +32,6 @@
 # Placeholder repository URL (github.com/yourusername/...).
 - mkdocs-excel-plugin
 - mkdocs-freetext
+
+# No longer an MkDocs plugin (2.x ships a standalone tool, no mkdocs.plugins entry point).
+- mkdocs-mknodes
