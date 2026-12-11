@@ -44,24 +44,32 @@ NOT_REPO_OWNERS = {"sponsors", "orgs", "topics", "features", "marketplace"}
 SOURCE_KEYS = ("source", "source code", "repository", "code", "github", "homepage", "home", "documentation")
 
 # First match wins. Keys are catalog categories, values are regexes matched
-# against the package name and summary.
+# against the package name and summary. Specific words come first; the broad
+# ones in WEAK_RULES come last, and a match there is listed for review in the
+# weekly release notes.
 CATEGORY_RULES = [
-    ("i18n-l10n", r"\bi18n\b|\bl10n\b|translat|multilingual|multi-language|locali[sz]"),
     ("ai-llm", r"\bllms?\b|llms\.txt|\bai\b|chatbot|\bgpt\b|openai|\bmcp\b|\brag\b|ask ai|gemini|claude"),
-    ("blogging", r"\bblog|\brss\b|\bfeed\b|\bposts?\b"),
-    ("api-docs", r"\bapi\b|openapi|swagger|docstring|autodoc|graphql|protobuf|\bschema\b|argparse|\bclick\b|typer|\bcli\b"),
+    ("i18n-l10n", r"\bi18n\b|\bl10n\b|translat(?:e|es|ion|ions)\b|multilingual|multi-language|locali[sz]ation"),
+    ("versions-repos", r"\bmike\b|versioned|versioning|multi-?version|monorepo|multi-?repo|multiple (?:repos|repositories|sites|docs)"),
+    ("seo-social", r"\bseo\b|open ?graph|\bog[: -]?image|social (?:card|image|shar|media)|twitter card|meta description|sitemap|json-ld"),
+    ("blogging", r"\bblog|\brss\b|\bfeeds?\b|newsletter"),
     ("site-conversion", r"\bpdf\b|epub|latex|\bdocx?\b|confluence|print|man ?page"),
-    ("git-info", r"\bgit\b|revision|committer|author|changelog"),
-    ("charts", r"diagram|chart|graph|mermaid|plantuml|drawio|draw\.io|excalidraw|\bimages?\b|gallery|lightbox|\btables?\b|\bsvg\b|\berd?\b|dbml|kroki|svgbob|\bplot"),
-    ("code-exec-templating", r"jinja|macro|template|variable|execut|jupyter|notebook|pyodide|pyscript|\brun\b|\bexec\b"),
+    ("api-docs", r"\bapi\b|openapi|swagger|redoc|asyncapi|docstring|autodoc|graphql|protobuf|\bschema\b|argparse|\bclick\b|typer|\bcli\b|doxygen|typedoc"),
+    ("notebooks", r"jupyter|notebook|ipynb|marimo|pyodide|pyscript|runnable|execut|\bexec\b|\brepl\b|playground|sandbox"),
+    ("charts", r"diagram|mermaid|plantuml|\bpuml\b|drawio|draw\.io|excalidraw|kroki|graphviz|\bd2\b|dbml|\berd\b|bpmn|svgbob|wavedrom|blockdiag|chart|\bplots?\b|vega|matplotlib|mind ?map|markmap"),
+    ("media", r"\bimages?\b|\bimg\b|gallery|lightbox|figure|caption|thumbnail|video|youtube|audio|asciinema|\bsvg\b|\bzoom"),
+    ("git-info", r"\bgit\b|revision|committer|contributor|author|changelog|release notes|last updated"),
+    ("code-exec-templating", r"jinja|macro|template|variable|placeholder|\bhooks?\b|extra ?data"),
+    ("quality", r"spell|lint|validat|proofread|languagetool|broken link|link ?check|\btest"),
     ("links-refs", r"\blinks?\b|redirect|\burls?\b|bibtex|citation|bibliograph|glossary|abbreviation|footnote|wiki|backlink|autolink"),
-    ("search-toc", r"\bsearch|\btoc\b|table of contents|index"),
-    ("nav-pages", r"\bnav|navigation|pages?\b|sidebar|section|breadcrumb|\btags?\b|sitemap|ordering"),
+    ("search-toc", r"\bsearch|\btoc\b|table of contents"),
     ("snippets-include", r"include|snippet|embed|import|external|reuse|partial"),
-    ("quality", r"spell|lint|check|validat|test|languagetool|proofread"),
-    ("html-css", r"\bhtml\b|\bcss\b|minif|style|font|icon|\bemoji|dark mode|light/dark|toggle|analytics|tracking|og image|opengraph|social card|meta"),
-    ("integrations", r"obsidian|notion|jira|slack|github|gitlab|sphinx|backstage|techdocs|readthedocs|hugo|docusaurus|zensical"),
-    ("site-management", r"build|deploy|version|monorepo|multirepo|cache|serve|draft|exclude|\benv\b|config"),
+    ("integrations", r"obsidian|notion|jira|slack|github|gitlab|sphinx|backstage|techdocs|readthedocs|hugo|docusaurus|zensical|analytics"),
+]
+WEAK_RULES = [
+    ("nav-pages", r"\bnav|navigation|pages?\b|sidebar|section|breadcrumb|\btags?\b|categor|ordering|index"),
+    ("html-css", r"\bhtml\b|\bcss\b|minif|style|font|icon|\bemoji|dark mode|light/dark|toggle|meta"),
+    ("site-management", r"build|deploy|cache|serve|draft|exclude|filter|\benv\b|config|\blog"),
     ("markdown", r"markdown|admonition|callout|tabs?\b|superfences|pymdown|extension|syntax|highlight|math|katex|mathjax"),
 ]
 
@@ -139,14 +147,16 @@ def github_repo(info: dict) -> str | None:
     return None
 
 
-def guess_category(name: str, summary: str, is_theme: bool) -> str | None:
+def guess_category(name: str, summary: str, is_theme: bool) -> tuple[str | None, bool]:
+    """The best-guess category, and whether that guess is sure enough."""
     if is_theme:
-        return "theming"
+        return "theming", True
     text = f"{name.replace('-', ' ')} {summary}".lower()
-    for category, pattern in CATEGORY_RULES:
-        if re.search(pattern, text):
-            return category
-    return None
+    for rules, sure in ((CATEGORY_RULES, True), (WEAK_RULES, False)):
+        for category, pattern in rules:
+            if re.search(pattern, text):
+                return category, sure
+    return None, False
 
 
 def canonical_repo(repo: str) -> str | None:
@@ -269,6 +279,7 @@ def main() -> int:
     parser.add_argument("--add", action="store_true", help="append the candidates to projects.yaml")
     parser.add_argument("--max-added", type=int, default=50, help="with --add, refuse to add more than this")
     parser.add_argument("--workers", type=int, default=16)
+    parser.add_argument("--review", type=Path, help="with --add, write the unsure categories to this Markdown file")
     args = parser.parse_args()
 
     config = yaml.safe_load((ROOT / "projects.yaml").read_text())
@@ -321,8 +332,9 @@ def main() -> int:
         else:
             package["github_id"] = repo
             seen_repos.add(repo.lower())
-            category = guess_category(package["name"], package["summary"], is_theme)
+            category, sure = guess_category(package["name"], package["summary"], is_theme)
             category = category if category in categories else None
+            package["unsure"] = not (category and sure)
             project = to_project(package, category)
             shadowed = taken.claim(project)
             if shadowed:
@@ -358,6 +370,15 @@ def main() -> int:
         added = "\n".join(project_yaml(project).rstrip("\n") for _, project in candidates)
         projects_file.write_text(f"{current}\n{added}\n")
         yaml.safe_load(projects_file.read_text())  # still valid YAML
+        unsure = [(package, project) for package, project in candidates if package["unsure"]]
+        if args.review and unsure:
+            titles = {c["category"]: c["title"] for c in config["categories"]}
+            lines = ["", "## Check these categories", "",
+                     "Added this week with a guessed category. Fix any that are wrong in `projects.yaml`.", ""]
+            for package, project in unsure:
+                where = titles.get(project.get("category"), "Others")
+                lines.append(f"- [{project['name']}](https://pypi.org/project/{package['name']}/): {where}")
+            args.review.write_text("\n".join(lines) + "\n")
     if not args.output and not args.add:
         print(text)
     return 0

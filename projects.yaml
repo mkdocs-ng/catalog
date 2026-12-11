@@ -15,17 +15,33 @@ categories:
 - category: theming
   title: 🎨 Theming
 - category: api-docs
-  title: 💻 API documentation building
+  title: 💻 API & reference docs
+  subtitle: Python docstrings, OpenAPI and Swagger, CLIs, schemas.
 - category: blogging
   title: 💬 Blogging
 - category: charts
-  title: 📊 Charts, Images, Tables & Graphs
+  title: 📊 Diagrams & charts
+  subtitle: Mermaid, PlantUML, Kroki, draw.io, D2 and data charts.
+- category: media
+  title: 🖼️ Images & media
+  subtitle: Lightboxes, captions, galleries, video and audio.
+- category: notebooks
+  title: 📓 Notebooks & runnable code
+  subtitle: Jupyter, marimo, executed code blocks and in-browser runners.
 - category: code-exec-templating
-  title: 🤖 Code execution, variables & templating
+  title: 🧮 Variables & templating
+  subtitle: Macros, variables, generated pages and hooks.
 - category: git-info
   title: 🌲 Git repos & info
+  subtitle: Last updated dates, authors, contributors and changelogs.
+- category: versions-repos
+  title: 🗂️ Versioning & multi-repo
+  subtitle: Versioned docs and sites built from several repositories.
 - category: html-css
   title: 🌈 HTML processing & CSS styling
+- category: seo-social
+  title: 📣 SEO & social sharing
+  subtitle: Meta descriptions, Open Graph images and sitemaps.
 - category: ai-llm
   title: 🧠 AI & LLMs
   subtitle: llms.txt, Markdown for agents, AI search and chat assistants.
@@ -40,13 +56,15 @@ categories:
 - category: nav-pages
   title: 🧭 Navigation & page building
 - category: quality
-  title: ✅ Quality checks (code blocks, spelling, etc.)
+  title: ✅ Quality checks
+  subtitle: Broken links, code blocks, spelling and required front matter.
 - category: search-toc
   title: 🔍 Search & tables of content
 - category: site-conversion
-  title: 🍱 Site conversion (PDF/ePUB/etc.)
+  title: 🍱 Site conversion (PDF/ePUB/Confluence)
 - category: site-management
-  title: 🔧 Site building, site management
+  title: 🔧 Build tooling
+  subtitle: Build hooks, file filters, logging and editing tools.
 - category: snippets-include
   title: 📁 Snippets & includes (reusing contents)
 
@@ -404,7 +422,7 @@ projects:
   github_id: Kl0ven/mkdocs-material-adr
   pypi_id: mkdocs-material-adr
   labels: [plugin]
-  category: api-docs
+  category: nav-pages
 - name: mkdocs-autoapi
   mkdocs_plugin: mkdocs-autoapi
   github_id: jcayers20/mkdocs-autoapi
@@ -545,13 +563,13 @@ projects:
   github_id: stuebersystems/mkdocs-img2fig-plugin
   pypi_id: mkdocs-img2fig-plugin
   labels: [plugin]
-  category: charts
+  category: media
 - name: MkDocs Video
   mkdocs_plugin: mkdocs-video
   github_id: soulless-viewer/mkdocs-video
   pypi_id: mkdocs-video
   labels: [plugin]
-  category: charts
+  category: media
 - name: MkDocs Graphviz
   mkdocs_plugin: mkdocs_graphviz
   gitlab_id: rod2ik/mkdocs-graphviz
@@ -569,13 +587,13 @@ projects:
   github_id: axiros/docutools
   pypi_id: docutools
   labels: [plugin]
-  category: charts
+  category: site-management
 - name: markdown-figcap
   markdown_extension: markdown_figcap
   github_id: funk1d/markdown-figcap
   pypi_id: markdown-figcap
   labels: [markdown]
-  category: charts
+  category: media
 - name: MkHack3rs
   description: Hacks & Integrations for Mkdocs / Material Theme
   homepage: https://eskool.gitlab.io/mkhack3rs/
@@ -587,19 +605,19 @@ projects:
   github_id: bczsalba/Termage
   pypi_id: Termage
   labels: [plugin]
-  category: charts
+  category: media
 - name: MkDocs GLightbox
   mkdocs_plugin: glightbox
   github_id: blueswen/mkdocs-glightbox
   pypi_id: mkdocs-glightbox
   labels: [plugin, ng-tested]
-  category: charts
+  category: media
 - name: import-statement
   mkdocs_plugin: import-statement
   github_id: Rj40x40/mkdocs-import-statement-plugin
   pypi_id: mkdocs-import-statement-plugin
   labels: [plugin]
-  category: charts
+  category: snippets-include
 - name: plotly charts
   mkdocs_plugin: plotly
   github_id: haoda-li/mkdocs-plotly-plugin
@@ -611,7 +629,7 @@ projects:
   github_id: g-provost/lightgallery-markdown
   pypi_id: lightgallery
   labels: [markdown]
-  category: charts
+  category: media
 - name: Markdown blockdiag
   markdown_extension: markdown_blockdiag
   github_id: gisce/markdown-blockdiag
@@ -623,7 +641,7 @@ projects:
   github_id: JakubAndrysek/mkdocs-resize-images
   pypi_id: mkdocs-resize-images
   labels: [plugin]
-  category: charts
+  category: media
 - name: plantuml-markdown
   markdown_extension: plantuml_markdown
   github_id: mikitex70/plantuml-markdown
@@ -635,7 +653,7 @@ projects:
   github_id: Evidlo/markdown_captions
   pypi_id: markdown-captions
   labels: [markdown]
-  category: charts
+  category: media
 - name: mkdocs-d2-plugin
   mkdocs_plugin: d2
   github_id: landmaj/mkdocs-d2-plugin
@@ -653,13 +671,13 @@ projects:
   github_id: ASypula/mkdocs-image-formatter-plugin
   pypi_id: mkdocs-image-formatter-plugin
   labels: [plugin]
-  category: charts
+  category: media
 - name: inline-svg
   mkdocs_plugin: inline-svg
   github_id: rajguru7/mkdocs-plugin-inline-svg-mod
   pypi_id: mkdocs-plugin-inline-svg-mod
   labels: [plugin]
-  category: charts
+  category: media
 - name: Family tree example
   github_id: unverbuggt/mkdocs-familytree-example
   labels: []
@@ -669,25 +687,25 @@ projects:
   github_id: fmaida/pico8-mkdocs-plugin
   pypi_id: pico8-mkdocs-plugin
   labels: [plugin]
-  category: charts
+  category: media
 - name: thumbnails
   mkdocs_plugin: thumbnails
   github_id: normanlorrain/mkdocs-thumbnails
   pypi_id: mkdocs-thumbnails
   labels: [plugin]
-  category: charts
+  category: media
 - name: badges
   mkdocs_plugin: badges
   github_id: six-two/mkdocs-badges
   pypi_id: mkdocs-badges
   labels: [plugin]
-  category: charts
+  category: markdown
 - name: Interactive Graph
   mkdocs_plugin: obsidian-interactive-graph
   github_id: daxcore/mkdocs-obsidian-interactive-graph-plugin
   pypi_id: mkdocs-obsidian-interactive-graph-plugin
   labels: [plugin]
-  category: charts
+  category: nav-pages
 - name: svgbob extension for Python Markdown
   markdown_extension: markdown_svgbob
   github_id: mbarkhau/markdown-svgbob
@@ -699,7 +717,7 @@ projects:
   github_id: PLAYG0N/mkdocs-panzoom
   pypi_id: mkdocs-panzoom-plugin
   labels: [plugin]
-  category: charts
+  category: media
 - name: oEmbedPy
   homepage: https://oembedpy.readthedocs.io/en/stable/integrations/mkdocs/
   description: MkDocs plugin to render rich contents from URL by oEmbed API
@@ -707,7 +725,7 @@ projects:
   github_id: attakei/oEmbedPy
   pypi_id: oEmbedPy
   labels: [plugin]
-  category: charts
+  category: media
 - name: mkdocs-bpmn-js
   mkdocs_plugin: bpmn-js
   github_id: madebyherzblut/mkdocs-bpmn-js
@@ -726,7 +744,7 @@ projects:
   github_id: daizutabi/pheasant
   pypi_id: pheasant
   labels: [plugin]
-  category: code-exec-templating
+  category: notebooks
 - name: macros
   mkdocs_plugin: macros
   github_id: fralau/mkdocs_macros_plugin
@@ -756,38 +774,38 @@ projects:
   github_id: markmap/mkdocs-markmap
   pypi_id: mkdocs-markmap
   labels: [plugin]
-  category: code-exec-templating
+  category: charts
 - name: nbconvert
   mkdocs_plugin: nbconvert
   github_id: tanbro/mkdocs-nbconvert
   pypi_id: mkdocs-nbconvert
   labels: [plugin]
-  category: code-exec-templating
+  category: notebooks
 - name: mknotebooks
   mkdocs_plugin: mknotebooks
   github_id: greenape/mknotebooks
   pypi_id: mknotebooks
   labels: [plugin]
-  category: code-exec-templating
+  category: notebooks
 - name: mkdocs-jupyter
   mkdocs_plugin: mkdocs-jupyter
   github_id: danielfrg/mkdocs-jupyter
   pypi_id: mkdocs-jupyter
   labels: [plugin, ng-tested]
-  category: code-exec-templating
+  category: notebooks
 - name: mkdocs-jupyterlite
   mkdocs_plugin: jupyterlite
   github_id: NickCrews/mkdocs-jupyterlite
   pypi_id: mkdocs-jupyterlite
   labels: [plugin]
-  category: code-exec-templating
+  category: notebooks
 - name: codeyaml
   mkdocs_plugin: codeyaml
   github_id: textileio/mkdocs-codeyaml-plugin
   pypi_id: mkdocs-codeyaml-plugin
   labels: [plugin]
   license: MIT
-  category: code-exec-templating
+  category: site-management
 - name: markdown-filter
   mkdocs_plugin: markdown-filter
   github_id: byrnereese/mkdocs-markdown-filter
@@ -808,7 +826,7 @@ projects:
   pypi_id: mkdocs-protobuf
   labels: [plugin]
   license: Apache-2
-  category: code-exec-templating
+  category: api-docs
 - name: markdown-exec
   mkdocs_plugin: markdown-exec
   extra_dependencies:
@@ -816,31 +834,31 @@ projects:
   github_id: pawamoy/markdown-exec
   pypi_id: markdown-exec
   labels: [plugin, ng-tested]
-  category: code-exec-templating
+  category: notebooks
 - name: mkjsfiddle
   mkdocs_plugin: jsfiddle
   github_id: stadiamaps/mkjsfiddle
   pypi_id: mkjsfiddle
   labels: [plugin]
-  category: code-exec-templating
+  category: notebooks
 - name: meta-manager
   mkdocs_plugin: meta-manager
   github_id: timmeinerzhagen/mkdocs-meta-manager
   pypi_id: mkdocs-meta-manager
   labels: [plugin]
-  category: code-exec-templating
+  category: seo-social
 - name: Entangled
   mkdocs_plugin: entangled
   github_id: entangled/mkdocs-plugin
   pypi_id: mkdocs-entangled-plugin
   labels: [plugin]
-  category: code-exec-templating
+  category: notebooks
 - name: Termynal
   mkdocs_plugin: termynal
   github_id: termynal/termynal.py
   pypi_id: termynal
   labels: [plugin]
-  category: code-exec-templating
+  category: notebooks
 - name: placeholder
   mkdocs_plugin: placeholder
   github_id: six-two/mkdocs-placeholder-plugin
@@ -860,7 +878,7 @@ projects:
   pypi_id: mkdocs-marimo
   labels: [plugin]
   license: Apache-2
-  category: code-exec-templating
+  category: notebooks
 
 - name: recently-updated
   mkdocs_plugin: recently-updated
@@ -879,7 +897,7 @@ projects:
   github_id: effigies/mkdocs-branchcustomization-plugin
   pypi_id: mkdocs-branchcustomization-plugin
   labels: [plugin]
-  category: git-info
+  category: site-management
 - name: git-revision-date-localized
   mkdocs_plugin: git-revision-date-localized
   github_id: timvink/mkdocs-git-revision-date-localized-plugin
@@ -923,7 +941,7 @@ projects:
   github_id: Python-Markdown/github-links
   pypi_id: mdx-gh-links
   labels: [markdown]
-  category: git-info
+  category: links-refs
 - name: mkdocs-git-latest-changes-plugin
   mkdocs_plugin: git-latest-changes
   github_id: tombreit/mkdocs-git-latest-changes-plugin
@@ -947,7 +965,7 @@ projects:
   github_id: wilhelmer/mkdocs-add-teaser
   pypi_id: mkdocs-add-teaser
   labels: [plugin]
-  category: html-css
+  category: seo-social
 - name: mkdocs_safe_text
   mkdocs_plugin: mkdocs_safe_text
   github_id: raimon49/mkdocs-safe-text-plugin
@@ -1001,14 +1019,14 @@ projects:
   github_id: Aetherinox/mkdocs-link-embeds
   pypi_id: mkdocs-link-embeds-plugin
   labels: [plugin]
-  category: html-css
+  category: links-refs
 - name: Publisher for MkDocs - social
   mkdocs_plugin: pub-social
   description: Social media sharing helper
   github_id: mkdocs-publisher/mkdocs-publisher
   pypi_id: mkdocs-publisher
   labels: [plugin]
-  category: html-css
+  category: seo-social
 - name: Publisher for MkDocs - minifier
   mkdocs_plugin: pub-minifier
   description: Size optimization (minification) for HTML, CSS, JS, SVG, PNG and JPEG files
@@ -1061,13 +1079,13 @@ projects:
   mkdocs_plugin: swagger
   github_id: allevo/mkdocs-swagger-plugin
   labels: [plugin]
-  category: integrations
+  category: api-docs
 - name: mkdocs-render-swagger-plugin
   mkdocs_plugin: render_swagger
   github_id: bharel/mkdocs-render-swagger-plugin
   pypi_id: mkdocs-render-swagger-plugin
   labels: [plugin]
-  category: integrations
+  category: api-docs
 - name: factsheet
   mkdocs_plugin: factsheet
   github_id: inuits/mkdocs-factsheet
@@ -1089,7 +1107,7 @@ projects:
   github_id: blueswen/mkdocs-swagger-ui-tag
   pypi_id: mkdocs-swagger-ui-tag
   labels: [plugin, ng-tested]
-  category: integrations
+  category: api-docs
 - name: MkDocs Dependency License Information
   mkdocs_plugin: mkdocs_licenseinfo
   github_id: djpugh/mkdocs_licenseinfo
@@ -1198,7 +1216,7 @@ projects:
   mkdocs_plugin: emailprotect
   github_id: rkoe/mkdocs-emailprotect
   labels: [plugin]
-  category: links-refs
+  category: html-css
 - name: mkdocs-redirects
   mkdocs_plugin: redirects
   github_id: mkdocs/mkdocs-redirects
@@ -1210,7 +1228,7 @@ projects:
   github_id: manuzhang/mkdocs-htmlproofer-plugin
   pypi_id: mkdocs-htmlproofer-plugin
   labels: [plugin]
-  category: links-refs
+  category: quality
 - name: tooltipster-links
   mkdocs_plugin: tooltipster-links
   github_id: zachhannum/mkdocs-tooltipster-links-plugin
@@ -1245,7 +1263,7 @@ projects:
   github_id: wilhelmer/mkdocs-unused-files
   pypi_id: mkdocs-unused-files
   labels: [plugin]
-  category: links-refs
+  category: quality
 - name: link-marker
   mkdocs_plugin: link-marker
   github_id: timmeinerzhagen/mkdocs-link-marker
@@ -1349,7 +1367,7 @@ projects:
   github_id: cesaremorel/markdown-inline-graphviz
   pypi_id: markdown-inline-graphviz-extension
   labels: [markdown]
-  category: markdown
+  category: charts
 - name: markdown-katex
   markdown_extension: markdown_katex
   gitlab_id: mbarkhau/markdown-katex
@@ -1452,7 +1470,7 @@ projects:
   github_id: apenwarr/mkdocs-exclude
   pypi_id: mkdocs-exclude
   labels: [plugin]
-  category: nav-pages
+  category: site-management
 - name: select-files
   mkdocs_plugin: select-files
   description: Filter pages for assignments
@@ -1489,7 +1507,7 @@ projects:
   github_id: unverbuggt/mkdocs-encryptcontent-plugin
   pypi_id: mkdocs-encryptcontent-plugin
   labels: [plugin, ng-tested]
-  category: nav-pages
+  category: site-management
 - name: awesome-list
   mkdocs_plugin: awesome-list
   github_id: carlosperate/mkdocs-awesome-list-plugin
@@ -1500,26 +1518,26 @@ projects:
   github_id: zachhannum/mkdocs-toc-sidebar-plugin
   pypi_id: mkdocs-toc-sidebar-plugin
   labels: [plugin]
-  category: nav-pages
+  category: search-toc
 - name: mkdocs-simple-hooks
   mkdocs_plugin: mkdocs-simple-hooks
   github_id: aklajnert/mkdocs-simple-hooks
   pypi_id: mkdocs-simple-hooks
   labels: [plugin]
-  category: nav-pages
+  category: code-exec-templating
 - name: schema-reader
   mkdocs_plugin: schema_reader
   github_id: magicaljellybeans/mkdocs_schema_reader
   pypi_id: mkdocs-schema-reader
   labels: [plugin]
   license: MIT
-  category: nav-pages
+  category: api-docs
 - name: pagenav-generator
   mkdocs_plugin: pagenav-generator
   github_id: Andre601/mkdocs-pagenav-generator
   labels: [plugin]
   license: MIT
-  category: nav-pages
+  category: search-toc
 - name: mkdocs-categories-plugin
   mkdocs_plugin: categories
   github_id: eddyluten/mkdocs-categories-plugin
@@ -1553,13 +1571,13 @@ projects:
   github_id: smarie/mkdocs-gallery
   pypi_id: mkdocs-gallery
   labels: [plugin]
-  category: nav-pages
+  category: notebooks
 - name: file-filter
   mkdocs_plugin: file-filter
   github_id: DariuszPorowski/mkdocs-file-filter-plugin
   pypi_id: mkdocs-file-filter-plugin
   labels: [plugin]
-  category: nav-pages
+  category: site-management
 - name: mkdocs-nav-weight
   mkdocs_plugin: mkdocs-nav-weight
   github_id: shu307/mkdocs-nav-weight
@@ -1571,7 +1589,7 @@ projects:
   github_id: eddyluten/mkdocs-live-edit-plugin
   pypi_id: mkdocs-live-edit-plugin
   labels: [plugin]
-  category: nav-pages
+  category: site-management
 - name: include directory to navigation
   mkdocs_plugin: include_dir_to_nav
   github_id: mysiki/mkdocs_include_dir_to_nav
@@ -1595,7 +1613,7 @@ projects:
   github_id: zachhannum/mkdocs-vim-md-tags-plugin
   pypi_id: mkdocs-vim-md-tags-plugin
   labels: [plugin]
-  category: nav-pages
+  category: site-management
 - name: Publisher for MkDocs - meta
   mkdocs_plugin: pub-meta
   description: Automatic navigation based on files metadata with URL name and publication status control
@@ -1621,7 +1639,7 @@ projects:
   github_id: thomaszwagerman/mkdocs-authors-plugin
   pypi_id: mkdocs-authors-plugin
   labels: [plugin]
-  category: nav-pages
+  category: git-info
 
 - name: mkdocs-spellcheck
   mkdocs_plugin: spellcheck
@@ -1664,7 +1682,7 @@ projects:
   github_id: costantinoai/mkdocs-task-collector
   pypi_id: mkdocs-task-collector
   labels: [plugin]
-  category: search-toc
+  category: nav-pages
 - name: localsearch
   mkdocs_plugin: localsearch
   github_id: wilhelmer/mkdocs-localsearch
@@ -1683,13 +1701,13 @@ projects:
   github_id: jldiaz/mkdocs-plugin-tags
   pypi_id: mkdocs-plugin-tags
   labels: [plugin]
-  category: search-toc
-- name: tags
+  category: nav-pages
+- name: auto-tag
   mkdocs_plugin: autotag
   github_id: six-two/mkdocs-auto-tag-plugin
   pypi_id: mkdocs-auto-tag-plugin
   labels: [plugin]
-  category: search-toc
+  category: nav-pages
 - name: extract listings
   mkdocs_plugin: extract_listings
   github_id: six-two/mkdocs-extract-listings-plugin
@@ -1738,7 +1756,7 @@ projects:
   github_id: M00nF1sh/mkdocs-helm
   pypi_id: mkdocs-helm
   labels: [plugin]
-  category: site-conversion
+  category: integrations
 - name: mkdocs-pandoc
   github_id: jgrassler/mkdocs-pandoc
   pypi_id: mkdocs-pandoc
@@ -1773,24 +1791,24 @@ projects:
   github_id: jdoiro3/mkdocs-multirepo-plugin
   pypi_id: mkdocs-multirepo-plugin
   labels: [plugin]
-  category: site-management
+  category: versions-repos
 - name: monorepo
   mkdocs_plugin: monorepo
   github_id: backstage/mkdocs-monorepo-plugin
   pypi_id: mkdocs-monorepo-plugin
   labels: [plugin, ng-tested]
-  category: site-management
+  category: versions-repos
 - name: multirepo
   github_id: wilhelmer/mkdocs-multirepo
   pypi_id: mkdocs-multirepo
   labels: []
-  category: site-management
+  category: versions-repos
 - name: multiple
   mkdocs_plugin: multiple
   github_id: experimaestro/mkdocs-multiple
   pypi_id: mkdocs-multiple
   labels: [plugin]
-  category: site-management
+  category: versions-repos
 - name: simple
   mkdocs_plugin: simple
   github_id: athackst/mkdocs-simple-plugin
@@ -1802,13 +1820,13 @@ projects:
   github_id: zayd62/mkdocs-versioning
   pypi_id: mkdocs-versioning
   labels: [plugin]
-  category: site-management
+  category: versions-repos
 - name: mike
   mkdocs_plugin: mike
   github_id: jimporter/mike
   pypi_id: mike
   labels: [plugin, ng-tested]
-  category: site-management
+  category: versions-repos
 - name: mkdocs-new-features-notifier
   mkdocs_plugin: mkdocs-new-features-notifier
   github_id: kevin-411/mkdocs-new-features-notifier
@@ -1825,18 +1843,18 @@ projects:
   github_id: octadocs/octadocs-adr
   pypi_id: octadocs-adr
   labels: [plugin]
-  category: site-management
+  category: nav-pages
 - name: MkDocs Merge
   github_id: ovasquez/mkdocs-merge
   pypi_id: mkdocs-merge
   labels: []
-  category: site-management
+  category: versions-repos
 - name: mkdocs-yamp
   mkdocs_plugin: yamp
   github_id: boozallen/mkdocs-yamp-plugin
   pypi_id: mkdocs-yamp
   labels: [plugin]
-  category: site-management
+  category: versions-repos
 - name: mkdocs-exclude-unused-files
   mkdocs_plugin: exclude-unused-files
   github_id: JonasDoesThings/mkdocs-exclude-unused-files
@@ -1854,13 +1872,13 @@ projects:
   github_id: leonardehrenfried/mkdocs-no-sitemap-plugin
   pypi_id: mkdocs-no-sitemap-plugin
   labels: [plugin]
-  category: site-management
+  category: seo-social
 - name: techdocs-core
   mkdocs_plugin: techdocs-core
   github_id: backstage/mkdocs-techdocs-core
   pypi_id: mkdocs-techdocs-core
   labels: [plugin, ng-tested]
-  category: site-management
+  category: integrations
 - name: same-dir
   mkdocs_plugin: same-dir
   github_id: oprypin/mkdocs-same-dir
@@ -1872,7 +1890,7 @@ projects:
   github_id: unmc-vcr/mkdocs-required-frontmatter-plugin
   pypi_id: mkdocs-required-frontmatter-plugin
   labels: [plugin]
-  category: site-management
+  category: quality
 - name: Publisher for MkDocs - debugger
   mkdocs_plugin: pub-debugger
   description: Advanced console and file logger from build and serve process
@@ -1891,7 +1909,7 @@ projects:
   github_id: virtualguard101/mkdocs-note
   pypi_id: mkdocs-note
   labels: [plugin]
-  category: site-management
+  category: markdown
 
 - name: mkdocs-embed-external-markdown
   mkdocs_plugin: external-markdown
@@ -1930,7 +1948,7 @@ projects:
   github_id: prcr/mkdocs-meta-descriptions-plugin
   pypi_id: mkdocs-meta-descriptions-plugin
   labels: [plugin]
-  category: snippets-include
+  category: seo-social
 - name: Markdown-Include
   markdown_extension: markdown_include.include
   github_id: cmacmackin/markdown-include
@@ -1948,7 +1966,7 @@ projects:
   github_id: glennmatthews/markdown-version-annotations
   pypi_id: markdown-version-annotations
   labels: [markdown]
-  category: snippets-include
+  category: markdown
 
 # Found on PyPI by .github/scripts/discover.py; the weekly update appends new ones below.
 - name: mkdocs-pixel-lab
@@ -1963,7 +1981,7 @@ projects:
   github_id: markgrafhq/mkdocs-markgraf
   pypi_id: mkdocs-markgraf
   labels: [plugin]
-  category: charts
+  category: media
 - name: mkdocs-treeview
   mkdocs_plugin: treeview
   github_id: lask79/mkdocs-treeview
@@ -2025,7 +2043,7 @@ projects:
   github_id: allscreenshots/mkdocs-og-image-plugin
   pypi_id: mkdocs-allscreenshots-og-screenshot
   labels: [plugin]
-  category: html-css
+  category: seo-social
 - name: mkdocs-openapi
   mkdocs_plugin: openapi
   github_id: byrnereese/mkdocs-openapi
@@ -2128,7 +2146,7 @@ projects:
   github_id: exordis/mkdocs-partial
   pypi_id: mkdocs-partial
   labels: [plugin]
-  category: site-management
+  category: versions-repos
 - name: mkdocs-cheatsheet
   mkdocs_plugin: cheatsheet
   github_id: luka-sherman/mkdocs-cheatsheet
@@ -2292,7 +2310,7 @@ projects:
   github_id: Gijsreyn/backstage-plugin-techdocs-addon-frontmatter
   pypi_id: mkdocs-techdocs-frontmatter
   labels: [plugin]
-  category: search-toc
+  category: integrations
 - name: mkdocs-source-links
   mkdocs_plugin: source-links
   github_id: filipchristiansen/mkdocs-source-links
@@ -2322,7 +2340,7 @@ projects:
   github_id: elgalu/mkdocs-hover-tooltip-popup
   pypi_id: mkdocs-hover-tooltip-popup
   labels: [plugin]
-  category: charts
+  category: links-refs
 - name: mkdocs-permalinks-plugin
   mkdocs_plugin: permalinks
   github_id: Mattlock0/mkdocs-permalinks-plugin
@@ -2346,7 +2364,7 @@ projects:
   github_id: maresin/mkdocs-adr-plugin
   pypi_id: mkdocs-adr-plugin
   labels: [plugin]
-  category: site-management
+  category: nav-pages
 - name: mkdocs-to-kirby
   mkdocs_plugin: mkdocs-to-kirby
   github_id: kreemer/mkdocs-to-kirby
@@ -2412,7 +2430,7 @@ projects:
   github_id: nuitsjp/mkdocs-svg-to-png
   pypi_id: mkdocs-svg-to-png
   labels: [plugin]
-  category: charts
+  category: media
 - name: mkdocs-ask-ai
   mkdocs_plugin: ask-ai
   github_id: mrkhachaturov/mkdocs-ask-ai
@@ -2484,7 +2502,7 @@ projects:
   github_id: julie-dujardin/mkdocs-external-custom-emojis
   pypi_id: mkdocs-external-custom-emojis
   labels: [plugin]
-  category: html-css
+  category: markdown
 - name: mkdocs-ai-summary-wcowin
   mkdocs_plugin: ai-summary
   github_id: Wcowin/Mkdocs-AI-Summary-Plus
@@ -2497,7 +2515,7 @@ projects:
   github_id: raineblog/mkdocs-advanced-seo
   pypi_id: mkdocs-advanced-seo
   labels: [plugin]
-  category: html-css
+  category: seo-social
 - name: mkdocs-editor-notes
   mkdocs_plugin: editor-notes
   github_id: dusktreader/mkdocs-editor-notes
@@ -2509,7 +2527,7 @@ projects:
   github_id: kkAyataka/mkdocs-decodiff-plugin
   pypi_id: mkdocs-decodiff-plugin
   labels: [plugin]
-  category: git-info
+  category: markdown
 - name: mkdocs-fun-plugin
   mkdocs_plugin: fun
   github_id: gbbirkisson/mkdocs-fun-plugin
@@ -2533,7 +2551,7 @@ projects:
   github_id: Epithumia/mkdocs-sqlite-console
   pypi_id: mkdocs-sqlite-console
   labels: [plugin]
-  category: code-exec-templating
+  category: notebooks
 - name: mkdocs-intersphinx
   mkdocs_plugin: intersphinx
   github_id: carreau/mkdocs_intersphinx
@@ -2587,7 +2605,7 @@ projects:
   github_id: daizutabi/mkdocs-nbsync
   pypi_id: mkdocs-nbsync
   labels: [plugin]
-  category: code-exec-templating
+  category: notebooks
 - name: mkdocs-link-cards
   mkdocs_plugin: link-cards
   github_id: marcoskeyser/mkdocs-link-cards
@@ -2605,7 +2623,7 @@ projects:
   github_id: atteggiani/mkdocs_include_stubs_plugin
   pypi_id: mkdocs-include-stubs-plugin
   labels: [plugin]
-  category: nav-pages
+  category: snippets-include
 - name: mkdocs-callouts-codeblock
   mkdocs_plugin: callouts
   github_id: yimoyuyan/mkdocs-callouts-codeblock
@@ -2618,7 +2636,7 @@ projects:
   github_id: Privatacc/mkdocs-auto-figure-list
   pypi_id: mkdocs-auto-figure-list
   labels: [plugin]
-  category: charts
+  category: media
 - name: mkdocs-mini-blog
   mkdocs_theme: mini-blog
   github_id: dpoulopoulos/mkdocs-mini-blog
@@ -2642,7 +2660,7 @@ projects:
   github_id: APinchofDill/mkdocs-media-gallery-plugin
   pypi_id: mkdocs-media-gallery-plugin
   labels: [plugin]
-  category: charts
+  category: media
 - name: mkdocs-md-preview
   mkdocs_plugin: md-preview
   github_id: Paulkm2006/mkdocs-md-preview
@@ -2654,7 +2672,7 @@ projects:
   github_id: APinchofDill/mkdocs-image-gallery-plugin
   pypi_id: mkdocs-image-gallery-plugin
   labels: [plugin]
-  category: charts
+  category: media
 - name: mkdocs-platform-plugin
   mkdocs_plugin: platform-content
   github_id: ralvarezdev/mkdocs-platform-plugin
@@ -2697,7 +2715,7 @@ projects:
   github_id: DmitriyReztsov/mkdocs_sitemap_exclusion
   pypi_id: mkdocs-sitemap-exclusion
   labels: [plugin]
-  category: site-management
+  category: seo-social
 - name: mkdocs-git-range
   mkdocs_plugin: git-range
   github_id: DevOpsJeremy/mkdocs-git-range
@@ -2727,7 +2745,7 @@ projects:
   github_id: cmsirbu/mkdocs-ansible-collection
   pypi_id: mkdocs-ansible-collection
   labels: [plugin]
-  category: nav-pages
+  category: api-docs
 - name: mkdocs-google-translate
   mkdocs_plugin: google-translate
   github_id: sondregronas/mkdocs-google-translate
@@ -2775,7 +2793,7 @@ projects:
   github_id: patrick-kidger/mkdocs_ipynb
   pypi_id: mkdocs-ipynb
   labels: [plugin]
-  category: code-exec-templating
+  category: notebooks
 - name: mkdocs-markupsafe-markdown-filter
   mkdocs_plugin: markupsafe-markdown-filter
   github_id: ntno/mkdocs-markupsafe-markdown-filter
@@ -2793,7 +2811,7 @@ projects:
   github_id: six-two/mkdocs-variable-randomizer-plugin
   pypi_id: mkdocs-variable-randomizer-plugin
   labels: [plugin]
-  category: code-exec-templating
+  category: notebooks
 - name: mkdocs-awesome-autolinks
   mkdocs_plugin: awesome-autolinks
   github_id: Johan-EU/mkdocs-awesome-autolinks
@@ -2817,7 +2835,7 @@ projects:
   github_id: StudyPavilion/mkdocs_pre_build_script
   pypi_id: mkdocs-pre-build-script
   labels: [plugin]
-  category: code-exec-templating
+  category: site-management
 - name: mkdocs-material-langly
   mkdocs_plugin: langly
   github_id: KemoPanzah/MkDocs-Material-Langly
@@ -2903,7 +2921,7 @@ projects:
   github_id: MoussaOudihat/mkdocs-xrepos-plugin
   pypi_id: mkdocs-xrepos-plugin
   labels: [plugin]
-  category: site-management
+  category: versions-repos
 - name: mkdocs-puml-file
   mkdocs_plugin: puml-file
   github_id: TomMeHo/mkdocs_puml_file
@@ -2939,7 +2957,7 @@ projects:
   github_id: ivishalgandhi/mkdocs-sql
   pypi_id: mkdocs-sql
   labels: [plugin]
-  category: code-exec-templating
+  category: notebooks
 - name: tlaguz.mkdocs-with-pdf
   mkdocs_plugin: with-pdf
   github_id: tlaguz/mkdocs-to-pdf
@@ -2965,7 +2983,7 @@ projects:
   pypi_id: mkdocs-multirepo-azdevops-plugin
   shadowed: [mkdocs_plugin]
   labels: [plugin]
-  category: site-management
+  category: versions-repos
 - name: mkdocs-page-actions
   mkdocs_plugin: page-actions
   github_id: byrnereese/mkdocs-page-actions
@@ -2977,7 +2995,7 @@ projects:
   github_id: onlinecompiler-io/mkdocs-onlinecompiler
   pypi_id: mkdocs-onlinecompiler
   labels: [plugin]
-  category: code-exec-templating
+  category: notebooks
 - name: mkdocs-docdive
   mkdocs_plugin: docdive
   github_id: thibaudnavarre/docdive
@@ -3001,7 +3019,7 @@ projects:
   github_id: vexyart/vexy-mkdocs-page-import
   pypi_id: vexy-mkdocs-page-import
   labels: [plugin]
-  category: nav-pages
+  category: snippets-include
 - name: mkdocs-releasekit
   mkdocs_plugin: releasekit
   github_id: sahiljhawar/mkdocs-releasekit

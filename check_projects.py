@@ -86,6 +86,7 @@ pool = concurrent.futures.ThreadPoolExecutor(4)
 available = {k: {} for k in _kind_to_label}
 
 futures = []
+seen_names = set()
 
 for project in projects:
     errors = []
@@ -94,6 +95,9 @@ for project in projects:
     if not name:
         errors.append("Project must have a 'name:'")
         continue
+    if name.lower() in seen_names:
+        errors.append(f"Another project is already named {name!r}: names must be unique")
+    seen_names.add(name.lower())
     category = project.get("category")
     if not category:
         errors.append("Project must have a 'category:'")

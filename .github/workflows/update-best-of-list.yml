@@ -56,8 +56,9 @@ jobs:
         # doesn't list yet (see .github/scripts/discover.py). A package listed
         # in discovery/ignore.yaml is never added. If PyPI can't be reached,
         # or more than 50 new packages turn up at once, nothing changes.
+        # Guessed categories that need a look go to the release notes.
         continue-on-error: true
-        run: python .github/scripts/discover.py --add
+        run: python .github/scripts/discover.py --add --review "$RUNNER_TEMP/category-review.md"
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
@@ -88,6 +89,12 @@ jobs:
           # rate limit; the workflow token works too, just more slowly.
           GITHUB_KEY: ${{ secrets.BEST_OF_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
           LIBRARIES_KEY: ${{ secrets.LIBRARIES_KEY }}
+
+      - name: List guessed categories in the release notes
+        run: |
+          if [ -f "$RUNNER_TEMP/category-review.md" ]; then
+            cat "$RUNNER_TEMP/category-review.md" >> latest-changes.md
+          fi
 
       - name: Check the result
         run: |

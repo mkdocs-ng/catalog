@@ -63,7 +63,11 @@ ICONS = {
     "api-docs": "code",
     "blogging": "pen-line",
     "charts": "chart-column",
-    "code-exec-templating": "terminal",
+    "media": "image",
+    "notebooks": "notebook-pen",
+    "code-exec-templating": "braces",
+    "versions-repos": "layers",
+    "seo-social": "megaphone",
     "git-info": "git-branch",
     "html-css": "paintbrush",
     "ai-llm": "sparkles",
@@ -75,7 +79,7 @@ ICONS = {
     "quality": "circle-check",
     "search-toc": "search",
     "site-conversion": "file-output",
-    "site-management": "wrench",
+    "site-management": "hammer",
     "snippets-include": "files",
 }
 
@@ -87,8 +91,12 @@ SHORT_CATEGORIES = {
     "theming": "Themes",
     "api-docs": "API docs",
     "blogging": "Blogging",
-    "charts": "Charts & images",
-    "code-exec-templating": "Code & templating",
+    "charts": "Diagrams",
+    "media": "Images & media",
+    "notebooks": "Notebooks",
+    "code-exec-templating": "Templating",
+    "versions-repos": "Versioning",
+    "seo-social": "SEO",
     "git-info": "Git info",
     "html-css": "HTML & CSS",
     "ai-llm": "AI & LLMs",
@@ -100,7 +108,7 @@ SHORT_CATEGORIES = {
     "quality": "Quality checks",
     "search-toc": "Search & TOC",
     "site-conversion": "PDF & export",
-    "site-management": "Site management",
+    "site-management": "Build tooling",
     "snippets-include": "Includes",
     "other": "Others",
 }
@@ -201,11 +209,35 @@ def yaml_lines() -> dict[str, int]:
     return lines
 
 
+def current_categories(config: dict):
+    """Look up a history row's category in projects.yaml.
+
+    projects.yaml is the source of truth: a project moved to another category
+    shows there at once, not only after the next weekly data update. Rows are
+    matched by name, then PyPI package, then GitHub repository (several
+    entries can share one package, like the Publisher for MkDocs plugins).
+    """
+    by_key: dict[str, str] = {}
+    for p in config["projects"]:
+        for key in (p.get("name"), p.get("pypi_id"), p.get("github_id")):
+            if key:
+                by_key.setdefault(str(key).lower(), p["category"])
+
+    def category_of(row: dict) -> str:
+        for key in (row.get("name"), row.get("pypi_id"), row.get("github_id")):
+            if key and key.lower() in by_key:
+                return by_key[key.lower()]
+        return row.get("category", "")
+
+    return category_of
+
+
 def load():
     config = yaml.safe_load((ROOT / "projects.yaml").read_text(encoding="utf-8"))
     labels = {p["name"]: as_list(p.get("labels")) for p in config["projects"]}
     categories = {c["category"]: plain_title(c["title"]) for c in config["categories"]}
     lines = yaml_lines()
+    category_of = current_categories(config)
 
     csv_path = sorted((ROOT / "history").glob("*_projects.csv"))[-1]
     data_date = csv_path.name.split("_")[0]
@@ -219,7 +251,7 @@ def load():
             {
                 "name": row["name"],
                 "description": text(row.get("description", "")),
-                "category": row["category"] if row["category"] in categories else "other",
+                "category": category if (category := category_of(row)) in categories else "other",
                 "type": main_type(project_labels),
                 "pypi": row.get("pypi_id", ""),
                 "github": row.get("github_url", ""),
@@ -249,7 +281,7 @@ def load():
     for p in projects:
         p["slug"] = unique(slugify(p["pypi"] or p["name"], "-") or "project", used)
         used.add(p["slug"])
-    return categories, projects, data_date
+    return categories, projects, data_date, category_of
 
 
 def normalize(name: str) -> str:
@@ -415,8 +447,8 @@ def badge_message(p: dict) -> str:
     return f"#{p['category_rank']} in {SHORT_CATEGORIES.get(p['category'], 'MkDocs')}"
 
 
-def old_ranks(data_date: str) -> dict[str, int]:
-    """Each project's place in its category about four weeks before data_date."""
+def old_ranks(data_date: str, category_of) -> dict[str, int]:
+    """Each project's place in its current category about four weeks before data_date."""
     target = datetime.fromisoformat(data_date) - timedelta(days=27)
     older = [p for p in sorted((ROOT / "history").glob("*_projects.csv"))
              if datetime.fromisoformat(p.name.split("_")[0]) <= target]
@@ -427,8 +459,9 @@ def old_ranks(data_date: str) -> dict[str, int]:
     rows.sort(key=lambda r: (-as_number(r.get("projectrank", "")), -as_number(r.get("star_count", "")), r["name"].lower()))
     ranks, counts = {}, {}
     for r in rows:
-        counts[r["category"]] = counts.get(r["category"], 0) + 1
-        ranks[r["name"]] = counts[r["category"]]
+        category = category_of(r)
+        counts[category] = counts.get(category, 0) + 1
+        ranks[r["name"]] = counts[category]
     return ranks
 
 
@@ -443,13 +476,13 @@ def rank_change(p: dict) -> str:
     return f' <span class="catalog-move catalog-move--{cls}" title="{abs(diff)} places {"up" if diff > 0 else "down"} in four weeks">{arrow}{abs(diff)}</span>'
 
 
-def enrich(projects: list[dict], data_date: str, now: datetime) -> dict:
+def enrich(projects: list[dict], data_date: str, now: datetime, category_of) -> dict:
     """Add trends, compatibility, health, ranks and replacements to each project."""
     trends = read_data("trends.json")
     compat = read_data("compat.json")
     zensical = read_data("zensical.json")
     replacements = read_data("replacements.yaml")
-    olds = old_ranks(data_date)
+    olds = old_ranks(data_date, category_of)
     by_pypi = {normalize(p["pypi"]): p for p in projects if p["pypi"]}
 
     counts: dict[str, int] = {}
@@ -952,9 +985,9 @@ def write_badges(projects: list[dict]) -> None:
 
 
 def main() -> None:
-    categories, projects, data_date = load()
+    categories, projects, data_date, category_of = load()
     now = datetime.now(timezone.utc)
-    meta = enrich(projects, data_date, now)
+    meta = enrich(projects, data_date, now, category_of)
     if DOCS.exists():
         shutil.rmtree(DOCS)
     shutil.copytree(STATIC, DOCS)  # logo, favicon, CSS, JS
