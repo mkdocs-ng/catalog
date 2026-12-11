@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Find MkDocs plugins and themes on PyPI that the catalog doesn't list yet.
 
-Every package on PyPI whose name contains "mkdocs" is a candidate. A candidate
+Every package on PyPI whose name contains "mkdocs" is a candidate, and so is
+every package released in the last two years that depends on MkDocs (or
+ProperDocs, MkDocs NG) or carries the "Framework :: MkDocs" classifier, found
+through ClickPy's copy of the PyPI metadata. A candidate
 counts as a plugin or theme when the wheel of its latest release declares a
 `mkdocs.plugins` or `mkdocs.themes` entry point. Only `entry_points.txt` is
 read from the wheel, through HTTP range requests, so a full scan takes a few
@@ -211,6 +214,25 @@ def monthly_downloads(names: list[str]) -> dict[str, int] | None:
     return {project: int(count) for project, count in (row.split("\t") for row in rows if row)}
 
 
+def mkdocs_dependents(max_age_days: int) -> set[str]:
+    """Packages without "mkdocs" in the name that depend on MkDocs or say they are for it."""
+    requirement = r"^(mkdocs|properdocs|mkdocs-ng)\\s*([<>=!~( ;\\[]|$)"
+    sql = (
+        "SELECT DISTINCT name FROM pypi.projects "
+        "WHERE positionCaseInsensitive(name, 'mkdocs') = 0 "
+        f"AND upload_time > now() - INTERVAL {int(max_age_days)} DAY "
+        "AND (has(classifiers, 'Framework :: MkDocs') OR arrayExists(r -> match(lower(r), "
+        f"'{requirement}') AND NOT match(lower(r), 'extra *=='), requires_dist)) FORMAT TSV"
+    )
+    request = urllib.request.Request(CLICKPY, data=sql.encode(), headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(request, timeout=120) as response:
+            return {line for line in response.read().decode().splitlines() if line}
+    except OSError as e:
+        print(f"  could not get MkDocs dependents from ClickPy: {e}", file=sys.stderr)
+        return set()
+
+
 def guess_category(name: str, summary: str, is_theme: bool) -> tuple[str | None, bool]:
     """The best-guess category, and whether that guess is sure enough."""
     if is_theme:
@@ -371,9 +393,12 @@ def main() -> int:
             timeout=120,
         ).read()
     )
-    names = sorted(p["name"] for p in index["projects"] if "mkdocs" in p["name"].lower())
+    named = {p["name"] for p in index["projects"] if "mkdocs" in p["name"].lower()}
+    dependents = mkdocs_dependents(args.max_age_days)
+    names = sorted(named | dependents, key=str.lower)
     todo = [n for n in names if normalize(n) not in known_pypi and normalize(n) not in ignored]
-    print(f"{len(names)} PyPI packages named *mkdocs*, {len(todo)} not in the catalog or ignore list", file=sys.stderr)
+    print(f"{len(named)} PyPI packages named *mkdocs*, {len(dependents)} others that depend on MkDocs; "
+          f"{len(todo)} not in the catalog or ignore list", file=sys.stderr)
 
     with concurrent.futures.ThreadPoolExecutor(args.workers) as pool:
         packages = list(pool.map(inspect, todo))
