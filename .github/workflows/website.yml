@@ -28,7 +28,7 @@ on:
       - "data/**"
       - ".github/workflows/website.yml"
   workflow_run:
-    workflows: [update-best-of-list, compat]
+    workflows: [update-best-of-list, compat, claim]
     types: [completed]
     branches: [main]
   workflow_dispatch:

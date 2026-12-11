@@ -1,0 +1,29 @@
+name: "🏷️ Claim a project"
+description: Maintain a plugin or theme in the catalog? Claim its page and add a note for readers.
+title: "Claim: "
+labels: [claim]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Claiming marks the project's catalog page as **claimed by you** and shows your note under "From the maintainers".
+        A bot checks that you maintain the repository: you own it, are a public member of the organization
+        that owns it, or are one of its three biggest contributors. Then it updates `projects.yaml` and closes
+        this issue. If the check can't confirm it, a person looks at the request.
+  - type: input
+    id: project
+    attributes:
+      label: Project
+      description: The project's name or PyPI package, as the catalog shows it.
+      placeholder: mkdocs-glightbox
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Note for readers
+      description: >-
+        Optional, up to 500 characters of plain Markdown (no HTML or images): when to pick this project,
+        what it replaces, or what to watch out for. Leave it empty to only mark the page as claimed (an existing note stays).
+    validations:
+      required: false

@@ -1,0 +1,38 @@
+name: claim
+
+# A maintainer claims a project's page through the "Claim a project" issue form.
+# The script checks that the issue's author maintains the project's repository,
+# adds them as `maintainers` (and their note) in projects.yaml, pushes to main
+# and closes the issue. The issue text only reaches the script as data.
+
+on:
+  issues:
+    types: [opened, reopened]
+
+permissions: {}
+
+concurrency:
+  group: claim
+  cancel-in-progress: false
+
+jobs:
+  claim:
+    if: startsWith(github.event.issue.title, 'Claim')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Check and apply the claim
+        run: python .github/scripts/claim.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
