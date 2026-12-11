@@ -1,7 +1,7 @@
 # Builds the catalog website (https://catalog.mkdocs-ng.org/) with
 # MkDocs NG and Sumi, and publishes it to GitHub Pages.
 #
-# The weekly update and the compatibility test push with the workflow token,
+# The weekly update, the compatibility test and the usage scan push with the workflow token,
 # which doesn't start other workflows, so this one also runs when
 # update-best-of-list or compat finishes.
 #
@@ -28,7 +28,7 @@ on:
       - "data/**"
       - ".github/workflows/website.yml"
   workflow_run:
-    workflows: [update-best-of-list, compat, claim]
+    workflows: [update-best-of-list, compat, claim, usage]
     types: [completed]
     branches: [main]
   workflow_dispatch:

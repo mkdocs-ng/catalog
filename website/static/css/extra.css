@@ -111,3 +111,26 @@
 .catalog-duel .key--b { border-top: 2px dashed var(--sumi-fg-3); }
 .catalog-versus td:first-child { color: var(--sumi-fg-2); white-space: nowrap; }
 .catalog-versus td:not(:first-child) { width: 40%; }
+
+/* Usage: "used by" bars and notable users (usage.py) */
+.catalog-share {
+    display: inline-block; width: 56px; height: 6px; margin-right: 8px; vertical-align: middle;
+    border-radius: 3px; background: var(--sumi-line); overflow: hidden;
+}
+.catalog-share i { display: block; height: 100%; border-radius: 3px; background: var(--sumi-accent); }
+.catalog-users { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; }
+.catalog-user {
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+    color: var(--sumi-fg-2); font-size: 13px; text-decoration: none;
+}
+.sumi-prose a.catalog-user { color: var(--sumi-fg-2); text-decoration: none; }
+.sumi-prose a.catalog-user:hover { color: var(--sumi-link); }
+.catalog-user img { border-radius: 4px; background: var(--sumi-line); flex: none; }
+.catalog-user small { color: var(--sumi-fg-3); font-variant-numeric: tabular-nums; }
+.catalog-notable .catalog-users { gap: 8px; }
+.sumi-prose .catalog-notable a.catalog-user {
+    padding: 4px 10px 4px 6px; border: 1px solid var(--sumi-line-2); border-radius: 999px;
+    color: var(--sumi-fg); font-size: 14px;
+}
+.sumi-prose .catalog-notable a.catalog-user:hover { border-color: var(--sumi-link); color: var(--sumi-link); }
+.catalog-used td:last-child { white-space: normal; }

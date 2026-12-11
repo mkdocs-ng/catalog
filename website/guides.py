@@ -380,8 +380,11 @@ def monthly_report(months: list[str], i: int, projects: list[dict], g) -> str:
               "datePublished": f"{month}-01", "about": "MkDocs plugins"}
     lead_ = (f"The {len(pool)} projects in the catalog were downloaded {total:,} times in {month_name(month)}, "
              f"{change(total, total_before)} on {month_name(before)}.")
+    used = []
+    if i == len(months) - 1 and g.usage.load(g):  # usage is only known from now on
+        used = g.usage.report_section(projects, g.usage.load(g), g)
     return "\n".join(["---", f"seo_title: {quoted(title)}", f"description: {quoted(description)}", schema_line(schema),
-                      "---", "", f"# {title}", "", lead_, "", *report_tables(pool, i, g), "---", "", REPORT_NOTE, ""])
+                      "---", "", f"# {title}", "", lead_, "", *report_tables(pool, i, g), *used, "---", "", REPORT_NOTE, ""])
 
 
 def yearly_report(months: list[str], year: str, projects: list[dict], g, draft: bool) -> str:
@@ -422,7 +425,10 @@ def yearly_report(months: list[str], year: str, projects: list[dict], g, draft: 
     out += ["## Most downloaded", "", "| # | Project | Category | Downloads | vs year before |", "| --- | --- | --- | --- | --- |"]
     out += [f"| {n} | {link(x, p, g)} | {g.SHORT_CATEGORIES.get(x['category'], '')} | {cur[x['slug']]:,} "
             f"| {change(cur[x['slug']], prev[x['slug']])} |" for n, x in enumerate(top, 1)]
-    out += ["{.striped .catalog-board}", "", "---", "", REPORT_NOTE, ""]
+    out += ["{.striped .catalog-board}", ""]
+    if g.usage.load(g):
+        out += g.usage.report_section(projects, g.usage.load(g), g)
+    out += ["---", "", REPORT_NOTE, ""]
     return "\n".join(out)
 
 
@@ -459,6 +465,9 @@ def catalog_json(projects: list[dict], categories: dict, data_date: str, g) -> s
             "plugins": p["plugins"] or None, "theme": p["theme"] or None, "markdown_extensions": p["extensions"] or None,
             "replaced_by": (r["project"]["name"] if r and r["project"] else (r["builtin"] if r else None)),
             "badge": f"{g.SITE_URL}badge/{p['slug']}.svg",
+            "used_by_repos": p["usage"]["repos"] if p.get("usage") else None,
+            "notable_users": [r for r, _ in p["usage"]["notable"]] if p.get("usage") else None,
+            "usage_badge": f"{g.SITE_URL}badge/{p['slug']}-usage.svg" if p.get("usage") else None,
         })
     return json.dumps({
         "name": "MkDocs Catalog", "url": g.SITE_URL, "updated": data_date, "license": "CC-BY-SA-4.0",
