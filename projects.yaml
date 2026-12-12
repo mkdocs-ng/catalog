@@ -509,7 +509,7 @@ projects:
   github_id: timvink/mkdocs-table-reader-plugin
   pypi_id: mkdocs-table-reader-plugin
   labels: [plugin]
-  category: charts
+  category: snippets-include
 - name: charts
   mkdocs_plugin: charts
   github_id: timvink/mkdocs-charts-plugin
@@ -614,6 +614,7 @@ projects:
   category: media
 - name: import-statement
   mkdocs_plugin: import-statement
+  description: Inserts images and tables from files into Markdown pages.
   github_id: Rj40x40/mkdocs-import-statement-plugin
   pypi_id: mkdocs-import-statement-plugin
   labels: [plugin]
@@ -668,12 +669,14 @@ projects:
   category: charts
 - name: image-formatter-plugin
   mkdocs_plugin: image-formatter
+  description: Sets image sizes across the site.
   github_id: ASypula/mkdocs-image-formatter-plugin
   pypi_id: mkdocs-image-formatter-plugin
   labels: [plugin]
   category: media
 - name: inline-svg
   mkdocs_plugin: inline-svg
+  description: Inlines SVG images into the HTML output.
   github_id: rajguru7/mkdocs-plugin-inline-svg-mod
   pypi_id: mkdocs-plugin-inline-svg-mod
   labels: [plugin]
@@ -1126,7 +1129,7 @@ projects:
   github_id: pa-decarvalho/mkdocs-asciinema-player
   pypi_id: mkdocs-asciinema-player
   labels: [plugin]
-  category: integrations
+  category: media
 - name: Vercel Password Protection
   mkdocs_plugin: vercel_pw
   github_id: six-two/mkdocs-vercel-pw-plugin
@@ -1381,6 +1384,7 @@ projects:
   labels: [markdown]
   category: markdown
 - name: Django Static Image
+  description: Python-Markdown extension that wraps image sources in Django's static tag.
   homepage: https://pypi.org/project/markdown-djangostaticimage/
   markdown_extension: django_static_image
   bitbucket_id: melvinkcx/markdown-extension-django-static-image
@@ -1455,6 +1459,7 @@ projects:
   category: markdown
 - name: caption
   markdown_extension: [caption, image_captions, table_captions]
+  description: Python-Markdown extensions that add numbered, styled captions to images, tables and code listings.
   github_id: flywire/caption
   labels: [markdown]
   category: markdown
@@ -1565,9 +1570,10 @@ projects:
   labels: [plugin]
   category: nav-pages
 - name: mkdocs-pug
+  description: Compiles Pug templates in the theme directories to HTML.
   pypi_id: mkdocs-pug
   labels: []
-  category: nav-pages
+  category: code-exec-templating
 - name: SWAN Gallery
   mkdocs_plugin: swangallery
   github_id: swan-cern/mkdocs-swangallery
@@ -1703,7 +1709,7 @@ projects:
   pypi_id: mkdocs-exclude-search
   labels: [plugin]
   category: search-toc
-- name: tags
+- name: mkdocs-plugin-tags
   mkdocs_plugin: tags
   description: Processes tags in yaml metadata
   github_id: jldiaz/mkdocs-plugin-tags
@@ -2102,6 +2108,7 @@ projects:
   category: charts
 - name: mkdocs-topoviewer
   mkdocs_plugin: topoviewer
+  description: Embeds TopoViewer network topology diagrams, written as declarative YAML, in MkDocs pages.
   github_id: asadarafat/topoviewer
   pypi_id: mkdocs-topoviewer
   labels: [plugin]
@@ -2136,33 +2143,38 @@ projects:
   github_id: mikilabs/qmdc
   pypi_id: qmdc-mkdocs
   labels: [plugin]
-  category: integrations
+  category: ai-llm
 - name: mkdocs-light-dark-toggle
   mkdocs_plugin: light_dark_toggle
+  description: An always visible two-button light/dark switch for Material for MkDocs, in place of the single palette toggle.
   github_id: luka-sherman/mkdocs-light-dark-toggle
   pypi_id: mkdocs-light-dark-toggle
   labels: [plugin]
   category: html-css
 - name: mkdocs-audience-toggle
   mkdocs_plugin: audience_toggle
+  description: A content-mode switch for Material for MkDocs (e.g. Essentials and Advanced) that shows or hides marked content per mode.
   github_id: luka-sherman/mkdocs-audience-toggle
   pypi_id: mkdocs-audience-toggle
   labels: [plugin]
   category: html-css
 - name: mkdocs-partial
   mkdocs_plugin: [docs_package, partial_docs]
+  description: Builds one site from documentation spread over several repositories or packages, and shares configuration and UI between sites.
   github_id: exordis/mkdocs-partial
   pypi_id: mkdocs-partial
   labels: [plugin]
   category: versions-repos
 - name: mkdocs-cheatsheet
   mkdocs_plugin: cheatsheet
+  description: Builds a linked cheatsheet card grid from flagged headings across the site, for Material for MkDocs.
   github_id: luka-sherman/mkdocs-cheatsheet
   pypi_id: mkdocs-cheatsheet
   labels: [plugin]
   category: nav-pages
 - name: mkdocs-nested-tabs
   mkdocs_plugin: nested-tabs
+  description: Shows two levels of navigation tabs in Material for MkDocs instead of a hover-only dropdown.
   github_id: luka-sherman/mkdocs-nested-tabs
   pypi_id: mkdocs-nested-tabs
   labels: [plugin]
@@ -2188,6 +2200,7 @@ projects:
   category: theming
 - name: mkdocs-wikilinks-plugin
   mkdocs_plugin: ezlinks
+  description: Links to other pages by name with wiki-style links.
   github_id: carlos-truong/mkdocs-wikilinks
   pypi_id: mkdocs-wikilinks-plugin
   shadowed: [mkdocs_plugin]
@@ -2201,6 +2214,7 @@ projects:
   category: links-refs
 - name: mkdocs-owl-api
   mkdocs_plugin: owl-api
+  description: Renders AsyncAPI and OpenAPI specifications as reference pages.
   github_id: techdocs-owl/mkdocs-owl-api
   pypi_id: mkdocs-owl-api
   labels: [plugin]
@@ -2225,12 +2239,14 @@ projects:
   category: markdown
 - name: mkdocs-autotranslate
   mkdocs_plugin: autotranslate
+  description: Finds blog posts missing in a language tree and translates them with DeepL.
   github_id: Aldo-f/mkdocs-autotranslate
   pypi_id: mkdocs-autotranslate
   labels: [plugin]
   category: i18n-l10n
 - name: mkdocs-related-content-plugin
   mkdocs_plugin: related-content
+  description: Lists related pages for every tagged page, based on shared tags, for use in templates.
   github_id: guts/mkdocs-related-content
   pypi_id: mkdocs-related-content-plugin
   labels: [plugin]
@@ -2243,6 +2259,7 @@ projects:
   category: code-exec-templating
 - name: mkdocs-webmention
   mkdocs_plugin: webmention
+  description: Receives Webmentions and shows them on MkDocs pages.
   github_id: liWanr/mkdocs-webmention
   pypi_id: mkdocs-webmention
   labels: [plugin]
@@ -2261,6 +2278,7 @@ projects:
   category: snippets-include
 - name: mkdocs-feed
   mkdocs_plugin: feed
+  description: RSS 2.0 feeds for MkDocs sites, with one feed per language and dates taken from git.
   github_id: liWanr/mkdocs-feed
   pypi_id: mkdocs-feed
   labels: [plugin]
@@ -2282,13 +2300,13 @@ projects:
   github_id: hectorespert/mkdocs-clickup
   pypi_id: mkdocs-clickup
   labels: [plugin]
-  category: integrations
+  category: site-conversion
 - name: mkdocs-piper-tts
   mkdocs_plugin: piper-tts
   github_id: risajef/mkdocs-piper-tts
   pypi_id: mkdocs-piper-tts
   labels: [plugin]
-  category: integrations
+  category: media
 - name: mkdocs-llmstxt-md
   mkdocs_plugin: llmstxt-md
   github_id: noklam/mkdocs-llmstxt-md
@@ -2303,6 +2321,7 @@ projects:
   category: ai-llm
 - name: mkdocs-agentready
   mkdocs_plugin: agentready
+  description: Submits the site to AgentReady after every build so AI agents can query it over MCP.
   github_id: AshutoshRaj97/agentready-mcp
   pypi_id: mkdocs-agentready
   labels: [plugin]
@@ -2345,10 +2364,11 @@ projects:
   category: search-toc
 - name: mkdocs-hover-tooltip-popup
   mkdocs_plugin: hover-tooltip-popup
+  description: Hover tooltips for each node, plus pan and zoom, on Mermaid and D2 diagrams and images.
   github_id: elgalu/mkdocs-hover-tooltip-popup
   pypi_id: mkdocs-hover-tooltip-popup
   labels: [plugin]
-  category: links-refs
+  category: media
 - name: mkdocs-permalinks-plugin
   mkdocs_plugin: permalinks
   github_id: Mattlock0/mkdocs-permalinks-plugin
@@ -2357,6 +2377,7 @@ projects:
   category: links-refs
 - name: mkdocs-lex-plugin
   mkdocs_plugin: lex
+  description: Renders .lex files as pages, with no precompilation step.
   github_id: lex-fmt/mkdocs-lex
   pypi_id: mkdocs-lex-plugin
   labels: [plugin]
@@ -2375,12 +2396,14 @@ projects:
   category: nav-pages
 - name: mkdocs-to-kirby
   mkdocs_plugin: mkdocs-to-kirby
+  description: Converts an MkDocs site into a Kirby CMS content structure.
   github_id: kreemer/mkdocs-to-kirby
   pypi_id: mkdocs-to-kirby
   labels: [plugin]
   category: site-conversion
 - name: mkdocs-asciidoctor-backend
   mkdocs_plugin: asciidoctor_backend
+  description: Builds AsciiDoc pages with Asciidoctor in an MkDocs site.
   github_id: aireilly/mkdocs-asciidoctor-backend
   pypi_id: mkdocs-asciidoctor-backend
   labels: [plugin]
@@ -2393,6 +2416,7 @@ projects:
   category: charts
 - name: mkdocs-command-generator
   mkdocs_plugin: command-generator
+  description: Builds tables of copyable commands, one per combination of options, from a short Markdown list.
   github_id: mtsokol/mkdocs-command-generator
   pypi_id: mkdocs-command-generator
   labels: [plugin]
@@ -2435,6 +2459,7 @@ projects:
   category: nav-pages
 - name: mkdocs-svg-to-png
   mkdocs_plugin: svg-to-png
+  description: Converts SVG files to PNG images during the build.
   github_id: nuitsjp/mkdocs-svg-to-png
   pypi_id: mkdocs-svg-to-png
   labels: [plugin]
@@ -2453,16 +2478,18 @@ projects:
   category: markdown
 - name: mkdocs-mermaid-to-svg
   mkdocs_plugin: mermaid-to-svg
+  description: Turns Mermaid diagrams into static SVG images at build time.
   github_id: nuitsjp/mkdocs-mermaid-to-svg
   pypi_id: mkdocs-mermaid-to-svg
   labels: [plugin]
   category: charts
 - name: mkdocs-nodegraph
   mkdocs_plugin: nodegraph
+  description: An interactive network graph of the documentation's structure, for Material for MkDocs.
   github_id: yonge123/mkdocs-nodegraph
   pypi_id: mkdocs-nodegraph
   labels: [plugin]
-  category: charts
+  category: nav-pages
 - name: mkdocs-zen-mode
   mkdocs_plugin: zen-mode
   github_id: nitaibezerra/mkdocs-zen-mode
@@ -2544,6 +2571,7 @@ projects:
   category: code-exec-templating
 - name: mkdocs-carbon
   mkdocs_theme: carbon
+  description: A Carbon Design System theme for MkDocs, with a three-column responsive layout.
   github_id: durera/mkdocs-carbon
   pypi_id: mkdocs-carbon
   labels: [theme]
@@ -2562,6 +2590,7 @@ projects:
   category: notebooks
 - name: mkdocs-intersphinx
   mkdocs_plugin: intersphinx
+  description: Generates a Sphinx-compatible objects.inv so other projects can cross-reference the site with intersphinx.
   github_id: carreau/mkdocs_intersphinx
   pypi_id: mkdocs-intersphinx
   labels: [plugin]
@@ -2574,6 +2603,7 @@ projects:
   category: site-conversion
 - name: mkdocs-confluence-publisher
   mkdocs_plugin: confluence-publisher
+  description: Publishes MkDocs documentation to Confluence.
   github_id: johnny/mkdocs-confluence-publisher
   pypi_id: mkdocs-confluence-publisher
   labels: [plugin]
@@ -2601,7 +2631,7 @@ projects:
   github_id: six-two/mkdocs-search-links-plugin
   pypi_id: mkdocs-search-links-plugin
   labels: [plugin]
-  category: search-toc
+  category: links-refs
 - name: mkdocs-extrafiles
   mkdocs_plugin: extrafiles
   github_id: paddy74/mkdocs-extrafiles
@@ -2616,6 +2646,7 @@ projects:
   category: notebooks
 - name: mkdocs-link-cards
   mkdocs_plugin: link-cards
+  description: Discord-style link preview cards, built at build time with Material for MkDocs styles.
   github_id: marcoskeyser/mkdocs-link-cards
   pypi_id: mkdocs-link-cards
   labels: [plugin]
@@ -2628,12 +2659,14 @@ projects:
   category: links-refs
 - name: mkdocs-include-stubs-plugin
   mkdocs_plugin: include-stubs
+  description: Includes single pages from several GitHub branches of a repository in one build.
   github_id: atteggiani/mkdocs_include_stubs_plugin
   pypi_id: mkdocs-include-stubs-plugin
   labels: [plugin]
   category: snippets-include
 - name: mkdocs-callouts-codeblock
   mkdocs_plugin: callouts
+  description: Converts Obsidian-style callouts written as code blocks into MkDocs admonitions.
   github_id: yimoyuyan/mkdocs-callouts-codeblock
   pypi_id: mkdocs-callouts-codeblock
   shadowed: [mkdocs_plugin]
@@ -2641,6 +2674,7 @@ projects:
   category: markdown
 - name: mkdocs-auto-figure-list
   mkdocs_plugin: auto-figure-list
+  description: Numbers figures and builds a list of figures automatically.
   github_id: Privatacc/mkdocs-auto-figure-list
   pypi_id: mkdocs-auto-figure-list
   labels: [plugin]
@@ -2659,6 +2693,7 @@ projects:
   category: nav-pages
 - name: mkdocs_notion_plugin
   mkdocs_plugin: notion
+  description: Publishes MkDocs pages to Notion.
   github_id: cartaorobbin/mkdocs-notion-plugin
   pypi_id: mkdocs-notion-plugin
   labels: [plugin]
@@ -2735,15 +2770,16 @@ projects:
   github_id: aeskildsen/mkdocs-wavesurfer
   pypi_id: mkdocs-wavesurfer
   labels: [plugin]
-  category: snippets-include
+  category: media
 - name: mkdocs-audiotag
   mkdocs_plugin: mkdocs-audiotag
   github_id: aeskildsen/mkdocs-audiotag
   pypi_id: mkdocs-audiotag
   labels: [plugin]
-  category: snippets-include
+  category: media
 - name: mkdocs-gemini-chatbot
   mkdocs_plugin: gemini-chatbot
+  description: Adds a chatbot powered by Google Gemini to the documentation site.
   github_id: vimmoos/mkdocs-gemini-chatbot
   pypi_id: mkdocs-gemini-chatbot
   labels: [plugin]
@@ -2762,6 +2798,7 @@ projects:
   category: i18n-l10n
 - name: mkdocs-include-folders
   mkdocs_plugin: include-folders
+  description: Includes a subfolder of a top-level tree in the site.
   github_id: hhdale/mkdocs-include-folders
   pypi_id: mkdocs-include-folders
   labels: [plugin]
@@ -2780,12 +2817,14 @@ projects:
   category: ai-llm
 - name: mkdocs-suppress-logs-plugin
   mkdocs_plugin: suppress_logs
+  description: Hides unwanted MkDocs log messages that match a pattern.
   github_id: darrelk/mkdocs-suppress-logs-plugin
   pypi_id: mkdocs-suppress-logs-plugin
   labels: [plugin]
   category: site-management
 - name: mkdocs-export-confluence
   mkdocs_plugin: mkdocs-export-confluence
+  description: Uploads MkDocs pages to Confluence through the Confluence REST API.
   github_id: kreemer/mkdocs-export-confluence
   pypi_id: mkdocs-export-confluence
   labels: [plugin]
@@ -2822,12 +2861,14 @@ projects:
   category: notebooks
 - name: mkdocs-awesome-autolinks
   mkdocs_plugin: awesome-autolinks
+  description: Links to pages without writing the full relative path, and builds navigation from the file structure.
   github_id: Johan-EU/mkdocs-awesome-autolinks
   pypi_id: mkdocs-awesome-autolinks
   labels: [plugin]
   category: links-refs
 - name: mkdocs-hr-plugin
   mkdocs_plugin: hr
+  description: Turns text between triple dashes into horizontal rule elements.
   github_id: Auzers/mkdocs-hr-plugin
   pypi_id: mkdocs-hr-plugin
   labels: [plugin]
@@ -2840,12 +2881,14 @@ projects:
   category: markdown
 - name: mkdocs-pre-build-script
   mkdocs_plugin: mkdocs-pre-build-script
+  description: Runs a Python script before each build.
   github_id: StudyPavilion/mkdocs_pre_build_script
   pypi_id: mkdocs-pre-build-script
   labels: [plugin]
   category: site-management
 - name: mkdocs-material-langly
   mkdocs_plugin: langly
+  description: Multilingual content for Material for MkDocs sites, with automatic translation through DeepL.
   github_id: KemoPanzah/MkDocs-Material-Langly
   pypi_id: mkdocs-material-langly
   labels: [plugin]
@@ -2871,18 +2914,21 @@ projects:
   category: git-info
 - name: mkdocs-import-stat-plugin
   mkdocs_plugin: import-stat
+  description: Imports files into pages with @import statements, like Markdown Preview Enhanced.
   github_id: q9090960bnb3/mkdocs-import-stat-plugin
   pypi_id: mkdocs-import-stat-plugin
   labels: [plugin]
   category: snippets-include
 - name: mkdocs-gherkin-plugin
   mkdocs_plugin: gherkin-plugin
+  description: Adds Cucumber test results to living documentation pages.
   github_id: sashokbg/mkdocs-gherkin-plugin
   pypi_id: mkdocs-gherkin-plugin
   labels: [plugin]
   category: integrations
 - name: mkdocs-nav-async
   mkdocs_plugin: nav_async
+  description: Keeps the navigation in one file and loads it asynchronously on every page, so large sites have smaller pages.
   github_id: 0x10-z/mkdocs-nav-async
   pypi_id: mkdocs-nav-async
   labels: [plugin]
@@ -2895,6 +2941,7 @@ projects:
   category: site-conversion
 - name: mkdocs-build-cache-plugin
   mkdocs_plugin: build-cache
+  description: Skips the build when nothing changed, by hashing the configuration and documentation files.
   github_id: mrzysztof/mkdocs-build-cache-plugin
   pypi_id: mkdocs-build-cache-plugin
   labels: [plugin]
@@ -2908,6 +2955,7 @@ projects:
   category: html-css
 - name: mkdocs-calendar-plugin
   mkdocs_plugin: calendar
+  description: Adds calendar information to the extra configuration for use in pages and templates.
   github_id: supcik/mkdocs-calendar-plugin
   pypi_id: mkdocs-calendar-plugin
   labels: [plugin]
@@ -2926,6 +2974,7 @@ projects:
   category: nav-pages
 - name: mkdocs-xrepos-plugin
   mkdocs_plugin: xrepos
+  description: Builds documentation from several repositories into one site.
   github_id: MoussaOudihat/mkdocs-xrepos-plugin
   pypi_id: mkdocs-xrepos-plugin
   labels: [plugin]
@@ -2956,12 +3005,14 @@ projects:
   category: charts
 - name: mkdocs-content-tabs
   mkdocs_plugin: content-tabs
+  description: Converts Obsidian content tabs into MkDocs content tabs.
   github_id: epleone/mkdocs-content-tabs
   pypi_id: mkdocs-content-tabs
   labels: [plugin]
   category: markdown
 - name: mkdocs-sql
   mkdocs_plugin: sql
+  description: Runs SQL queries at build time and shows their results in pages.
   github_id: ivishalgandhi/mkdocs-sql
   pypi_id: mkdocs-sql
   labels: [plugin]
@@ -2975,12 +3026,14 @@ projects:
   category: site-conversion
 - name: mkdocs-openapi-markdown-plugin
   mkdocs_plugin: openapi_markdown
+  description: Generates Markdown reference pages from an OpenAPI document.
   github_id: vrerv/mkdocs-openapi-markdown-plugin
   pypi_id: mkdocs-openapi-markdown-plugin
   labels: [plugin]
   category: api-docs
 - name: mkdocs-timetoread-zh
   mkdocs_plugin: timetoread-zh
+  description: Shows an estimated reading time on pages, with support for Chinese and other languages.
   github_id: libukai/mkdocs-timetoread-zh
   pypi_id: mkdocs-timetoread-zh
   labels: [plugin]
@@ -3006,6 +3059,7 @@ projects:
   category: notebooks
 - name: mkdocs-docdive
   mkdocs_plugin: docdive
+  description: Renders Mermaid code blocks as interactive docdive diagrams.
   github_id: thibaudnavarre/docdive
   pypi_id: mkdocs-docdive
   labels: [plugin]

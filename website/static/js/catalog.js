@@ -23,6 +23,34 @@
     if (matchMedia("(max-width: 860px)").matches) box.open = false;
   });
 
+  // Ranked lists (boards.py): a box that filters the rows of its section.
+  $$("input[data-filter]").forEach(function (input) {
+    var section = input.closest("section") || doc;
+    var rows = $$("[data-rows] > li", section);
+    var empty = $("[data-empty]", section);
+    input.addEventListener("input", function () {
+      var words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      var shown = 0;
+      rows.forEach(function (li) {
+        var text = li.dataset.text || "";
+        var hit = words.every(function (w) { return text.indexOf(w) !== -1; });
+        li.hidden = !hit;
+        if (hit) shown++;
+      });
+      if (empty) empty.hidden = shown > 0;
+    });
+  });
+  var filterBox = $("input[data-filter]");
+  if (filterBox && !$("input[data-q]")) {
+    doc.addEventListener("keydown", function (e) {
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+      var t = e.target;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      e.preventDefault();
+      filterBox.focus();
+    });
+  }
+
   var root = $("[data-browse]");
   var gridEl = root && $("[data-grid]", root);
   if (!gridEl) return;
