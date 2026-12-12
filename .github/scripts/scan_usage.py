@@ -28,7 +28,8 @@ goes, so an interrupted scan can carry on where it stopped, and the size slices
 of a finished search go to --plan, so the next search skips most of the
 splitting.
 
-MkDocs NG's own projects (OWN) are left out: the catalog doesn't rank them.
+Every catalog project is counted, MkDocs NG's own ones too; the website decides
+where they are shown.
 
 Needs a token that can use code search (a personal access token; the
 workflow token can't search other repositories) in GITHUB_TOKEN. Stars come
@@ -66,7 +67,6 @@ MAX_SIZE = 400_000  # code search skips files over 384 KB
 SEARCH_LIMIT = 1000  # results code search returns for one query
 SEARCH_INTERVAL = 6.2  # seconds between searches: 10 a minute
 SLICE_TARGET = 850  # files per slice to aim for, leaving room for growth
-OWN = {"mkdocs-ng", "mkdocs-sumi", "mkdocs-ng-material"}
 # Names that come with MkDocs or Python-Markdown, not from a catalog project.
 BUILTIN_PLUGINS = {"search"}
 # Material for MkDocs ships more plugins than the catalog entry names (some came
@@ -111,8 +111,6 @@ def catalog_names(csv_path: Path | None = None) -> dict:
     repos: dict[str, str] = {}
     for r in rows:
         pypi = normalize(r["pypi_id"])
-        if pypi in OWN:
-            continue
         for kind, column in (("theme", "mkdocs_theme"), ("plugin", "mkdocs_plugin"), ("extension", "markdown_extension")):
             for name in as_list(r.get(column, "")):
                 if name and name not in BUILTIN_PLUGINS:
@@ -485,7 +483,6 @@ def check(path: Path) -> None:
     assert set(report) >= {"updated", "files", "repos", "projects", "pairs", "history", "complete"}, "missing keys"
     assert report["repos"] > 0 and report["files"] >= report["repos"]
     for name, entry in report["projects"].items():
-        assert name not in OWN, f"{name} is one of MkDocs NG's own projects"
         assert re.fullmatch(r"[a-z0-9-]+", name), name
         assert 0 < entry["repos"] <= report["repos"]
         for repo, stars in entry["notable"]:

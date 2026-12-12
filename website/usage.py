@@ -10,7 +10,8 @@ config turns it on. This module turns that into:
 - ``badge/<name>-usage.svg`` and ``.json``: a "used by N repos" README badge;
 - a few lines for the home page, category pages, reports and catalog.json.
 
-MkDocs NG's own projects are not in the data at all (the scan leaves them out).
+MkDocs NG's own projects are in the data like any other; the home page and reports
+leave them out of their leads (see guides.own).
 generate.py passes itself in as ``g`` for its helpers.
 """
 
