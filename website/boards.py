@@ -493,7 +493,7 @@ def compare_page(a: dict, b: dict, case: dict, year: int, data_date: str, meta: 
             return f"{x['last_commit']:%Y-%m-%d}" if x["last_commit"] else "–"
         if key == "health":
             cls = {"active": "ok", "quiet": "part", "unmaintained": "no"}.get(x["health"], "na")
-            return f'<span class="cg-state cg-state--{cls}">{icon("dot")}{e(guides.HEALTH_WORDS[x["health"]])}</span>'
+            return f'<span class="cg-state cg-state--{cls}">{icon("dot")}{e(guides.health_words(x, g))}</span>'
         n = x.get(key)
         return f"{n:,}" if isinstance(n, int) and n else (e(str(n)) if n else "–")
 

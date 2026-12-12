@@ -36,7 +36,12 @@ Before opening an issue or pull request, please ensure that you adhere to the fo
 
 ### Automatic discovery
 
-Every week, before the list is regenerated, `.github/scripts/discover.py` adds new plugins and themes from PyPI to the end of `projects.yaml`. It looks at packages whose name contains "mkdocs" and whose latest wheel declares a `mkdocs.plugins` or `mkdocs.themes` entry point, and adds the ones with a GitHub repository and a release in the last two years. The category is guessed from the package summary, so feel free to move a project to a better one.
+Every week, before the list is regenerated, `.github/scripts/discover.py` adds new plugins and themes from PyPI to the end of `projects.yaml`. It looks at packages whose name contains "mkdocs" or that depend on MkDocs, and whose latest wheel declares a `mkdocs.plugins` or `mkdocs.themes` entry point. The same rule applies wherever the code lives:
+
+- **With a public repository or source page** (GitHub, GitLab, Codeberg, a self-hosted GitLab or Forgejo): added when it had a release in the last two years, or when it still gets at least 1,000 PyPI downloads a month however old it is. The website shows how long ago its code last changed.
+- **Without any source link on PyPI**: added when it had a release in the last two years and at least 500 downloads a month, so empty placeholder packages stay out.
+
+Projects off GitHub are ranked with the same score as the rest. Their stars, last commit and avatar come from their own forge, and their license and releases from PyPI. The category is guessed from the package summary, so feel free to move a project to a better one.
 
 To keep a package out for good (for example when its author asks), add its PyPI name to [`discovery/ignore.yaml`](discovery/ignore.yaml) and remove it from `projects.yaml`. To see what would be added without changing anything:
 
@@ -65,7 +70,7 @@ Before opening an issue or pull request, please ensure that you adhere to the fo
 | `name` | **Required.** Name of the project, unique in the catalog. |
 | `category` | **Required.** One of the category IDs at the top of `projects.yaml`. |
 | `github_id` | The GitHub repository, e.g. `mkdocs-ng/mkdocs-sumi`. Stars, activity, releases and contributors come from it. |
-| `gitlab_id` | The GitLab repository, for projects that aren't on GitHub. |
+| `gitlab_id` | The GitLab.com repository, for projects that aren't on GitHub. For a self-hosted GitLab, Codeberg or another Forgejo, set `homepage` to the repository's page instead; its data is read from there. |
 | `pypi_id` | The package on [PyPI](https://pypi.org). Monthly downloads come from it. |
 | `labels` | `plugin`, `theme`, `markdown` or `project`. The `ng-tested` label marks projects that pass the MkDocs NG [plugin compatibility test](https://github.com/mkdocs-ng/mkdocs/blob/main/compat/cases.yaml); the weekly update sets it, so don't add it by hand. |
 | `mkdocs_plugin`, `mkdocs_theme`, `markdown_extension` | The names to put in `mkdocs.yml`. The website shows them in the setup snippet, and the usage scan looks for them. |

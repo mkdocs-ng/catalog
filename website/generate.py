@@ -46,7 +46,7 @@ import shutil
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import quote, urlencode
+from urllib.parse import quote, urlencode, urlsplit
 
 import yaml
 
@@ -315,6 +315,7 @@ def load():
                 "type": main_type(project_labels),
                 "pypi": row.get("pypi_id", ""),
                 "github": row.get("github_url", ""),
+                **source_info(row),
                 "homepage": row.get("homepage", ""),
                 "license": row.get("license", ""),
                 "theme": row.get("mkdocs_theme", ""),
@@ -328,6 +329,7 @@ def load():
                 "release": row.get("latest_stable_release_number", ""),
                 "release_date": as_date(row.get("latest_stable_release_published_at", "")),
                 "last_commit": as_date(row.get("last_commit_pushed_at", "")),
+                "avatar": row.get("avatar_url", ""),
                 "new": row.get("new_addition", "") == "True",
                 "tested": "ng-tested" in project_labels,
                 "line": lines.get(row["name"]),
@@ -344,6 +346,18 @@ def load():
         p["slug"] = unique(slugify(p["pypi"] or p["name"], "-") or "project", used)
         used.add(p["slug"])
     return categories, projects, data_date, category_of
+
+
+FORGES = {"github.com": "GitHub", "gitlab.com": "GitLab", "codeberg.org": "Codeberg"}
+
+
+def source_info(row: dict) -> dict:
+    """Where the code lives, on any forge: its URL, the forge's name and the owner's name."""
+    url = row.get("github_url") or row.get("gitlab_url") or row.get("source_url") or ""
+    host = urlsplit(url).netloc.lower().removeprefix("www.")
+    path = urlsplit(url).path.strip("/").split("/")
+    forge = FORGES.get(host) or ("GitLab" if "gitlab" in host or row.get("gitlab_url") else host)
+    return {"source": url, "forge": forge if url else "", "owner": path[0] if url and path[0] else ""}
 
 
 def normalize(name: str) -> str:
@@ -384,10 +398,26 @@ def compat_states(p: dict, compat: dict, zensical: dict) -> dict[str, str]:
     return states
 
 
+def activity(p: dict) -> tuple[datetime | None, str]:
+    """The last commit, or the last release for a project without a public repository."""
+    if p["last_commit"]:
+        return p["last_commit"], "commit"
+    if p["release_date"] and not p["source"]:
+        return p["release_date"], "release"
+    return None, ""
+
+
+def quiet_note(p: dict) -> str:
+    """"No commits since …" (or releases) for the quiet and unmaintained notes."""
+    when, kind = activity(p)
+    return f"No {kind}s since {when:%Y-%m-%d}" if when else ""
+
+
 def health(p: dict, now: datetime) -> str:
-    if not p["last_commit"]:
+    when, _ = activity(p)
+    if not when:
         return "unknown"
-    days = (now - p["last_commit"]).days
+    days = (now - when).days
     if days <= INACTIVE_DAYS:
         return "active"
     return "quiet" if days <= UNMAINTAINED_DAYS else "unmaintained"
@@ -573,7 +603,8 @@ def enrich(projects: list[dict], data_date: str, now: datetime, category_of) -> 
 
 
 def is_active(p: dict, now: datetime) -> bool:
-    return bool(p["last_commit"]) and (now - p["last_commit"]).days <= INACTIVE_DAYS
+    when, _ = activity(p)
+    return bool(when) and (now - when).days <= INACTIVE_DAYS
 
 
 def config_snippet(p: dict) -> list[str]:
@@ -709,7 +740,7 @@ def project_page(p: dict, categories: dict, alternatives: list[dict], now: datet
         "@type": "SoftwareApplication", "name": p["name"], "description": html.unescape(shorten(description, 300)),
         "applicationCategory": "DeveloperApplication", "applicationSubCategory": f"MkDocs {kind}",
         "operatingSystem": "Any", "url": f"{SITE_URL}plugins/{p['slug']}/",
-        "sameAs": [u for u in (p["github"], f"https://pypi.org/project/{p['pypi']}/" if p["pypi"] else "") if u],
+        "sameAs": [u for u in (p["source"], f"https://pypi.org/project/{p['pypi']}/" if p["pypi"] else "") if u],
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
     }
     if p["release"]:
@@ -738,13 +769,14 @@ def project_page(p: dict, categories: dict, alternatives: list[dict], now: datet
     elif p["health"] == "unmaintained":
         page += [
             "> [!WARNING]",
-            f"> No commits since {p['last_commit']:%Y-%m-%d}, more than two years ago. Check that it still fits your setup.",
+            f"> {quiet_note(p)}, more than two years ago. Check that it still fits your setup.",
             "",
         ]
     elif p["health"] == "quiet":
         page += [
             "> [!NOTE]",
-            f"> No commits since {p['last_commit']:%Y-%m-%d}. Some projects are simply finished; check its issues before you depend on it.",
+            f"> {quiet_note(p)}. Some projects are simply finished"
+            + ("; check its issues before you depend on it." if p["source"] else ", so it may still work well."),
             "",
         ]
 
@@ -774,7 +806,7 @@ def project_page(p: dict, categories: dict, alternatives: list[dict], now: datet
 
     facts = []
     if p["stars"]:
-        facts.append(("GitHub stars", f"{p['stars']:,}"))
+        facts.append((f"{p['forge'] or 'GitHub'} stars", f"{p['stars']:,}"))
     if p["downloads"]:
         facts.append(("Downloads", f"{p['downloads']:,} a month"))
     if p["dependents"]:
@@ -791,9 +823,11 @@ def project_page(p: dict, categories: dict, alternatives: list[dict], now: datet
     links = []
     if p["github"]:
         links.append(f"[:brand-github: GitHub]({p['github']})")
+    elif p["source"]:
+        links.append(f"[:lucide-git-branch: {p['forge']}]({p['source']})")
     if p["pypi"]:
         links.append(f"[:brand-pypi: PyPI](https://pypi.org/project/{p['pypi']}/)")
-    if p["homepage"] and p["homepage"].rstrip("/") != p["github"].rstrip("/"):
+    if p["homepage"] and p["homepage"].rstrip("/") != p["source"].rstrip("/"):
         links.append(f"[:lucide-globe: Homepage]({p['homepage']})")
     if links:
         facts.append(("Links", " · ".join(links)))
