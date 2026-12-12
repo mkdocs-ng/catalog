@@ -24,6 +24,7 @@ MIN_REPOS = 3  # fewer than this and a project shows no usage numbers
 LEADERBOARD = 100
 PAIRS = 25
 GAIN_DAYS = 25  # compare with the scan at least this many days earlier for "growing"
+UBIQUITOUS = 0.4  # a project on more than this share of all sites says little as a companion
 
 
 def load(g) -> dict:
@@ -102,6 +103,17 @@ def gains(projects: list[dict], usage: dict, g) -> list[tuple[dict, int, int]]:
     return sorted(out, key=lambda x: -x[2])
 
 
+def companions(e: dict, usage: dict, by_pypi: dict) -> list[tuple[dict, int]]:
+    """The projects most often used next to this one, leaving out the ones nearly every site has."""
+    out = []
+    for other, n in e["with"]:
+        q = by_pypi.get(other)
+        o = usage["projects"].get(other)
+        if q and o and o["repos"] <= UBIQUITOUS * usage["repos"]:
+            out.append((q, n))
+    return out
+
+
 def section(p: dict, usage: dict, by_pypi: dict, g) -> list[str]:
     """The "Used by" section of a project page."""
     e = p.get("usage")
@@ -118,13 +130,10 @@ def section(p: dict, usage: dict, by_pypi: dict, g) -> list[str]:
     ]
     if e["notable"]:
         out += ["Among them:", "", f'<p class="catalog-notable">{user_chips(e, len(e["notable"]), g, stars=True)}</p>', ""]
-    companions = []
-    for other, n in e["with"]:
-        q = by_pypi.get(other)
-        if q:
-            companions.append(f"[{g.cell(q['name'])}]({q['slug']}.md) ({round(n / e['repos'] * 100)}%)")
-    if companions:
-        out += [f"Often used with: {', '.join(companions)}.", ""]
+    together = [f"[{g.cell(q['name'])}]({q['slug']}.md) ({round(n / e['repos'] * 100)}%)"
+                for q, n in companions(e, usage, by_pypi)]
+    if together:
+        out += [f"Often used with: {', '.join(together)}.", ""]
     out += [f"<small>From a scan of public `mkdocs.yml` files on {usage['updated']}. "
             "[How it's counted](../most-used.md#how-its-counted).</small>", ""]
     return out
@@ -320,13 +329,10 @@ def panel(p: dict, meta: dict, g) -> str:
     ]
     if e["notable"]:
         out.append(f'<p class="catalog-notable">{user_chips(e, len(e["notable"]), g, stars=True)}</p>')
-    companions = []
-    for other, n in e["with"]:
-        q = meta["by_pypi"].get(other)
-        if q:
-            companions.append(f'<a href="../{q["slug"]}/">{html.escape(q["name"])}</a> {round(n / e["repos"] * 100)}%')
-    if companions:
-        out.append(f'<p class="cg-small">Often used with: {" · ".join(companions)}</p>')
+    together = [f'<a href="../{q["slug"]}/">{html.escape(q["name"])}</a> {round(n / e["repos"] * 100)}%'
+                for q, n in companions(e, used, meta["by_pypi"])]
+    if together:
+        out.append(f'<p class="cg-small">Often used with: {" · ".join(together)}</p>')
     out.append(f'<p class="cg-small">From a scan of public <code>mkdocs.yml</code> files on {used["updated"]}. '
                '<a href="../../most-used/#how-its-counted">How it\'s counted</a></p></section>')
     return "".join(out)

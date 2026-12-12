@@ -32,8 +32,8 @@ MkDocs NG's own projects (OWN) are left out: the catalog doesn't rank them.
 
 Needs a token that can use code search (a personal access token; the
 workflow token can't search other repositories) in GITHUB_TOKEN. Stars come
-from the GraphQL API, or from the REST API for repositories owned by an
-organization when GraphQL isn't available.
+from the GraphQL API, or from repository search, 100 repositories at a time,
+when GraphQL isn't available.
 
 Usage: scan_usage.py [--out data/usage.json] [--cache FILE] [--state FILE] [--plan FILE]
                      [--budget-minutes 330] [--check FILE]
@@ -69,13 +69,18 @@ SLICE_TARGET = 850  # files per slice to aim for, leaving room for growth
 OWN = {"mkdocs-ng", "mkdocs-sumi", "mkdocs-ng-material"}
 # Names that come with MkDocs or Python-Markdown, not from a catalog project.
 BUILTIN_PLUGINS = {"search"}
+# Material for MkDocs ships more plugins than the catalog entry names (some came
+# from Insiders); sites turn them on as "privacy" or "material/privacy".
+MATERIAL_PLUGINS = {"blog", "group", "info", "meta", "offline", "optimize", "privacy", "projects", "social", "tags",
+                    "typeset"}
 NOTABLE = 8  # most starred users kept per project
 NOTABLE_MIN_STARS = 50
-WITH = 6  # projects listed as "often used with"
+WITH = 8  # projects listed as "often used with" (the website drops near-universal ones)
 PAIRS = 60
 HISTORY = 26  # weekly counts kept for trends
 UNKNOWN = 50  # plugin names not in the catalog, most used first
-REST_STARS_MAX = 12_000  # REST lookups when GraphQL isn't available
+REPO_BATCH = 100  # repositories per search when GraphQL isn't available
+REPO_SEARCH_INTERVAL = 2.1  # repository search allows 30 requests a minute
 
 
 def normalize(name: str) -> str:
@@ -115,6 +120,10 @@ def catalog_names(csv_path: Path | None = None) -> dict:
         match = re.search(r"github\.com/([\w.-]+/[\w.-]+)", r.get("github_url", ""))
         if match:
             repos.setdefault(pypi, match.group(1).lower())
+    material = names["theme"].get("material")
+    if material:
+        for name in MATERIAL_PLUGINS:
+            names["plugin"].setdefault(f"material/{name}", material)
     # "pymdownx.emoji" when the project lists some pymdownx.* names: one
     # package owns the whole dotted namespace.
     prefixes: dict[str, set[str]] = {}
@@ -213,7 +222,10 @@ class GitHub:
                 with urllib.request.urlopen(request, timeout=60) as response:
                     return json.loads(response.read())
             except urllib.error.HTTPError as e:
-                if e.code in (403, 429) and attempt < attempts - 1:
+                limited = e.code == 429 or (e.code == 403 and (
+                    e.headers.get("Retry-After") or e.headers.get("X-RateLimit-Remaining") == "0"
+                    or b"rate limit" in e.read().lower()))
+                if limited and attempt < attempts - 1:
                     retry = e.headers.get("Retry-After")
                     reset = e.headers.get("X-RateLimit-Reset")
                     if retry:
@@ -358,9 +370,13 @@ def fetch_all(files: dict, cache: dict, token: str, deadline: float, jobs: int =
                 break
 
 
-def stars_for(gh: GitHub, repos: dict[str, dict], deadline: float) -> dict[str, int]:
-    """Star counts by repository, through GraphQL in batches of 100, or REST for organizations."""
-    stars: dict[str, int] = {}
+def stars_for(gh: GitHub, repos: dict[str, dict], deadline: float, stars: dict[str, int] | None = None,
+              save=None) -> dict[str, int]:
+    """Star counts by repository, through GraphQL in batches of 100, or repository search.
+
+    stars holds counts found before an interruption; save() is called now and
+    then so a new run can carry on."""
+    stars = stars if stars is not None else {}
     nodes = [(name, r["node"]) for name, r in repos.items() if r.get("node")]
     query = "query($ids:[ID!]!){nodes(ids:$ids){... on Repository{nameWithOwner stargazerCount}}}"
     try:
@@ -374,21 +390,30 @@ def stars_for(gh: GitHub, repos: dict[str, dict], deadline: float) -> dict[str, 
                     stars[node["nameWithOwner"].lower()] = node["stargazerCount"]
         return stars
     except urllib.error.HTTPError as e:
-        print(f"GraphQL not available ({e.code}); looking up organizations' repositories with REST", file=sys.stderr)
-    names = [name for name, r in repos.items() if r.get("org")][:REST_STARS_MAX]
-
-    def one(name: str):
+        print(f"GraphQL not available ({e.code}); asking repository search instead", file=sys.stderr)
+    # Repository search takes many repo: qualifiers at once and returns their stars.
+    names = sorted(n for n in repos if n.lower() not in stars)
+    last = 0.0
+    for i in range(0, len(names), REPO_BATCH):
+        if save and i and i % (REPO_BATCH * 50) == 0:
+            save()
+            print(f"  stars: {i} of {len(names)} repositories", file=sys.stderr)
+        if time.time() >= deadline:
+            print("::warning::Ran out of time looking up stars; some notable users are missing", file=sys.stderr)
+            break
+        wait = last + REPO_SEARCH_INTERVAL - time.time()
+        if wait > 0:
+            time.sleep(wait)
+        last = time.time()
+        query = " ".join(f"repo:{n}" for n in names[i : i + REPO_BATCH])
         try:
-            return name, gh.request(f"{API}/repos/{name}", attempts=2)["stargazers_count"]
-        except Exception:  # noqa: BLE001 - a missing star count only hides a notable user
-            return name, None
-
-    with concurrent.futures.ThreadPoolExecutor(6) as pool:
-        for name, count in pool.map(one, names):
-            if count is not None:
-                stars[name.lower()] = count
-            if time.time() >= deadline:
-                break
+            data = gh.request(f"{API}/search/repositories?" + urllib.parse.urlencode({"q": query, "per_page": 100}))
+        except urllib.error.HTTPError as e:
+            print(f"  repository search failed ({e.code}), skipping {REPO_BATCH} repositories", file=sys.stderr)
+            continue
+        found = {item["full_name"].lower(): item["stargazers_count"] for item in data.get("items", [])}
+        # Repositories search doesn't return (renamed, gone) count as 0, so they aren't asked again.
+        stars.update({n.lower(): 0 for n in names[i : i + REPO_BATCH]} | found)
     return stars
 
 
@@ -520,7 +545,12 @@ def main(argv: list[str] | None = None) -> int:
 
     first = summarize(files, cache, catalog)
     users = {f["repo"]: f for f in files.values() if cache.get(f["sha"]) and projects_in(cache[f["sha"]], catalog)}
-    stars = stars_for(gh, {k: {"node": v["node"], "org": v["org"]} for k, v in users.items()}, deadline)
+    def save() -> None:
+        if args.state:
+            args.state.write_text(json.dumps(state), encoding="utf-8")
+
+    stars = stars_for(gh, {k: {"node": v["node"], "org": v["org"]} for k, v in users.items()}, deadline,
+                      state.setdefault("stars", {}), save)
     report = summarize(files, cache, catalog, stars)
     assert report["repos"] == first["repos"]
 
