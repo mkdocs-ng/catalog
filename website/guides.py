@@ -224,12 +224,12 @@ def best_index(cases: list[tuple[dict, list[dict]]], year: int, g) -> str:
                       "rising, and building on each engine.", "", *rows, "{.striped}", ""])
 
 
-def compare_chart(months: list[str], a: dict, b: dict, g) -> str:
+def compare_chart(months: list[str], a: dict, b: dict, g, width: int = 640, height: int = 170) -> str:
     """Monthly downloads of two projects as two lines."""
     va, vb = a["months"], b["months"]
     if len(va) != len(months) or len(vb) != len(months) or len(months) < 2:
         return ""
-    width, height, pad, bottom = 640, 170, 18, 22
+    pad, bottom = 18, 22
     top = max(max(va), max(vb), 1)
     plot = height - pad - bottom
     step = width / (len(months) - 1)
@@ -252,10 +252,8 @@ def compare_chart(months: list[str], a: dict, b: dict, g) -> str:
     )
 
 
-def compare_page(a: dict, b: dict, case: dict, year: int, data_date: str, meta: dict, g) -> str:
-    title = f"{a['name']} vs {b['name']}"
-    description = (f"{a['name']} and {b['name']}, two MkDocs {case['what']}, compared: downloads, trends, "
-                   "maintenance and engine support.")
+def compare_facts(a: dict, b: dict, g) -> str:
+    """The comparison in a few sentences (Markdown, links relative to compare/)."""
     p = "../plugins/"
     facts = []
     ratio = a["downloads"] / b["downloads"] if b["downloads"] else 0
@@ -278,6 +276,19 @@ def compare_page(a: dict, b: dict, case: dict, year: int, data_date: str, meta: 
     for x in (a, b):
         if x["health"] in ("quiet", "unmaintained"):
             facts.append(f"{g.cell(x['name'])} has had no commits since {x['last_commit']:%Y-%m-%d}.")
+    return " ".join(facts)
+
+
+COMPARE_ROWS = [("Downloads a month", "downloads"), ("Last 3 months", "growth"), ("GitHub stars", "stars"),
+                ("Contributors", "contributors"), ("Used by (projects)", "dependents"), ("Latest release", "release"),
+                ("Last commit", "last_commit"), ("Maintenance", "health"), ("License", "license")]
+
+
+def compare_page(a: dict, b: dict, case: dict, year: int, data_date: str, meta: dict, g) -> str:
+    title = f"{a['name']} vs {b['name']}"
+    description = (f"{a['name']} and {b['name']}, two MkDocs {case['what']}, compared: downloads, trends, "
+                   "maintenance and engine support.")
+    p = "../plugins/"
 
     def value(x: dict, key: str) -> str:
         if key == "downloads":
@@ -299,10 +310,7 @@ def compare_page(a: dict, b: dict, case: dict, year: int, data_date: str, meta: 
         n = x.get(key)
         return f"{n:,}" if isinstance(n, int) and n else (n or "")
 
-    rows = [("Downloads a month", "downloads"), ("Last 3 months", "growth"), ("GitHub stars", "stars"),
-            ("Contributors", "contributors"), ("Used by (projects)", "dependents"), ("Latest release", "release"),
-            ("Last commit", "last_commit"), ("Maintenance", "health"), ("License", "license"),
-            *[(info["name"], e) for e, info in g.ENGINES.items()], ("Install", "install")]
+    rows = [*COMPARE_ROWS, *[(info["name"], e) for e, info in g.ENGINES.items()], ("Install", "install")]
     table = [f"| | {link(a, p, g)} | {link(b, p, g)} |", "| --- | --- | --- |"]
     table += [f"| {label} | {g.cell(value(a, key))} | {g.cell(value(b, key))} |" for label, key in rows]
     table += ["{.striped .catalog-versus}"]
@@ -313,7 +321,7 @@ def compare_page(a: dict, b: dict, case: dict, year: int, data_date: str, meta: 
     head = f"{title}: MkDocs {case['what']} compared ({year})"
     page = ["---", f"seo_title: {quoted(head)}",
             f"description: {quoted(description)}", schema_line(schema), "---", "", f"# {g.cell(title)}", "",
-            " ".join(facts), "", *table, ""]
+            compare_facts(a, b, g), "", *table, ""]
     if chart:
         page += ["## Downloads", "", chart, ""]
     page += ["## Other options", "",
@@ -338,30 +346,43 @@ def change(now: int, before: int) -> str:
     return f"▲ {pct}%" if pct > 0 else f"▼ {-pct}%"
 
 
+def month_lists(pool: list[dict], i: int) -> dict[str, list[dict]]:
+    """Most downloaded, rising and new projects in month i of the trend data."""
+    top = sorted(pool, key=lambda p: -p["months"][i])[:10]
+    risers = [p for p in pool if p["months"][i] >= RISER_MIN and p["months"][i - 1] >= RISER_MIN / 4
+              and p["months"][i] >= 1.25 * p["months"][i - 1] and p["health"] != "unmaintained"]
+    risers.sort(key=lambda p: -(p["months"][i] / p["months"][i - 1]))
+    new = [p for p in pool if p["months"][i] >= NEWCOMER_MIN and not any(p["months"][:i])]
+    new.sort(key=lambda p: -p["months"][i])
+    return {"top": top, "risers": risers[:10], "new": new[:10]}
+
+
+def report_pool(months: list[str], projects: list[dict], g) -> list[dict]:
+    return [p for p in projects if len(p["months"]) == len(months) and not own(p, g)]
+
+
 def report_tables(pool: list[dict], i: int, g) -> list[str]:
     """Most downloaded, rising and new projects in month i of the trend data."""
     out = []
-    top = sorted(pool, key=lambda p: -p["months"][i])[:10]
+    lists = month_lists(pool, i)
+    top = lists["top"]
     out += ["## Most downloaded", "", "| # | Project | Category | Downloads | vs last month |", "| --- | --- | --- | --- | --- |"]
     out += [f"| {n} | {link(p, '../plugins/', g)} | {g.SHORT_CATEGORIES.get(p['category'], '')} "
             f"| {p['months'][i]:,} | {change(p['months'][i], p['months'][i - 1])} |" for n, p in enumerate(top, 1)]
     out += ["{.striped .catalog-board}", ""]
-    risers = [p for p in pool if p["months"][i] >= RISER_MIN and p["months"][i - 1] >= RISER_MIN / 4
-              and p["months"][i] >= 1.25 * p["months"][i - 1] and p["health"] != "unmaintained"]
-    risers.sort(key=lambda p: -(p["months"][i] / p["months"][i - 1]))
+    risers = lists["risers"]
     if risers:
         out += ["## Rising", "", f"Downloads up at least 25% on the month before, with {RISER_MIN:,} or more this month.", "",
                 "| Project | Category | Downloads | vs last month |", "| --- | --- | --- | --- |"]
         out += [f"| {link(p, '../plugins/', g)} | {g.SHORT_CATEGORIES.get(p['category'], '')} | {p['months'][i]:,} "
-                f"| {change(p['months'][i], p['months'][i - 1])} |" for p in risers[:10]]
+                f"| {change(p['months'][i], p['months'][i - 1])} |" for p in risers]
         out += ["{.striped .catalog-board}", ""]
-    new = [p for p in pool if p["months"][i] >= NEWCOMER_MIN and not any(p["months"][:i])]
-    new.sort(key=lambda p: -p["months"][i])
+    new = lists["new"]
     if new:
         out += ["## New on PyPI", "", "Projects whose first downloads came this month.", "",
                 "| Project | Category | Downloads |", "| --- | --- | --- |"]
         out += [f"| {link(p, '../plugins/', g)}<br><small>{g.cell(g.shorten(p['description'], 80))}</small> "
-                f"| {g.SHORT_CATEGORIES.get(p['category'], '')} | {p['months'][i]:,} |" for p in new[:10]]
+                f"| {g.SHORT_CATEGORIES.get(p['category'], '')} | {p['months'][i]:,} |" for p in new]
         out += ["{.striped .catalog-board}", ""]
     return out
 
@@ -372,7 +393,7 @@ REPORT_NOTE = ("Downloads are PyPI downloads from [ClickPy](https://clickpy.clic
 
 def monthly_report(months: list[str], i: int, projects: list[dict], g) -> str:
     month, before = months[i], months[i - 1]
-    pool = [p for p in projects if len(p["months"]) == len(months) and not own(p, g)]
+    pool = report_pool(months, projects, g)
     total, total_before = sum(p["months"][i] for p in pool), sum(p["months"][i - 1] for p in pool)
     title = f"MkDocs plugins in {month_name(month)}"
     description = f"The most downloaded, rising and new MkDocs plugins and themes in {month_name(month)}."
@@ -387,12 +408,13 @@ def monthly_report(months: list[str], i: int, projects: list[dict], g) -> str:
                       "---", "", f"# {title}", "", lead_, "", *report_tables(pool, i, g), *used, "---", "", REPORT_NOTE, ""])
 
 
-def yearly_report(months: list[str], year: str, projects: list[dict], g, draft: bool) -> str:
+def year_lists(months: list[str], year: str, projects: list[dict], g) -> dict | None:
+    """The year's rising stars, newcomers and most downloaded, with downloads per slug."""
     end = months.index(f"{year}-12") if f"{year}-12" in months else len(months) - 1
     start = end - 11
     if start < 12:
-        return ""
-    pool = [p for p in projects if len(p["months"]) == len(months) and not own(p, g)]
+        return None
+    pool = report_pool(months, projects, g)
     cur = {p["slug"]: sum(p["months"][start:end + 1]) for p in pool}
     prev = {p["slug"]: sum(p["months"][start - 12:start]) for p in pool}
     stars = [p for p in pool if cur[p["slug"]] >= YEAR_RISER_MIN and prev[p["slug"]] >= 2000 and p["health"] != "unmaintained"]
@@ -401,6 +423,14 @@ def yearly_report(months: list[str], year: str, projects: list[dict], g, draft: 
     new.sort(key=lambda p: -cur[p["slug"]])
     top = sorted(pool, key=lambda p: -cur[p["slug"]])[:10]
     span = f"{month_name(months[start])} to {month_name(months[end])}"
+    return {"stars": stars[:10], "new": new[:10], "top": top, "cur": cur, "prev": prev, "span": span}
+
+
+def yearly_report(months: list[str], year: str, projects: list[dict], g, draft: bool) -> str:
+    data = year_lists(months, year, projects, g)
+    if not data:
+        return ""
+    stars, new, top, cur, prev, span = (data[k] for k in ("stars", "new", "top", "cur", "prev", "span"))
     title = f"MkDocs Rising Stars {year}"
     description = f"The MkDocs plugins and themes that grew most in {year}, the year's newcomers and the most downloaded."
     schema = {"@type": "Article", "headline": title, "description": description, "datePublished": f"{int(year) + 1}-01-01"}
@@ -414,13 +444,13 @@ def yearly_report(months: list[str], year: str, projects: list[dict], g, draft: 
             "| # | Project | Category | Downloads | vs year before |", "| --- | --- | --- | --- | --- |"]
     out += [f"| {n} | {link(x, p, g)}<br><small>{g.cell(g.shorten(x['description'], 80))}</small> "
             f"| {g.SHORT_CATEGORIES.get(x['category'], '')} | {cur[x['slug']]:,} | {change(cur[x['slug']], prev[x['slug']])} |"
-            for n, x in enumerate(stars[:10], 1)]
+            for n, x in enumerate(stars, 1)]
     out += ["{.striped .catalog-board}", ""]
     if new:
         out += ["## Newcomers", "", f"First released in {year}, most downloaded first.", "",
                 "| # | Project | Category | Downloads |", "| --- | --- | --- | --- |"]
         out += [f"| {n} | {link(x, p, g)}<br><small>{g.cell(g.shorten(x['description'], 80))}</small> "
-                f"| {g.SHORT_CATEGORIES.get(x['category'], '')} | {cur[x['slug']]:,} |" for n, x in enumerate(new[:10], 1)]
+                f"| {g.SHORT_CATEGORIES.get(x['category'], '')} | {cur[x['slug']]:,} |" for n, x in enumerate(new, 1)]
         out += ["{.striped .catalog-board}", ""]
     out += ["## Most downloaded", "", "| # | Project | Category | Downloads | vs year before |", "| --- | --- | --- | --- | --- |"]
     out += [f"| {n} | {link(x, p, g)} | {g.SHORT_CATEGORIES.get(x['category'], '')} | {cur[x['slug']]:,} "
@@ -479,34 +509,68 @@ def catalog_json(projects: list[dict], categories: dict, data_date: str, g) -> s
 # Everything -------------------------------------------------------------------
 
 
+def compare_index(duels: list[tuple[dict, dict, dict]], g) -> str:
+    lines = ["---", 'seo_title: "Compare MkDocs plugins"',
+             'description: "The most used MkDocs plugins and themes of each need, compared two at a time: downloads, '
+             'trends, maintenance and engine support."', "---", "", "# Compare", "",
+             "The most used projects of each need, two at a time.", ""]
+    last = None
+    for case, a, b in duels:
+        if case is not last:
+            lines += ["", f"## {case['what'][0].upper() + case['what'][1:]}", ""]
+            last = case
+        lines.append(f"- [{g.cell(a['name'])} vs {g.cell(b['name'])}](compare/{compare_slug(a, b)}.md)")
+    return "\n".join(lines) + "\n"
+
+
 def write_all(projects: list[dict], categories: dict, data_date: str, meta: dict, g) -> dict[str, list[tuple[str, str]]]:
-    """Write the pages above. Returns, per project slug, its comparison pages as (title, path)."""
+    """Write the pages above. Returns, per project slug, its comparison pages as (title, path).
+
+    Each page is written twice: Markdown here, and the store HTML readers see from
+    boards.py (see storefront.py and hooks.py).
+    """
+    import boards
+    import storefront
+
+    def both(path: str, markdown: str, store: str) -> None:
+        g.write(f"{path}.md", g.with_store(markdown, f"{path}.html"))
+        storefront.write(f"{path}.html", store)
+
     year = int(data_date[:4])
     cases = []
     for case in g.read_data("use-cases.yaml") or []:
         items = select(projects, case, g)
         if items:
             cases.append((case, items))
-            g.write(f"best/{case['slug']}.md", use_case_page(case, items, year, data_date, g))
+            both(f"best/{case['slug']}", use_case_page(case, items, year, data_date, g),
+                 boards.use_case_page(case, items, year, data_date, meta, g))
     if cases:
-        g.write("best.md", best_index(cases, year, g))
+        both("best", best_index(cases, year, g), boards.best_index(cases, year, g))
 
     compares: dict[str, list[tuple[str, str]]] = {}
-    done = set()
+    duels, done = [], set()
     for case, items in cases:
         for a, b in pairs(items, g):
             slug = compare_slug(a, b)
-            if slug in done:
-                continue
-            done.add(slug)
-            g.write(f"compare/{slug}.md", compare_page(a, b, case, year, data_date, meta, g))
-            compares.setdefault(a["slug"], []).append((f"{a['name']} vs {b['name']}", f"compare/{slug}.md"))
-            compares.setdefault(b["slug"], []).append((f"{a['name']} vs {b['name']}", f"compare/{slug}.md"))
+            if slug not in done:
+                done.add(slug)
+                duels.append((case, a, b))
+    for case, a, b in duels:
+        slug = compare_slug(a, b)
+        others = [(x, y) for c, x, y in duels if c is case and (x, y) != (a, b)]
+        both(f"compare/{slug}", compare_page(a, b, case, year, data_date, meta, g),
+             boards.compare_page(a, b, case, year, data_date, meta, g, others))
+        compares.setdefault(a["slug"], []).append((f"{a['name']} vs {b['name']}", f"compare/{slug}.md"))
+        compares.setdefault(b["slug"], []).append((f"{a['name']} vs {b['name']}", f"compare/{slug}.md"))
+    if duels:
+        both("compare", compare_index(duels, g), boards.compare_index(duels, g))
 
     months = meta["trends"].get("months", [])
     monthly, yearly = [], []
-    for i in range(max(1, len(months) - REPORT_MONTHS), len(months)):
-        g.write(f"reports/{months[i]}.md", monthly_report(months, i, projects, g))
+    first = max(1, len(months) - REPORT_MONTHS)
+    for i in range(first, len(months)):
+        both(f"reports/{months[i]}", monthly_report(months, i, projects, g),
+             boards.monthly_report(months, i, projects, g, first))
         monthly.insert(0, months[i])
     for year_ in sorted({m[:4] for m in months}, reverse=True):
         complete = f"{year_}-12" in months
@@ -514,11 +578,11 @@ def write_all(projects: list[dict], categories: dict, data_date: str, meta: dict
         if complete or draft:
             page = yearly_report(months, year_, projects, g, draft=not complete)
             if page:
-                g.write(f"reports/{year_}.md", page)
+                both(f"reports/{year_}", page, boards.yearly_report(months, year_, projects, g, draft=not complete))
                 if complete:
                     yearly.append(year_)
     if monthly:
-        g.write("reports.md", reports_index(monthly, yearly))
+        both("reports", reports_index(monthly, yearly), boards.reports_index(monthly, yearly, months, projects, g))
 
     (g.DOCS / "catalog.json").write_text(catalog_json(projects, categories, data_date, g), encoding="utf-8")
     return compares

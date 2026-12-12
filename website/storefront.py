@@ -357,7 +357,7 @@ def project_page(p: dict, categories: dict, alternatives: list[dict], g, meta: d
     stats.append(f'<span>{icon("trophy")}<b>#{p["category_rank"]}</b> in <a href="../../categories/{p["category"]}/">'
                  f'{e(short_category(category))}</a>{g.rank_change(p)}</span>')
     if p["downloads"] and not own:
-        stats.append(f'<span>{icon("download")}<b>{g.short_number(p["downloads"])}</b>/month {growth(p, g)}</span>')
+        stats.append(f'<span>{icon("download")}<span><b>{g.short_number(p["downloads"])}</b>/month</span>{growth(p, g)}</span>')
     if p["stars"]:
         stats.append(f'<span>{icon("star")}<b>{g.short_number(p["stars"])}</b> stars</span>')
     if p.get("usage"):

@@ -30,7 +30,7 @@ HIDDEN = ("plugins/", "best/", "compare/", "reports/")
 # Top-level order of the overview pages; anything else follows. ng-tested.md is
 # linked from compatibility.md and old links, but kept out of the nav.
 ORDER = ["index.md", "all.md", "best.md", "most-used.md", "rising.md", "compatibility.md", "reports.md"]
-UNLISTED = {"ng-tested.md"}
+UNLISTED = {"ng-tested.md", "compare.md"}
 
 
 def _key(item) -> int:

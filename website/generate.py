@@ -51,6 +51,7 @@ import yaml
 
 import guides
 import readme
+import boards
 import storefront
 import usage
 from markdown.extensions.toc import slugify, unique
@@ -896,21 +897,32 @@ def write(name: str, content: str) -> None:
     path.write_text(content, encoding="utf-8")
 
 
-def compat_page(projects: list[dict], categories: dict, meta: dict) -> str:
-    """Which projects build on which engine: the weekly test plus Zensical's own list."""
-    compat, zensical = meta["compat"], meta["zensical"]
-    versions = compat.get("engines", {})
+def compat_summary(projects: list[dict]) -> dict:
+    """The weekly test's projects and how many build on each engine."""
     # A PyPI package listed twice (as a theme and a plugin, say) counts once.
     tested, seen = [], set()
     for p in projects:
         if p["compat_entry"] and normalize(p["pypi"]) not in seen:
             seen.add(normalize(p["pypi"]))
             tested.append(p)
+    tested.sort(key=lambda p: -p["downloads"])
     verdict = [p for p in tested if any(STATE_CLASS[p["compat"][e]] != "na" for e in ("mkdocs", "ng", "properdocs"))]
     counts = {e: sum(p["compat"][e] == "pass" for p in verdict) for e in ("mkdocs", "ng", "properdocs")}
+    fails = {e: sum(STATE_CLASS[p["compat"][e]] == "no" for p in verdict) for e in ("mkdocs", "ng", "properdocs")}
     native = sorted((p for p in projects if p["compat"]["zensical"] in ("native", "partial")), key=lambda p: -p["downloads"])
     plugins_tested = [p for p in verdict if p["type"] == "plugin"]
     z_ok = sum(STATE_CLASS[p["compat"]["zensical"]] == "ok" for p in plugins_tested)
+    return {"tested": tested, "verdict": verdict, "counts": counts, "fails": fails, "native": native,
+            "plugins_tested": plugins_tested, "z_ok": z_ok}
+
+
+def compat_page(projects: list[dict], categories: dict, meta: dict) -> str:
+    """Which projects build on which engine: the weekly test plus Zensical's own list."""
+    compat, zensical = meta["compat"], meta["zensical"]
+    versions = compat.get("engines", {})
+    s = compat_summary(projects)
+    tested, verdict, counts, native = s["tested"], s["verdict"], s["counts"], s["native"]
+    plugins_tested, z_ok = s["plugins_tested"], s["z_ok"]
 
     def version(e: str) -> str:
         return f" {versions[e]}" if versions.get(e) and e != "mkdocs" else ""
@@ -935,14 +947,14 @@ def compat_page(projects: list[dict], categories: dict, meta: dict) -> str:
         "| Project | Category | Downloads/month | MkDocs 1.6.1 | MkDocs NG | ProperDocs | Zensical |",
         "| --- | --- | --- | --- | --- | --- | --- |",
     ]
-    for p in sorted(tested, key=lambda p: -p["downloads"]):
+    for p in tested:
         cells = []
         for e in ENGINES:
             s = p["compat"][e]
             cells.append(f'<span class="catalog-state catalog-state--{STATE_CLASS[s]}">{STATE_TEXT[s]}</span>')
         rows.append(
             f"| [{cell(p['name'])}](plugins/{p['slug']}.md) | {categories[p['category']]} "
-            f"| {short_number(p['downloads'])} | " + " | ".join(cells) + " |"
+            f"| {'' if guides.own(p, sys.modules[__name__]) else short_number(p['downloads'])} | " + " | ".join(cells) + " |"
         )
     rows.append("{.striped .compact .wide .catalog-matrix}")
 
@@ -1039,6 +1051,7 @@ def main() -> None:
     categories, projects, data_date, category_of = load()
     now = datetime.now(timezone.utc)
     meta = enrich(projects, data_date, now, category_of)
+    meta["now"], meta["categories"] = now, categories  # for the store pages (boards.py)
     if "--readme" in sys.argv[1:]:
         # The weekly update rewrites the repository's README from the same data.
         readme.write(ROOT / "README.md", projects, categories, sys.modules[__name__], meta, data_date)
@@ -1064,7 +1077,8 @@ def main() -> None:
     write_badges(projects)
     usage_badges = usage.write_badges(projects, sys.modules[__name__])
     if meta["usage"]:
-        write("most-used.md", usage.page(projects, meta["usage"], meta["by_pypi"], sys.modules[__name__]))
+        write("most-used.md", with_store(usage.page(projects, meta["usage"], meta["by_pypi"], g), "most-used.html"))
+        storefront.write("most-used.html", boards.most_used_page(projects, meta["usage"], meta["by_pypi"], g))
 
     for key, title in categories.items():
         items = by_category[key]
@@ -1142,13 +1156,15 @@ def main() -> None:
     )
     storefront.write("all.html", storefront.all_page(projects, categories, g, data_date, now))
 
-    write("compatibility.md", compat_page(projects, categories, meta))
+    write("compatibility.md", with_store(compat_page(projects, categories, meta), "compatibility.html"))
+    storefront.write("compatibility.html", boards.compat_page(projects, meta, compat_summary(projects), g))
 
-    up = rising(projects, RISING_MIN)[:30]
+    # MkDocs NG's own projects aren't ranked by downloads (see guides.OWN).
+    up = [p for p in rising(projects, RISING_MIN) if not guides.own(p, g)][:30]
     trends_date = meta["trends"].get("updated", "")
     write(
         "rising.md",
-        "\n".join(
+        with_store("\n".join(
             [
                 "---",
                 "description: The MkDocs plugins, themes and Markdown extensions whose downloads grow fastest, updated every week.",
@@ -1164,12 +1180,14 @@ def main() -> None:
                 *rising_rows(up, "plugins/"),
                 "",
             ]
-        ),
+        ), "rising.html"),
     )
+    storefront.write("rising.html", boards.rising_page(up, meta, g, trends_date, RISING_MIN))
 
     tested = [p for p in projects if p["compat"]["ng"] == "pass"]
     rows = [
-        f"| [{cell(p['name'])}](plugins/{p['slug']}.md) | {categories[p['category']]} | {short_number(p['downloads'])} |"
+        f"| [{cell(p['name'])}](plugins/{p['slug']}.md) | {categories[p['category']]} "
+        f"| {'' if guides.own(p, g) else short_number(p['downloads'])} |"
         for p in sorted(tested, key=lambda p: -p["downloads"])
     ]
     write(
