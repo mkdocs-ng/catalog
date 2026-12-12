@@ -20,7 +20,7 @@ SITE = "https://catalog.mkdocs-ng.org/"
 REPO = "https://github.com/mkdocs-ng/catalog"
 CLAIM = f"{REPO}/issues/new?template=06_claim-project.yml"
 TOP = 5  # projects per category
-DESCRIPTION = 90
+DESCRIPTION = 72
 
 # The site's own name for each page, in the order of its top navigation.
 NAV = [
@@ -52,7 +52,7 @@ def works_on(p: dict, g) -> str:
     ok = [g.STATE_CLASS[p["compat"][k]] == "ok" for k in g.ENGINES]
     if not any(g.STATE_CLASS[p["compat"][k]] != "na" for k in g.ENGINES):
         return ""
-    return "".join("●" if v else "○" for v in ok) + f" {sum(ok)}/4"
+    return "".join("●" if v else "○" for v in ok) + f"&nbsp;{sum(ok)}/4"
 
 
 def row(n: int, p: dict, g) -> str:
@@ -104,7 +104,6 @@ def render(projects: list[dict], categories: dict, g, meta: dict, data_date: str
         '<p align="center">',
         f'  <a href="{SITE}"><img src="https://img.shields.io/badge/projects-{total}-0061FE.svg" alt="{total} projects"></a>',
         f'  <a href="{REPO}/releases"><img src="https://img.shields.io/github/release-date/mkdocs-ng/catalog?color=011C46&label=updated" alt="Last updated"></a>',
-        f'  <a href="{SITE}compatibility/"><img src="https://img.shields.io/github/actions/workflow/status/mkdocs-ng/catalog/compat.yml?branch=main&label=compatibility%20test" alt="Weekly compatibility test"></a>',
         "</p>",
         "",
         '<p align="center">',
@@ -137,7 +136,7 @@ def render(projects: list[dict], categories: dict, g, meta: dict, data_date: str
         out += [
             f"### {short[key]}",
             "",
-            "| # | Project | Downloads | Used by | Works on |",
+            "| # | Project | Downloads | Used&nbsp;by | Works&nbsp;on |",
             "| ---: | --- | ---: | ---: | --- |",
             *(row(n, p, g) for n, p in enumerate(items[:TOP], 1)),
             "",
