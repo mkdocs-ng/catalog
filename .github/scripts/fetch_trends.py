@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fetch the PyPI download history of every catalog project into data/trends.json.
 
-The weekly best-of run only records this month's downloads, and the catalog went
+The weekly collection only records this month's downloads, and the catalog went
 a year without updates (2025-11 to 2026-11), so the history CSVs can't draw a
 trend. ClickPy (https://clickpy.clickhouse.com/) keeps every daily PyPI download
 count since 2016 in a public ClickHouse database that anyone can query, so this

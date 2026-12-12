@@ -1,20 +1,17 @@
-# Collects fresh data for every project in projects.yaml every week, rewrites
-# README.md from it and publishes the result straight to main, with a tag and a
-# release. A sanity check stops the update if the generator lost most of its
+# Collects fresh data for every project in projects.yaml every week
+# (.github/scripts/collect.py), rewrites README.md from it and publishes the
+# result straight to main, with a tag and a release whose notes are the weekly
+# digest. A sanity check stops the update if the collection lost most of its
 # data (e.g. GitHub API failures).
-name: update-best-of-list
+name: weekly-update
 
 on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Only generate and check; don't commit or release"
+        description: "Only collect and check; don't commit or release"
         type: boolean
         default: false
-      generator_ref:
-        description: "best-of-generator branch or tag to install"
-        required: false
-        default: "main"
   schedule:
     - cron: "0 18 * * 4" # Every Thursday at 6pm UTC
 
@@ -22,11 +19,11 @@ permissions:
   contents: write
 
 concurrency:
-  group: update-best-of-list
+  group: weekly-update
   cancel-in-progress: false
 
 jobs:
-  update-best-of-list:
+  weekly-update:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
@@ -47,17 +44,15 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install best-of-generator
-        run: pip install "git+https://github.com/mkdocs-ng/best-of-generator@${GENERATOR_REF}"
-        env:
-          GENERATOR_REF: ${{ inputs.generator_ref || 'main' }}
+      - name: Install dependencies
+        run: pip install -r website/requirements.txt
 
       - name: Add new plugins and themes from PyPI
         # Appends MkDocs plugins and themes published on PyPI that the catalog
         # doesn't list yet (see .github/scripts/discover.py). A package listed
         # in discovery/ignore.yaml is never added. If PyPI can't be reached,
         # or more than 50 new packages turn up at once, nothing changes.
-        # Guessed categories that need a look go to the release notes.
+        # Guessed categories that need a look go to the run summary.
         continue-on-error: true
         run: python .github/scripts/discover.py --add --review "$RUNNER_TEMP/category-review.md"
         env:
@@ -81,31 +76,26 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.BEST_OF_GITHUB_TOKEN || github.token }}
 
-      - name: Generate
-        run: |
-          cp README.md "$RUNNER_TEMP/README.old.md"
-          best-of generate projects.yaml --github-key="$GITHUB_KEY" --libraries-key="$LIBRARIES_KEY"
-          # best-of's full Markdown list only feeds the check below. README.md
-          # is the short front page from website/readme.py (see "Write the README").
-          mv README.md "$RUNNER_TEMP/best-of.md"
-          cp "$RUNNER_TEMP/README.old.md" README.md
+      - name: Collect
+        # GitHub, GitLab and PyPI data for every project, written to
+        # history/<date>_projects.csv. pypistats.org allows 30 requests a
+        # minute, so this takes about 20 minutes.
+        run: python .github/scripts/collect.py --date "$HISTORY_DATE"
         env:
           # A personal access token in BEST_OF_GITHUB_TOKEN gets a higher API
-          # rate limit; the workflow token works too, just more slowly.
-          GITHUB_KEY: ${{ secrets.BEST_OF_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
-          LIBRARIES_KEY: ${{ secrets.LIBRARIES_KEY }}
-
-      - name: List guessed categories in the release notes
-        run: |
-          if [ -f "$RUNNER_TEMP/category-review.md" ]; then
-            cat "$RUNNER_TEMP/category-review.md" >> latest-changes.md
-          fi
+          # rate limit; the workflow token works too.
+          GITHUB_TOKEN: ${{ secrets.BEST_OF_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
 
       - name: Check the result
         run: |
-          python .github/scripts/check_update.py \
-            "$RUNNER_TEMP/README.old.md" "$RUNNER_TEMP/best-of.md" \
-            "$(ls history/*_projects.csv | sort | tail -n 1)"
+          files=$(ls history/*_projects.csv | sort | tail -n 2)
+          python .github/scripts/check_update.py $files
+
+      - name: List guessed categories in the run summary
+        run: |
+          if [ -f "$RUNNER_TEMP/category-review.md" ]; then
+            cat "$RUNNER_TEMP/category-review.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Fetch download trends and Zensical support
         # data/trends.json (PyPI download history from ClickPy) and
@@ -115,17 +105,19 @@ jobs:
           python .github/scripts/fetch_trends.py
           python .github/scripts/fetch_zensical.py
 
-      - name: Write the README
+      - name: Write the README and the weekly digest
         # The same top projects, numbers and words as the website.
         run: |
-          pip install -r website/requirements.txt
           python website/generate.py --readme
+          python website/generate.py --digest latest-changes.md
+          cp latest-changes.md "history/${HISTORY_DATE}_changes.md"
+          cat latest-changes.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload result
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: best-of-update-${{ env.VERSION }}
+          name: weekly-update-${{ env.VERSION }}
           path: |
             README.md
             latest-changes.md
@@ -139,7 +131,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md latest-changes.md history/ projects.yaml data/
-          git commit -m "Update best-of list for version $VERSION"
+          git commit -m "Weekly update $VERSION"
           # main may have moved during the run; the generated files rarely conflict.
           git pull --rebase origin main
           git tag "$VERSION"
@@ -148,6 +140,6 @@ jobs:
       - name: Publish release
         if: ${{ !inputs.dry_run }}
         run: |
-          gh release create "$VERSION" --title "Update: $VERSION" --notes-file latest-changes.md
+          gh release create "$VERSION" --title "Weekly update: $VERSION" --notes-file latest-changes.md
         env:
           GH_TOKEN: ${{ github.token }}

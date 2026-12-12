@@ -1,18 +1,18 @@
 - name: add-project
   color: a2eeef
-  description: "Add new project to best-of list"
+  description: "Add new project to the catalog"
 - name: update-project
   color: a2eeef
-  description: "Update a project on the best-of list"
+  description: "Update a project in the catalog"
 - name: category
   color: a2eeef
-  description: "Add or update a category to the best-of list"
+  description: "Add or update a category to the catalog"
 - name: configuration
   color: a2eeef
-  description: "Issue refers to the best-of list configuration"
+  description: "Issue refers to the catalog configuration"
 - name: generation
   color: a2eeef
-  description: "Issue refers to the best-of markdown generation"
+  description: "Issue refers to the website or README generation"
 - name: collection
   color: a2eeef
   description: "Issue refers to the project metadata collection"

@@ -1,6 +1,6 @@
 """Generate the catalog website's Markdown pages.
 
-Reads the newest ``history/*_projects.csv`` (written by best-of every week) and
+Reads the newest ``history/*_projects.csv`` (written by .github/scripts/collect.py every week) and
 ``projects.yaml`` (for categories and labels), and writes into ``website/docs/``,
 next to the files from ``website/static/``:
 
@@ -31,7 +31,8 @@ Run it before ``mkdocs build``:
     python website/generate.py && mkdocs build -f website/mkdocs.yml
 
 ``python website/generate.py --readme`` writes only the repository's README.md
-(see ``readme.py``); the weekly update runs it.
+(see ``readme.py``), and ``--digest PATH`` only the weekly release notes (see
+``digest.py``); the weekly update runs both.
 """
 
 from __future__ import annotations
@@ -49,6 +50,7 @@ from urllib.parse import quote, urlencode
 
 import yaml
 
+import digest
 import guides
 import readme
 import boards
@@ -252,8 +254,8 @@ def current_categories(config: dict):
 def yaml_descriptions(config: dict):
     """Descriptions written in projects.yaml, looked up like categories.
 
-    best-of takes a project's description from projects.yaml when it has one, else
-    from GitHub; this shows a newly written one at once, not only after the next
+    The weekly collection takes a project's description from projects.yaml when it
+    has one, else from GitHub; this shows a newly written one at once, not only after the next
     weekly data update.
     """
     by_key: dict[str, str] = {}
@@ -1052,6 +1054,12 @@ def main() -> None:
     now = datetime.now(timezone.utc)
     meta = enrich(projects, data_date, now, category_of)
     meta["now"], meta["categories"] = now, categories  # for the store pages (boards.py)
+    if "--digest" in sys.argv[1:]:
+        # The notes of the weekly release, from the same data.
+        path = Path(sys.argv[sys.argv.index("--digest") + 1])
+        digest.write(path, projects, categories, sys.modules[__name__], data_date, category_of)
+        print(f"Wrote the weekly digest to {path}.")
+        return
     if "--readme" in sys.argv[1:]:
         # The weekly update rewrites the repository's README from the same data.
         readme.write(ROOT / "README.md", projects, categories, sys.modules[__name__], meta, data_date)

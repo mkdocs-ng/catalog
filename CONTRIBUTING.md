@@ -7,10 +7,9 @@ Thanks for your interest in contributing to our project. This page will give you
 
 1. [Add a project](#add-a-project)
 2. [Update a project](#update-a-project)
-3. [Improve metadata collection](#improve-metadata-collection)
-4. [Improve markdown generation](#improve-markdown-generation)
-5. [Create your own best-of list](#improve-markdown-generation)
-6. [Code of conduct](#code-of-conduct)
+3. [Project properties](#project-properties)
+4. [Improve the data and the website](#improve-the-data-and-the-website)
+5. [Code of conduct](#code-of-conduct)
 
 ## Add a project
 
@@ -21,7 +20,7 @@ If you like to suggest or add a project, choose one of the following ways:
 
 Before opening an issue or pull request, please ensure that you adhere to the following guidelines:
 
-- Please make sure that the project was not already added or suggested to this best-of list. You can ensure this by searching the [website](https://catalog.mkdocs-ng.org/all/), the projects.yaml, and the issue list.
+- Please make sure that the project was not already added or suggested to the catalog. You can ensure this by searching the [website](https://catalog.mkdocs-ng.org/all/), the projects.yaml, and the issue list.
 - Add the project to the `projects.yaml` and never to the `README.md` file directly. Use the yaml format and the properties documented in the [project properties](#project-properties) section below to add a new project, for example:
     ```yaml
     - name: Tensorflow
@@ -61,72 +60,24 @@ Before opening an issue or pull request, please ensure that you adhere to the fo
 
 ## Project properties
 
-<table>
-    <tr>
-        <th>Property</th>
-        <th>Description</th>
-    </tr>
-    <tr>
-        <td><code>name</code></td>
-        <td>Name of the project. This name is required to be unique on the best-of list.</td>
-    </tr>
-    <tr>
-        <td><code>github_id</code></td>
-        <td>Github ID of the project based on user or organization and the repository name, e.g. <code>best-of-lists/best-of-generator</code>.</td>
-    </tr>
-    <tr>
-        <td colspan="2"><b>Optional Properties:</b></td>
-    </tr>
-    <tr>
-        <td><code>category</code></td>
-        <td>Category that this project is most related to. You can find all available category IDs in the <code>projects.yaml</code> file. The project will be sorted into the <code>Others</code> category if no category is provided.</td>
-    </tr>
-    <tr>
-        <td><code>labels</code></td>
-        <td>List of labels that this project is related to. You can find all available label IDs in the <code>projects.yaml</code> file. The <code>ng-tested</code> label marks projects that pass the MkDocs NG <a href="https://github.com/mkdocs-ng/mkdocs/blob/main/compat/cases.yaml">plugin compatibility test</a>. The weekly update sets it from the latest test results, so don't add it by hand; to get it, add a case to the test.</td>
-    </tr>
-    <tr>
-        <td><code>screenshot</code></td>
-        <td>For themes: the image shown next to the theme. By default, the picture from the <a href="https://pawamoy.github.io/mkdocs-gallery/">MkDocs gallery</a> is used; set an image URL if the theme isn't in the gallery, or <code>false</code> to show none.</td>
-    </tr>
-    <tr>
-        <td colspan="2"><b>Supported Package Managers:</b></td>
-    </tr>
-    <tr>
-        <td><code>pypi_id</code></td>
-        <td>Project ID on the python package index (<a href="https://pypi.org">PyPi</a>).</td>
-    </tr>
-    <tr>
-        <td><code>conda_id</code></td>
-        <td>Project ID on the <a href="https://anaconda.org">conda package manager</a>. If the main package is provided on a different channel, prefix the ID with the given channel: e.g. <code>conda-forge/tensorflow</code></td>
-    </tr>
-    <tr>
-        <td><code>npm_id</code></td>
-        <td>Project ID on the Node package manager (<a href="https://www.npmjs.com">npm</a>).</td>
-    </tr>
-    <tr>
-        <td><code>dockerhub_id</code></td>
-        <td>Project ID on the <a href="https://hub.docker.com">Docker Hub container registry</a>. </td>
-    </tr>
-    <tr>
-        <td><code>maven_id</code></td>
-        <td>Artifact ID on <a href="https://mvnrepository.com">Maven central</a>, e.g. <code>org.apache.flink:flink-core</code>. </td>
-    </tr>
-</table>
+| Property | Description |
+| --- | --- |
+| `name` | **Required.** Name of the project, unique in the catalog. |
+| `category` | **Required.** One of the category IDs at the top of `projects.yaml`. |
+| `github_id` | The GitHub repository, e.g. `mkdocs-ng/mkdocs-sumi`. Stars, activity, releases and contributors come from it. |
+| `gitlab_id` | The GitLab repository, for projects that aren't on GitHub. |
+| `pypi_id` | The package on [PyPI](https://pypi.org). Monthly downloads come from it. |
+| `labels` | `plugin`, `theme`, `markdown` or `project`. The `ng-tested` label marks projects that pass the MkDocs NG [plugin compatibility test](https://github.com/mkdocs-ng/mkdocs/blob/main/compat/cases.yaml); the weekly update sets it, so don't add it by hand. |
+| `mkdocs_plugin`, `mkdocs_theme`, `markdown_extension` | The names to put in `mkdocs.yml`. The website shows them in the setup snippet, and the usage scan looks for them. |
+| `description` | A one-line description. Without it, the repository's description is used. |
+| `homepage`, `license` | Only when the repository's are wrong or missing. |
+| `extra_dependencies` | Extras a feature needs, e.g. `{plugins.social: mkdocs-material[imaging]}`. |
+| `shadowed` | `[mkdocs_plugin]` or `[mkdocs_theme]` when an earlier project already uses the same name. |
+| `maintainers`, `notes` | Set by the [claim](https://github.com/mkdocs-ng/catalog/issues/new?template=06_claim-project.yml) process. |
 
-Please refer to the [best-of-generator documentation](https://github.com/mkdocs-ng/best-of-generator#project-properties) for a complete and up-to-date list of supported project properties.
+## Improve the data and the website
 
-## Improve metadata collection
-
-If you like to contribute to or share suggestions regarding the project metadata collection, please refer to the [mkdocs-ng/best-of-generator](https://github.com/mkdocs-ng/best-of-generator) repository.
-
-## Improve markdown generation
-
-The README and the website are generated from projects.yaml and the weekly data: the README by [website/readme.py](website/readme.py), the website pages by [website/generate.py](website/generate.py) and [website/storefront.py](website/storefront.py). Suggestions about how the data is collected belong in the [mkdocs-ng/best-of-generator](https://github.com/mkdocs-ng/best-of-generator) repository.
-
-## Create your own best-of list
-
-If you want to create your own best-of list, we strongly recommend to follow [this guide](https://github.com/best-of-lists/best-of/blob/main/create-best-of-list.md). With this guide, it will only take about 3 minutes to get you started. It is already set-up to automatically run the best-of generator via our Github Action and includes other useful template files.
+Every week [.github/scripts/collect.py](.github/scripts/collect.py) collects the data for each project in `projects.yaml` into `history/`. The website pages come from [website/generate.py](website/generate.py) and [website/storefront.py](website/storefront.py), the README from [website/readme.py](website/readme.py) and the weekly release notes from [website/digest.py](website/digest.py). Issues and pull requests for any of them are welcome here.
 
 ## Code of Conduct
 

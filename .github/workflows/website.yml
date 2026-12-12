@@ -3,7 +3,7 @@
 #
 # The weekly update, the compatibility test and the usage scan push with the workflow token,
 # which doesn't start other workflows, so this one also runs when
-# update-best-of-list or compat finishes.
+# weekly-update or compat finishes.
 #
 # Pull requests from this repository also get a preview on Cloudflare Pages
 # (https://pr-<number>.mkdocs-catalog.pages.dev/), linked from the PR as a
@@ -28,7 +28,7 @@ on:
       - "data/**"
       - ".github/workflows/website.yml"
   workflow_run:
-    workflows: [update-best-of-list, compat, claim, usage]
+    workflows: [weekly-update, compat, claim, usage]
     types: [completed]
     branches: [main]
   workflow_dispatch:
