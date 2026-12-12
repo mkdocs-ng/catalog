@@ -16,6 +16,10 @@ mkdocs-simple-hooks:
   builtin: hooks
   note: MkDocs 1.4 added `hooks:`, which loads plain Python files as plugins.
 
+mkdocs-awesome-pages-plugin:
+  use: mkdocs-awesome-nav
+  note: awesome-nav is the same plugin, renamed at version 3. It reads `.nav.yml` files instead of `.pages`; see its migration guide at https://lukasgeiter.github.io/mkdocs-awesome-nav/migration-v3.
+
 mkdocs-git-revision-date-plugin:
   use: mkdocs-git-revision-date-localized-plugin
   note: The localized plugin is the maintained one and also shows creation dates and relative times.

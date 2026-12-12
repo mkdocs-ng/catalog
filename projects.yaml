@@ -1484,6 +1484,14 @@ projects:
   pypi_id: mkdocs-awesome-nav
   labels: [plugin, ng-tested]
   category: nav-pages
+# awesome-nav's name before version 3. Still on PyPI and still turned on in
+# thousands of sites, so it gets its own entry (see data/replacements.yaml).
+- name: awesome-pages
+  mkdocs_plugin: awesome-pages
+  github_id: lukasgeiter/mkdocs-awesome-nav
+  pypi_id: mkdocs-awesome-pages-plugin
+  labels: [plugin]
+  category: nav-pages
 - name: mkdocs-nav-enhancements
   mkdocs_plugin: mkdocs-nav-enhancements
   github_id: Rylon/mkdocs-nav-enhancements
