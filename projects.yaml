@@ -3184,3 +3184,18 @@ projects:
   pypi_id: mkdocs-slides
   labels: [plugin]
   category: media
+- name: mkdocs-plugin-inline-svg
+  mkdocs_plugin: inline-svg
+  description: Inlines SVG images into the output, so they can be styled with CSS and link to other pages.
+  gitlab_id: craig0990/mkdocs-plugin-inline-svg
+  pypi_id: mkdocs-plugin-inline-svg
+  shadowed: [mkdocs_plugin]
+  labels: [plugin]
+  category: media
+- name: material-plausible-plugin
+  mkdocs_plugin: material-plausible
+  description: Plausible Analytics for Material for MkDocs.
+  homepage: https://codeberg.org/notpushkin/material-plausible-plugin
+  pypi_id: material-plausible-plugin
+  labels: [plugin]
+  category: integrations

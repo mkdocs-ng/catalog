@@ -10,8 +10,13 @@ formula and its data sources, so the history since 2022 stays comparable:
   the last 90 days), releases and license, in batched GraphQL queries, with a
   REST fallback for repositories GraphQL can't read; contributors from the REST
   API; dependents from the repository's "Used by" page;
-- GitLab: the same from its public GraphQL API;
-- PyPI: downloads in the last month from pypistats.org (30 requests a minute).
+- GitLab (gitlab.com or a self-hosted GitLab): the same from its public GraphQL
+  API, plus the last commit, license and avatar from its REST API;
+- Codeberg and other Forgejo or Gitea forges: the same from their REST API, for
+  a project whose homepage is a repository there;
+- PyPI: downloads in the last month from pypistats.org (30 requests a minute),
+  and for a project without a GitHub repository also its license, first and
+  latest release, so its rank doesn't suffer for the facts only GitHub gives.
 
 Values set in projects.yaml always win over collected ones.
 
@@ -33,6 +38,7 @@ import sys
 import textwrap
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -44,6 +50,10 @@ HISTORY = ROOT / "history"
 GITHUB_GRAPHQL = "https://api.github.com/graphql"
 GITHUB_REST = "https://api.github.com/repos/"
 GITLAB_GRAPHQL = "https://gitlab.com/api/graphql"
+PYPI_JSON = "https://pypi.org/pypi/{}/json"
+# A homepage that may be a repository on a forge: https://host/owner/repo.
+FORGE_PAGE = re.compile(r"^https?://([^/]+)/((?:[\w.-]+/)+?[\w.-]+?)(?:\.git)?/?$")
+NOT_FORGE_HOSTS = ("github.com", "github.io", "gitlab.io", "readthedocs", "pypi.org", "codeberg.page")
 PYPISTATS = "https://pypistats.org/api/packages/{}/recent?period=month"
 DOCKERHUB = "https://hub.docker.com/v2/repositories/{}/"
 USER_AGENT = "mkdocs-catalog-collect (+https://catalog.mkdocs-ng.org/)"
@@ -66,6 +76,9 @@ COLUMNS = [
     "projectrank_placing", "markdown_extension", "github_release_downloads", "trending", "screenshot",
     "shadowed", "updated_github_id", "dockerhub_id", "dockerhub_url", "dockerhub_latest_release_published_at",
     "dockerhub_pulls", "gitlab_id", "gitlab_url", "bitbucket_id", "new_addition",
+    # Added 2026-12 for projects that aren't on GitHub: their repository on
+    # another forge (GitLab's stays in gitlab_url) and an avatar for the cards.
+    "source_url", "avatar_url",
 ]
 
 # Licenses the ranking knows (best-of-generator's list); "warning" ones score one point less.
@@ -307,7 +320,9 @@ def apply_github(p: dict, info: dict, now: datetime) -> None:
 def gitlab(p: dict) -> None:
     api, path = p["gitlab_id"].split("::", 1) if "::" in p["gitlab_id"] else (GITLAB_GRAPHQL, p["gitlab_id"])
     query = """query($path: ID!) { project(fullPath: $path) {
-      name forksCount starCount description createdAt lastActivityAt webUrl
+      name forksCount starCount description createdAt lastActivityAt webUrl avatarUrl
+      group { avatarUrl }
+      repository { tree { lastCommit { committedDate } } }
       issueStatusCounts { closed opened }
       releases(first: 100) { nodes { tagName } }
     } }"""
@@ -329,6 +344,147 @@ def gitlab(p: dict) -> None:
     keep_max(p, "release_count", len((info.get("releases") or {}).get("nodes") or []) or None)
     if len(p.get("description") or "") < MIN_DESCRIPTION and info.get("description"):
         p["description"] = info["description"]
+    base = api.removesuffix("/api/graphql")
+    last_commit = ((((info.get("repository") or {}).get("tree") or {}).get("lastCommit")) or {}).get("committedDate")
+    keep_max(p, "last_commit_pushed_at", parse_date(last_commit))
+    avatar = info.get("avatarUrl") or (info.get("group") or {}).get("avatarUrl")
+    if avatar:
+        p["avatar_url"] = avatar if avatar.startswith("http") else base + avatar
+    gitlab_rest(p, base, path)
+
+
+def gitlab_rest(p: dict, base: str, path: str) -> None:
+    """The license and a user's avatar, which GraphQL doesn't show without a token.
+
+    One try only: the REST API's limit for anonymous requests is low, and PyPI
+    gives the license too, so a miss costs at most the avatar.
+    """
+    if p.get("license") and p.get("avatar_url"):
+        return
+    api = f"{base}/api/v4/projects/" + urllib.parse.quote(path, safe="")
+    status, _, content = request(api + "?license=true", tries=1, timeout=30)
+    info = json.loads(content) if status == 200 else {}
+    if not info:
+        return
+    avatar = info.get("avatar_url") or (info.get("namespace") or {}).get("avatar_url")
+    if avatar and not p.get("avatar_url"):
+        p["avatar_url"] = avatar if avatar.startswith("http") else base + avatar
+    license_ = info.get("license") or {}
+    if not p.get("license") and license_.get("key") and license_["key"] != "other":
+        known = license_info(license_["key"])
+        p["license"] = known[0] if known else (license_.get("name") or license_["key"])
+
+
+# Other forges ------------------------------------------------------------------------
+
+
+def forge_repo(p: dict) -> tuple[str, str] | None:
+    """(https://host, owner/repo) when the homepage looks like a repository page."""
+    match = FORGE_PAGE.match((p.get("homepage") or "").strip())
+    if not match or any(h in match.group(1).lower() for h in NOT_FORGE_HOSTS):
+        return None
+    return "https://" + match.group(1), match.group(2)
+
+
+def forge(p: dict) -> None:
+    """A repository on Codeberg, another Forgejo or Gitea, or a self-hosted GitLab."""
+    found = forge_repo(p)
+    if not found:
+        return
+    base, path = found
+    if "gitlab" in base:
+        p["gitlab_id"] = f"{base}/api/graphql::{path}"
+        gitlab(p)
+        p["gitlab_id"] = None  # projects.yaml didn't name it; the homepage stays the source
+        return
+    status, _, content = request(f"{base}/api/v1/repos/{path}", tries=2, timeout=30)
+    try:
+        info = json.loads(content) if status == 200 else {}
+    except ValueError:
+        info = {}
+    if not info.get("html_url"):
+        return
+    p["source_url"] = info["html_url"]
+    avatar = info.get("avatar_url") or (info.get("owner") or {}).get("avatar_url")
+    if avatar:
+        p["avatar_url"] = avatar
+    keep_min(p, "created_at", parse_date(info.get("created_at")))
+    keep_max(p, "updated_at", parse_date(info.get("updated_at")))
+    keep_max(p, "star_count", info.get("stars_count") or None)
+    keep_max(p, "fork_count", info.get("forks_count") or None)
+    keep_max(p, "watchers_count", info.get("watchers_count") or None)
+    keep_max(p, "open_issue_count", info.get("open_issues_count") or None)
+    keep_max(p, "release_count", info.get("release_counter") or None)
+    licenses = info.get("licenses") or []
+    if not p.get("license") and licenses:
+        p["license"] = licenses[0]
+    status, _, content = request(f"{base}/api/v1/repos/{path}/commits?limit=1&stat=false&verification=false&files=false",
+                                 tries=2, timeout=30)
+    try:
+        commits = json.loads(content) if status == 200 else []
+    except ValueError:
+        commits = []
+    if commits and isinstance(commits, list):
+        keep_max(p, "last_commit_pushed_at", parse_date(commits[0].get("created")))
+    if len(p.get("description") or "") < MIN_DESCRIPTION and info.get("description"):
+        p["description"] = info["description"]
+
+
+# PyPI facts --------------------------------------------------------------------------
+
+CLASSIFIER_LICENSES = {
+    "MIT License": "MIT", "Apache Software License": "Apache-2.0", "BSD License": "BSD-3-Clause",
+    "ISC License (ISCL)": "ISC", "Mozilla Public License 2.0 (MPL 2.0)": "MPL-2.0",
+    "GNU General Public License v3 (GPLv3)": "GPL-3.0", "GNU General Public License v2 (GPLv2)": "GPL-2.0",
+    "GNU Lesser General Public License v3 (LGPLv3)": "LGPL-3.0",
+    "GNU Affero General Public License v3": "AGPL-3.0", "The Unlicense (Unlicense)": "Unlicense",
+    "Python Software Foundation License": "PSF-2.0", "Eclipse Public License 2.0 (EPL-2.0)": "EPL-2.0",
+}
+PRERELEASE = re.compile(r"(?:a|b|c|rc|alpha|beta|pre|preview|dev)\.?\d*$|\.dev\d*", re.IGNORECASE)
+
+
+def pypi_facts(p: dict) -> None:
+    """License, first and latest release from PyPI, for a project without a GitHub repository.
+
+    GitHub projects keep their GitHub-only data, so their ranks stay comparable
+    with every week since 2022; the others would otherwise lose the points for
+    a license and recent releases that their PyPI page shows plainly.
+    """
+    status, _, content = request(PYPI_JSON.format(p["pypi_id"]), tries=2, timeout=30)
+    data = json.loads(content) if status == 200 else {}
+    if not data:
+        return
+    info = data.get("info") or {}
+    stable = []
+    first = None
+    for version, files in (data.get("releases") or {}).items():
+        uploads = [parse_date(f.get("upload_time_iso_8601")) for f in files if not f.get("yanked")]
+        uploads = [u for u in uploads if u]
+        if not uploads:
+            continue
+        first = min(first or min(uploads), min(uploads))
+        if not PRERELEASE.search(version.split("+")[0].replace("-", "")):
+            stable.append((min(uploads), version))
+    keep_min(p, "created_at", first)
+    if stable:
+        published, version = max(stable)
+        if not p.get("latest_stable_release_published_at") or p["latest_stable_release_published_at"] < published:
+            p["latest_stable_release_published_at"] = published
+            p["latest_stable_release_number"] = version
+        keep_max(p, "release_count", len(stable))
+        keep_max(p, "updated_at", published)
+    if not p.get("license"):
+        expression = (info.get("license_expression") or "").strip()
+        classifiers = [c.rsplit(" :: ", 1)[-1] for c in info.get("classifiers") or [] if c.startswith("License :: ")]
+        named = next((CLASSIFIER_LICENSES[c] for c in classifiers if c in CLASSIFIER_LICENSES), None)
+        text = (info.get("license") or "").strip()
+        short_text = text if text and len(text) <= 40 and "\n" not in text else ""
+        license_value = expression or named or short_text
+        if license_value and license_value.lower() not in ("unknown", "none", "other", "proprietary"):
+            known = license_info(license_value)
+            p["license"] = known[0] if known else license_value
+    if len(p.get("description") or "") < MIN_DESCRIPTION and info.get("summary"):
+        p["description"] = info["summary"]
 
 
 # Docker Hub --------------------------------------------------------------------------
@@ -398,7 +554,7 @@ def projectrank(p: dict, now: datetime) -> int:
     rank = 0
     if p.get("homepage") and p.get("description"):
         rank += 1
-    if p.get("github_url"):
+    if p.get("github_url") or p.get("gitlab_url") or p.get("source_url"):  # a public repository, on any forge
         rank += 1
     if p.get("license"):
         rank += 1
@@ -458,11 +614,17 @@ def changes(projects: list[dict], previous: Path | None) -> None:
     if not previous:
         return
     with previous.open(encoding="utf-8") as f:
-        before = {r["name"]: int(float(r["projectrank"])) for r in csv.DictReader(f) if r.get("projectrank")}
+        reader = csv.DictReader(f)
+        before = {r["name"]: int(float(r["projectrank"])) for r in reader if r.get("projectrank")}
+        # Before 2026-12 projects off GitHub were scored without their forge and
+        # PyPI facts: their first jump under the new data isn't a trend.
+        rescored = "source_url" not in (reader.fieldnames or [])
     moves = {}
     for p in projects:
         if p["name"] not in before:
             p["new_addition"] = True
+            continue
+        if rescored and "/" not in str(p.get("github_id") or ""):
             continue
         diff = p["projectrank"] - before[p["name"]]
         if diff and abs(diff) <= 10:  # a bigger jump is a data glitch, not a trend
@@ -553,6 +715,16 @@ def collect(config: dict, now: datetime, limit: int | None, token: str) -> list[
     log(f"GitLab: {len(gitlab_projects)} projects")
     for p in gitlab_projects:
         gitlab(p)
+
+    elsewhere = [p for p in projects if not p.get("github_id") and not p.get("gitlab_id") and forge_repo(p)]
+    log(f"Other forges: {len(elsewhere)} projects")
+    for p in elsewhere:
+        forge(p)
+
+    no_github = [p for p in projects if p.get("pypi_id") and "/" not in str(p.get("github_id") or "")]
+    log(f"PyPI facts for {len(no_github)} projects without a GitHub repository")
+    with concurrent.futures.ThreadPoolExecutor(8) as pool:
+        list(pool.map(pypi_facts, no_github))
 
     for p in projects:
         if p.get("dockerhub_id"):

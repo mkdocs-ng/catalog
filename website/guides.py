@@ -32,6 +32,14 @@ STATE_WORDS = {"pass": "builds", "fail": "fails", "conflict": "conflicts", "nati
                "partial": "partly built in", "planned": "planned", "unsupported": "not supported", "none": "not tested"}
 HEALTH_WORDS = {"active": "Active", "quiet": "Quiet (no commits in a year)",
                 "unmaintained": "Unmaintained (no commits in two years)", "unknown": "Unknown"}
+# Without a public repository the last release stands in for the last commit.
+RELEASE_HEALTH_WORDS = {"quiet": "Quiet (no releases in a year)", "unmaintained": "Unmaintained (no releases in two years)"}
+
+
+def health_words(p: dict, g) -> str:
+    if g.activity(p)[1] == "release":
+        return RELEASE_HEALTH_WORDS.get(p["health"], HEALTH_WORDS[p["health"]])
+    return HEALTH_WORDS[p["health"]]
 
 
 def own(p: dict, g) -> bool:
@@ -275,11 +283,12 @@ def compare_facts(a: dict, b: dict, g) -> str:
         facts.append("They differ on " + and_list([g.ENGINES[e]["name"] for e in differ]) + ".")
     for x in (a, b):
         if x["health"] in ("quiet", "unmaintained"):
-            facts.append(f"{g.cell(x['name'])} has had no commits since {x['last_commit']:%Y-%m-%d}.")
+            when, kind = g.activity(x)
+            facts.append(f"{g.cell(x['name'])} has had no {kind}s since {when:%Y-%m-%d}.")
     return " ".join(facts)
 
 
-COMPARE_ROWS = [("Downloads a month", "downloads"), ("Last 3 months", "growth"), ("GitHub stars", "stars"),
+COMPARE_ROWS = [("Downloads a month", "downloads"), ("Last 3 months", "growth"), ("Stars", "stars"),
                 ("Contributors", "contributors"), ("Used by (projects)", "dependents"), ("Latest release", "release"),
                 ("Last commit", "last_commit"), ("Maintenance", "health"), ("License", "license")]
 
@@ -301,7 +310,7 @@ def compare_page(a: dict, b: dict, case: dict, year: int, data_date: str, meta: 
         if key == "last_commit":
             return f"{x['last_commit']:%Y-%m-%d}" if x["last_commit"] else ""
         if key == "health":
-            return HEALTH_WORDS[x["health"]]
+            return health_words(x, g)
         if key == "install":
             return f"`pip install {x['pypi']}`" if x["pypi"] else ""
         if key in g.ENGINES:
@@ -483,7 +492,7 @@ def catalog_json(projects: list[dict], categories: dict, data_date: str, g) -> s
         items.append({
             "name": p["name"], "rank": n, "category": p["category"], "category_title": categories[p["category"]],
             "category_rank": p["category_rank"], "type": p["type"], "description": p["description"],
-            "url": f"{g.SITE_URL}plugins/{p['slug']}/", "pypi": p["pypi"] or None, "repository": p["github"] or None,
+            "url": f"{g.SITE_URL}plugins/{p['slug']}/", "pypi": p["pypi"] or None, "repository": p["source"] or None,
             "homepage": p["homepage"] or None, "license": p["license"] or None,
             "downloads_last_month": p["downloads"] or None, "downloads_change_3_months": (
                 round(p["growth"], 3) if p["growth"] is not None else None),

@@ -96,7 +96,15 @@
     width: var(--s); height: var(--s); flex: none; border-radius: 10px; object-fit: cover;
     background: var(--sumi-bg-soft); box-shadow: inset 0 0 0 1px var(--sumi-line);
 }
-.cg-av--letter { display: inline-grid; place-items: center; font-weight: 650; color: var(--sumi-fg-2); font-size: calc(var(--s) * .42); }
+.cg-av--letter {
+    --cg-tile: hsl(var(--h, 220) 55% 50%);
+    display: inline-grid; place-items: center; font-weight: 650; font-size: calc(var(--s) * .42);
+    color: color-mix(in srgb, var(--cg-tile) 72%, var(--sumi-fg));
+    background: color-mix(in srgb, var(--cg-tile) 13%, var(--sumi-bg-soft));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cg-tile) 22%, var(--sumi-line));
+    position: relative; overflow: hidden;
+}
+.cg-av--letter > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
 .cg-av--lg { border-radius: 16px; }
 .cg-id { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .cg-name { font-weight: 620; font-size: 15px; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

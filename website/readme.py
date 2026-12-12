@@ -38,12 +38,14 @@ def anchor(title: str) -> str:
 
 
 def avatar(p: dict) -> str:
-    """The GitHub owner's avatar, like the cards on the website."""
-    repo = p["github"].removeprefix("https://github.com/").strip("/")
-    if not repo:
+    """The owner's avatar on GitHub, GitLab or Codeberg, like the cards on the website."""
+    if p.get("forge") == "GitHub" and p.get("owner"):
+        src = f"https://avatars.githubusercontent.com/{quote(p['owner'])}?s=40"
+    elif p.get("avatar"):
+        src = p["avatar"]
+    else:
         return ""
-    owner = quote(repo.split("/")[0])
-    return f'<img src="https://avatars.githubusercontent.com/{owner}?s=40" width="20" height="20" alt="" align="top">'
+    return f'<img src="{src}" width="20" height="20" alt="" align="top">'
 
 
 def works_on(p: dict, g) -> str:
@@ -60,7 +62,7 @@ def row(n: int, p: dict, g) -> str:
     url = f"{SITE}plugins/{p['slug']}/"
     name = f"{avatar(p)} **[{g.cell(p['name'])}]({url})**"
     desc = g.cell(g.shorten(p["description"], DESCRIPTION))
-    by = p["github"].removeprefix("https://github.com/").split("/")[0]
+    by = p.get("owner") or ""
     sub = " · ".join(x for x in [by, desc] if x)
     own = guides.own(p, g)
     downloads = g.short_number(p["downloads"]) if p["downloads"] and not own else ""
@@ -148,7 +150,7 @@ def render(projects: list[dict], categories: dict, g, meta: dict, data_date: str
     out += [
         "## How the catalog works",
         "",
-        "- **Ranked by real use.** A score from GitHub and PyPI data: stars, downloads, dependents, contributors "
+        "- **Ranked by real use.** A score from GitHub, GitLab, Codeberg and PyPI data: stars, downloads, dependents, contributors "
         "and recent activity. Download trends come from [ClickPy](https://clickpy.clickhouse.com/).",
         f"- **Built on every engine.** The {weekly} most used projects are built every week on MkDocs 1.6.1, "
         "MkDocs NG and ProperDocs; Zensical's support comes from its own docs. "

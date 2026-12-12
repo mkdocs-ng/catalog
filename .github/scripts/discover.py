@@ -11,19 +11,28 @@ read from the wheel, through HTTP range requests, so a full scan takes a few
 minutes and needs no token.
 
 A package is skipped when it is already in projects.yaml, is listed in
-discovery/ignore.yaml, had no release in the last two years, or points to a
-repository the catalog already lists (forks, re-uploads and renamed
-repositories). Its source can be a public, unarchived repository on GitHub or
-GitLab.com, or any other source page (Codeberg, a self-hosted forge) linked
-from PyPI. A package that links no source at all needs at least
---min-downloads PyPI downloads in the last 30 days (from ClickPy), so empty
-placeholder packages stay out. The rest become
+discovery/ignore.yaml, or points to a repository the catalog already lists
+(forks, re-uploads and renamed repositories). The rule is the same wherever
+the code lives:
+
+- Its source can be a public, unarchived repository on GitHub or GitLab.com,
+  or any other source page (Codeberg, a self-hosted GitLab or Forgejo) linked
+  from PyPI; collect.py reads the forge's data from that page.
+- It needs a release in the last two years (--max-age-days), unless people
+  still use it a lot: a package with a source and at least --min-downloads-old
+  PyPI downloads in the last 30 days gets in however old it is (the website
+  shows how long ago its code last changed).
+- A package that links no source at all needs a release in the last two years
+  and at least --min-downloads downloads in the last 30 days (from ClickPy), so
+  empty placeholder packages stay out.
+
+The rest become
 projects.yaml entries with a best-guess category: printed by default, written
 to a file with --output, or appended to projects.yaml with --add (the weekly
 update does this). Set GITHUB_TOKEN for the repository checks.
 
 Usage: discover.py [--add] [--max-added 50] [--output FILE] [--max-age-days 730]
-                   [--min-downloads 500] [--review FILE]
+                   [--min-downloads 500] [--min-downloads-old 1000] [--review FILE]
 """
 
 from __future__ import annotations
@@ -396,6 +405,8 @@ def main() -> int:
     parser.add_argument("--workers", type=int, default=16)
     parser.add_argument("--min-downloads", type=int, default=500,
                         help="downloads in 30 days a package needs when it links no source")
+    parser.add_argument("--min-downloads-old", type=int, default=1000,
+                        help="downloads in 30 days a package with a source needs when its last release is older")
     parser.add_argument("--review", type=Path, help="with --add, write the unsure categories to this Markdown file")
     args = parser.parse_args()
 
@@ -429,12 +440,18 @@ def main() -> int:
 
     cutoff = (datetime.now(timezone.utc) - timedelta(days=args.max_age_days)).isoformat()
     skipped: dict[str, list[str]] = {}
-    sourceless = [
-        p["name"] for p in packages
-        if not p.get("error") and (p.get("entry_points") or {}).keys() & {"mkdocs.plugins", "mkdocs.themes"}
-        and not (p["github_id"] or p["gitlab_id"] or p["homepage"])
-    ]
-    downloads = monthly_downloads(sourceless)
+
+    def still_used(package: dict) -> bool:
+        """An old package with a source that people still download a lot."""
+        has_source = package["github_id"] or package["gitlab_id"] or package["homepage"]
+        return bool(has_source) and downloads is not None and \
+            downloads.get(normalize(package["name"]), 0) >= args.min_downloads_old
+    # Downloads decide for packages without a source and for old ones.
+    usable = [p for p in packages
+              if not p.get("error") and (p.get("entry_points") or {}).keys() & {"mkdocs.plugins", "mkdocs.themes"}]
+    weighed = [p["name"] for p in usable
+               if not (p["github_id"] or p["gitlab_id"] or p["homepage"]) or (p["released"] or "") < cutoff]
+    downloads = monthly_downloads(weighed)
 
     candidates, seen_repos = [], set()
     for package in sorted(packages, key=lambda p: p.get("released") or "", reverse=True):
@@ -447,8 +464,8 @@ def main() -> int:
             reason = "no mkdocs entry point"
         elif package["yanked"]:
             reason = "yanked"
-        elif (package["released"] or "") < cutoff:
-            reason = f"no release in {args.max_age_days} days"
+        elif (package["released"] or "") < cutoff and not still_used(package):
+            reason = f"no release in {args.max_age_days} days and under {args.min_downloads_old} downloads a month"
         elif package["github_id"] and not (repo := canonical_repo(package["github_id"])):
             reason = "GitHub repository not found or not checked"
         elif not package["github_id"] and package["gitlab_id"] and not (repo := canonical_gitlab(package["gitlab_id"])):

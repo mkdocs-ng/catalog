@@ -47,6 +47,7 @@ ICON = {
     "dot": '<circle cx="8" cy="8" r="2.6"/>',
     "dash": '<circle cx="8" cy="8" r="5" stroke-dasharray="2 2"/>',
     "github": None,
+    "code": '<path d="m5.5 4.5-3.5 3.5 3.5 3.5m5-7 3.5 3.5-3.5 3.5m-1.5-9-2 11"/>',
     "external": '<path d="M9.5 2.5h4v4m0-4L7.5 8.5m-1-5h-3c-.6 0-1 .4-1 1v8c0 .6.4 1 1 1h8c.6 0 1-.4 1-1v-3"/>',
     "trophy": '<path d="M5 2.5h6v3.8a3 3 0 0 1-6 0Zm0 1H2.5v.8A2.2 2.2 0 0 0 5 6.5m6-3h2.5v.8A2.2 2.2 0 0 1 11 6.5M8 9.3v2.7m-2.5 1.5h5"/>',
     "filter": '<path d="M2.5 3.5h11M4.5 8h7m-5 4.5h3"/>',
@@ -71,21 +72,41 @@ e = html.escape
 
 
 def owner(p: dict) -> str:
-    m = re.match(r"https?://github\.com/([^/]+)/", (p.get("github") or "") + "/")
-    return m.group(1) if m else ""
+    """The repository owner's name, on GitHub or any other forge."""
+    return p.get("owner") or ""
+
+
+def owner_url(p: dict) -> str:
+    who = owner(p)
+    if not who or not p.get("source"):
+        return ""
+    return p["source"].split(f"/{who}/", 1)[0] + f"/{who}"
+
+
+def tile_hue(name: str) -> int:
+    """A steady hue per project, so letter tiles differ without being random."""
+    return sum(map(ord, name)) * 47 % 360
 
 
 def avatar(p: dict, size: int = 40, cls: str = "") -> str:
-    """The GitHub owner's avatar; a letter tile for projects without a GitHub repository."""
-    who = owner(p)
+    """The owner's avatar on GitHub, GitLab or Codeberg; a letter tile when there is none."""
     klass = f"cg-av {cls}".strip()
-    if not who:
-        letter = e((p["name"].strip() or "?")[0].upper())
-        return f'<span class="{klass} cg-av--letter" style="--s:{size}px" aria-hidden="true">{letter}</span>'
-    return (
-        f'<img class="{klass}" style="--s:{size}px" src="https://avatars.githubusercontent.com/{quote(who)}?s={size * 2}" '
-        f'alt="" width="{size}" height="{size}" loading="lazy" decoding="async">'
-    )
+    if p.get("forge") == "GitHub" and owner(p):
+        return (
+            f'<img class="{klass}" style="--s:{size}px" src="https://avatars.githubusercontent.com/{quote(owner(p))}?s={size * 2}" '
+            f'alt="" width="{size}" height="{size}" loading="lazy" decoding="async">'
+        )
+    name = re.sub(r"(?i)^(mkdocs|markdown)[-_ ]+|[-_ ]+plugin$", "", p["name"].strip()) or p["name"].strip() or "?"
+    letter = e(name[0].upper())
+    # Another forge's avatar sits on the letter tile and goes away if it can't load;
+    # Gravatar's generated patterns are skipped (d=404) in favour of the tile.
+    picture = ""
+    if p.get("avatar"):
+        src = re.sub(r"([?&]d=)identicon", r"\g<1>404", p["avatar"])
+        picture = (f'<img src="{e(src)}" alt="" width="{size}" height="{size}" loading="lazy" decoding="async" '
+                   'referrerpolicy="no-referrer" onerror="this.remove()">')
+    return (f'<span class="{klass} cg-av--letter" style="--s:{size}px;--h:{tile_hue(p["name"])}" '
+            f'aria-hidden="true">{letter}{picture}</span>')
 
 
 def short_category(title: str) -> str:
@@ -136,7 +157,7 @@ def card(p: dict, categories: dict, g, prefix: str, index: int, now: datetime, r
     if p["downloads"] and not is_own(p, g):
         meta.append(f'<span class="cg-m cg-m--dl" title="PyPI downloads last month">{g.short_number(p["downloads"])}/mo</span>')
     if p["stars"]:
-        meta.append(f'<span class="cg-m cg-m--star" title="GitHub stars">{g.short_number(p["stars"])}</span>')
+        meta.append(f'<span class="cg-m cg-m--star" title="{e(p["forge"] or "GitHub")} stars">{g.short_number(p["stars"])}</span>')
     meta.append(usage.card_meta(p, g))
     meta.append(growth(p, g))
     place = ""
@@ -270,7 +291,7 @@ def home(projects: list[dict], categories: dict, g, data_date: str, now: datetim
   <div class="cg-tiles">{"".join(tiles)}</div>
 </section>
 <section class="cg-section cg-how">
-  <div><h3>Ranked by real use</h3><p>A score from GitHub and PyPI data: stars, downloads, dependents, contributors and recent activity. Download trends come from <a href="https://clickpy.clickhouse.com/">ClickPy</a>.</p></div>
+  <div><h3>Ranked by real use</h3><p>A score from GitHub, GitLab, Codeberg and PyPI data: stars, downloads, dependents, contributors and recent activity. Download trends come from <a href="https://clickpy.clickhouse.com/">ClickPy</a>.</p></div>
   <div><h3>Built on every engine</h3><p>The {weekly} most used projects are built every week on MkDocs 1.6.1, MkDocs NG and ProperDocs; Zensical's support comes from its own docs. <a href="compatibility/">How it works</a></p></div>
   <div><h3>Show your rank</h3><p>Every project page has README badges with its place in its category and how many MkDocs sites use it. Maintainers can <a href="https://github.com/mkdocs-ng/catalog/issues/new?template=06_claim-project.yml">claim their page</a> to add a note.</p></div>
 </section>
@@ -352,7 +373,8 @@ def project_page(p: dict, categories: dict, alternatives: list[dict], g, meta: d
     own = is_own(p, g)
     stats = []
     if who:
-        stats.append(f'<span>by <a href="https://github.com/{e(who)}"><b>{e(who)}</b></a></span>')
+        where = f' on {e(p["forge"])}' if p["forge"] != "GitHub" else ""
+        stats.append(f'<span>by <a href="{e(owner_url(p))}"><b>{e(who)}</b></a>{where}</span>')
     stats.append(f'<span class="cg-pill">{g.TYPES[p["type"]]}</span>')
     stats.append(f'<span>{icon("trophy")}<b>#{p["category_rank"]}</b> in <a href="../../categories/{p["category"]}/">'
                  f'{e(short_category(category))}</a>{g.rank_change(p)}</span>')
@@ -382,9 +404,11 @@ def project_page(p: dict, categories: dict, alternatives: list[dict], g, meta: d
     links = []
     if p["github"]:
         links.append(f'<a class="cg-button cg-button--ghost" href="{e(p["github"])}">{icon("github")}GitHub</a>')
+    elif p["source"]:
+        links.append(f'<a class="cg-button cg-button--ghost" href="{e(p["source"])}">{icon("code")}{e(p["forge"])}</a>')
     if p["pypi"]:
         links.append(f'<a class="cg-button cg-button--ghost" href="https://pypi.org/project/{e(p["pypi"])}/">PyPI</a>')
-    if p["homepage"] and p["homepage"].rstrip("/") != p["github"].rstrip("/"):
+    if p["homepage"] and p["homepage"].rstrip("/") != p["source"].rstrip("/"):
         links.append(f'<a class="cg-button cg-button--ghost" href="{e(p["homepage"])}">Docs {icon("external")}</a>')
 
     main = []
@@ -395,11 +419,12 @@ def project_page(p: dict, categories: dict, alternatives: list[dict], g, meta: d
                   else f'the built-in <code>{e(r["builtin"])}</code> setting')
         note = f'<div class="cg-callout cg-callout--tip"><b>Consider {target} instead.</b> {e(r["note"])}</div>'
     elif p["health"] == "unmaintained":
-        note = (f'<div class="cg-callout cg-callout--warn">No commits since {p["last_commit"]:%Y-%m-%d}, more than two '
+        note = (f'<div class="cg-callout cg-callout--warn">{g.quiet_note(p)}, more than two '
                 "years ago. Check that it still fits your setup.</div>")
     elif p["health"] == "quiet":
-        note = (f'<div class="cg-callout">No commits since {p["last_commit"]:%Y-%m-%d}. Some projects are simply '
-                "finished; check its issues before you depend on it.</div>")
+        check = "; check its issues before you depend on it" if p["source"] else ", so it may still work well"
+        note = (f'<div class="cg-callout">{g.quiet_note(p)}. Some projects are simply '
+                f"finished{check}.</div>")
     if note:
         main.append(note)
     if p["maintainers"] and p["notes"]:
@@ -482,8 +507,9 @@ def project_page(p: dict, categories: dict, alternatives: list[dict], g, meta: d
         facts.append(("License", e(p["license"])))
     if p["last_commit"]:
         facts.append(("Last commit", f"{p['last_commit']:%Y-%m-%d}"))
-    health = {"active": ("ok", "Active"), "quiet": ("part", "Quiet, no commits in a year"),
-              "unmaintained": ("no", "No commits in two years")}.get(p["health"])
+    noun = g.activity(p)[1] or "commit"
+    health = {"active": ("ok", "Active"), "quiet": ("part", f"Quiet, no {noun}s in a year"),
+              "unmaintained": ("no", f"No {noun}s in two years")}.get(p["health"])
     if health:
         facts.append(("Maintenance", f'<span class="cg-state cg-state--{health[0]}">{icon("dot")}{health[1]}</span>'))
     if p["contributors"]:
