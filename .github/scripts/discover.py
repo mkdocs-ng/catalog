@@ -259,8 +259,8 @@ def guess_category(name: str, summary: str, is_theme: bool) -> tuple[str | None,
     return None, False
 
 
-# GitHub repository descriptions seen by canonical_repo. best-of shows a project's
-# GitHub description; a new project whose repository has none gets its PyPI
+# GitHub repository descriptions seen by canonical_repo. The catalog shows a
+# project's GitHub description; a new project whose repository has none gets its PyPI
 # summary written into projects.yaml instead, so its card isn't blank.
 REPO_DESCRIPTIONS: dict[str, str] = {}
 
@@ -268,7 +268,7 @@ REPO_DESCRIPTIONS: dict[str, str] = {}
 def canonical_repo(repo: str) -> str | None:
     """The repository's current owner/name, or None if GitHub doesn't have it.
 
-    best-of drops projects whose repository is gone, and a renamed repository
+    A project whose repository is gone gets no data, and a renamed repository
     may turn out to be one the catalog already lists. Set GITHUB_TOKEN for a
     higher rate limit; a failed check also returns None, so the package is
     simply tried again next week.

@@ -3,8 +3,7 @@
 The website (https://catalog.mkdocs-ng.org/) is the catalog. The README says
 the same thing in the same words, shows the top projects of each category and
 links to the website for the rest, so the two never tell different stories.
-best-of-generator still collects the data every week (``history/``), but its
-full Markdown list is no longer committed.
+.github/scripts/collect.py collects the data every week (``history/``).
 
 ``generate.py --readme`` calls :func:`write` after loading the same data as the
 website pages.
@@ -195,9 +194,9 @@ def render(projects: list[dict], categories: dict, g, meta: dict, data_date: str
         "",
         "## License",
         "",
-        "The catalog data and text are licensed under [CC BY-SA 4.0](LICENSE). The data is collected with "
-        "[mkdocs-ng/best-of-generator](https://github.com/mkdocs-ng/best-of-generator), a fork of "
-        "[best-of-generator](https://github.com/best-of-lists/best-of-generator).",
+        "The catalog data and text are licensed under [CC BY-SA 4.0](LICENSE). The ranking score and the "
+        "history since 2022 come from [best-of-generator](https://github.com/best-of-lists/best-of-generator), "
+        "which collected the data until December 2026.",
         "",
     ]
     return "\n".join(out)

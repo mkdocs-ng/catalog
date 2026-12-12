@@ -1,6 +1,6 @@
 ---
 name: "📦 Suggest a project"
-about: "Do you like to suggest a project that hasn't been added to this best-of list yet?"
+about: "Do you like to suggest a project that hasn't been added to the catalog yet?"
 title: 'Add project: '
 labels: 'add-project'
 assignees: ''
@@ -8,7 +8,7 @@ assignees: ''
 ---
 
 <!--
-Please make sure that the project was not already added or suggested to this best-of list. You can ensure this by searching the [website](https://catalog.mkdocs-ng.org/all/), the projects.yaml, and the issue list.
+Please make sure that the project was not already added or suggested to the catalog. You can ensure this by searching the [website](https://catalog.mkdocs-ng.org/all/), the projects.yaml, and the issue list.
 -->
 
 **Project details:**
