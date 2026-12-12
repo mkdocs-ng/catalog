@@ -21,7 +21,7 @@ If you like to suggest or add a project, choose one of the following ways:
 
 Before opening an issue or pull request, please ensure that you adhere to the following guidelines:
 
-- Please make sure that the project was not already added or suggested to this best-of list. You can ensure this by searching the projects.yaml, the Readme, and the issue list.
+- Please make sure that the project was not already added or suggested to this best-of list. You can ensure this by searching the [website](https://catalog.mkdocs-ng.org/all/), the projects.yaml, and the issue list.
 - Add the project to the `projects.yaml` and never to the `README.md` file directly. Use the yaml format and the properties documented in the [project properties](#project-properties) section below to add a new project, for example:
     ```yaml
     - name: Tensorflow
@@ -122,7 +122,7 @@ If you like to contribute to or share suggestions regarding the project metadata
 
 ## Improve markdown generation
 
-If you like to contribute to or share suggestions regarding the markdown generation, please refer to the [mkdocs-ng/best-of-generator](https://github.com/mkdocs-ng/best-of-generator) repository.
+The README and the website are generated from projects.yaml and the weekly data: the README by [website/readme.py](website/readme.py), the website pages by [website/generate.py](website/generate.py) and [website/storefront.py](website/storefront.py). Suggestions about how the data is collected belong in the [mkdocs-ng/best-of-generator](https://github.com/mkdocs-ng/best-of-generator) repository.
 
 ## Create your own best-of list
 

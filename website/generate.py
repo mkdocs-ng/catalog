@@ -29,6 +29,9 @@ stays plain text and tables for ``llms.txt`` and text readers (see hooks.py).
 Run it before ``mkdocs build``:
 
     python website/generate.py && mkdocs build -f website/mkdocs.yml
+
+``python website/generate.py --readme`` writes only the repository's README.md
+(see ``readme.py``); the weekly update runs it.
 """
 
 from __future__ import annotations
@@ -47,6 +50,7 @@ from urllib.parse import quote, urlencode
 import yaml
 
 import guides
+import readme
 import storefront
 import usage
 from markdown.extensions.toc import slugify, unique
@@ -233,7 +237,7 @@ def current_categories(config: dict):
     for p in config["projects"]:
         for key in (p.get("name"), p.get("pypi_id"), p.get("github_id")):
             if key:
-                by_key.setdefault(str(key).lower(), p["category"])
+                by_key.setdefault(str(key).lower(), p.get("category", ""))
 
     def category_of(row: dict) -> str:
         for key in (row.get("name"), row.get("pypi_id"), row.get("github_id")):
@@ -996,6 +1000,11 @@ def main() -> None:
     categories, projects, data_date, category_of = load()
     now = datetime.now(timezone.utc)
     meta = enrich(projects, data_date, now, category_of)
+    if "--readme" in sys.argv[1:]:
+        # The weekly update rewrites the repository's README from the same data.
+        readme.write(ROOT / "README.md", projects, categories, sys.modules[__name__], meta, data_date)
+        print(f"Wrote README.md with {len(projects)} projects from {data_date}.")
+        return
     if DOCS.exists():
         shutil.rmtree(DOCS)
     shutil.copytree(STATIC, DOCS)  # logo, favicon, CSS, JS
