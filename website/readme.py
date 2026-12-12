@@ -49,9 +49,11 @@ def avatar(p: dict) -> str:
 
 def works_on(p: dict, g) -> str:
     """Four dots, one per engine in ENGINES order, like the cards' "n/4"."""
-    ok = [g.STATE_CLASS[p["compat"][k]] == "ok" for k in g.ENGINES]
-    if not any(g.STATE_CLASS[p["compat"][k]] != "na" for k in g.ENGINES):
-        return ""
+    states = p["compat"]
+    if all(states[k] == "none" for k in g.ENGINES if k != "zensical"):
+        # No build result: Zensical's list alone would read as "0/4".
+        return "<sub>Not tested</sub>"
+    ok = [g.STATE_CLASS[states[k]] == "ok" for k in g.ENGINES]
     return "".join("●" if v else "○" for v in ok) + f"&nbsp;{sum(ok)}/4"
 
 
