@@ -1,6 +1,7 @@
-# Regenerates README.md from projects.yaml every week and publishes the result
-# straight to main, with a tag and a release. A sanity check stops the update
-# if the generator lost most of its data (e.g. GitHub API failures).
+# Collects fresh data for every project in projects.yaml every week, rewrites
+# README.md from it and publishes the result straight to main, with a tag and a
+# release. A sanity check stops the update if the generator lost most of its
+# data (e.g. GitHub API failures).
 name: update-best-of-list
 
 on:
@@ -84,6 +85,10 @@ jobs:
         run: |
           cp README.md "$RUNNER_TEMP/README.old.md"
           best-of generate projects.yaml --github-key="$GITHUB_KEY" --libraries-key="$LIBRARIES_KEY"
+          # best-of's full Markdown list only feeds the check below. README.md
+          # is the short front page from website/readme.py (see "Write the README").
+          mv README.md "$RUNNER_TEMP/best-of.md"
+          cp "$RUNNER_TEMP/README.old.md" README.md
         env:
           # A personal access token in BEST_OF_GITHUB_TOKEN gets a higher API
           # rate limit; the workflow token works too, just more slowly.
@@ -99,7 +104,7 @@ jobs:
       - name: Check the result
         run: |
           python .github/scripts/check_update.py \
-            "$RUNNER_TEMP/README.old.md" README.md \
+            "$RUNNER_TEMP/README.old.md" "$RUNNER_TEMP/best-of.md" \
             "$(ls history/*_projects.csv | sort | tail -n 1)"
 
       - name: Fetch download trends and Zensical support
@@ -109,6 +114,12 @@ jobs:
         run: |
           python .github/scripts/fetch_trends.py
           python .github/scripts/fetch_zensical.py
+
+      - name: Write the README
+        # The same top projects, numbers and words as the website.
+        run: |
+          pip install -r website/requirements.txt
+          python website/generate.py --readme
 
       - name: Upload result
         if: always()

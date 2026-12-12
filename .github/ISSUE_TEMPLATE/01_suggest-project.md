@@ -8,7 +8,7 @@ assignees: ''
 ---
 
 <!--
-Please make sure that the project was not already added or suggested to this best-of list. You can ensure this by searching the projects.yaml, the README.md, and the issue list.
+Please make sure that the project was not already added or suggested to this best-of list. You can ensure this by searching the [website](https://catalog.mkdocs-ng.org/all/), the projects.yaml, and the issue list.
 -->
 
 **Project details:**
@@ -16,7 +16,7 @@ Please make sure that the project was not already added or suggested to this bes
 
 - Project Name:
 - Github URL:
-- Category:  <!-- Choose one of the existing categories from the README.md or projects.yaml file -->
+- Category:  <!-- Choose one of the existing categories from projects.yaml or the website -->
 - License:
 - Package Managers: <!-- Add the IDs for every package manager that the project is available on (e.g. npm, pypi, conda, dockerhub, maven, apt, ...). For example: pypi:tensorflow conda:conda-forge/tensorflow dockerhub:tensorflow/tensorflow -->
 
