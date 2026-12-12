@@ -51,7 +51,7 @@ def render(projects: list[dict], categories: dict, g, data_date: str, previous: 
                and old_ranks[p["name"]] > TOP]
     # The home page's bar (RISING_HOME_MIN), so a jump from a few hundred downloads doesn't lead.
     up = [p for p in g.rising(projects, g.RISING_HOME_MIN) if not own(p)][:MAX_RISING]
-    removed = len(old_names - {p["name"] for p in projects}) if old_names else 0
+    removed = sorted(old_names - {p["name"] for p in projects}, key=str.lower) if old_names else []
 
     out = [
         f"**{len(projects)} projects** in {sum(1 for k in categories if any(p['category'] == k for p in projects))} "
@@ -80,7 +80,8 @@ def render(projects: list[dict], categories: dict, g, data_date: str, previous: 
     if not (new or climbed or up):
         out += ["No new projects or big moves this week.", ""]
     if removed:
-        out += [f"{removed} project{'s' if removed != 1 else ''} left the catalog.", ""]
+        names = ", ".join(removed[:10]) + (f" and {len(removed) - 10} more" if len(removed) > 10 else "")
+        out += [f"Left the catalog (removed or renamed): {names}.", ""]
     out += [
         "---",
         "",

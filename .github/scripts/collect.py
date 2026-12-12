@@ -45,6 +45,7 @@ GITHUB_GRAPHQL = "https://api.github.com/graphql"
 GITHUB_REST = "https://api.github.com/repos/"
 GITLAB_GRAPHQL = "https://gitlab.com/api/graphql"
 PYPISTATS = "https://pypistats.org/api/packages/{}/recent?period=month"
+DOCKERHUB = "https://hub.docker.com/v2/repositories/{}/"
 USER_AGENT = "mkdocs-catalog-collect (+https://catalog.mkdocs-ng.org/)"
 
 GITHUB_BATCH = 10  # repositories per GraphQL query; each can return 100 releases x 100 assets
@@ -330,11 +331,35 @@ def gitlab(p: dict) -> None:
         p["description"] = info["description"]
 
 
+# Docker Hub --------------------------------------------------------------------------
+
+
+def dockerhub(p: dict, now: datetime) -> None:
+    """Pulls of a Docker image, spread over the months since the project started."""
+    status, _, content = request(DOCKERHUB.format(p["dockerhub_id"]))
+    info = json.loads(content) if status == 200 else {}
+    if not info:
+        log(f"  no Docker Hub data for {p['dockerhub_id']} ({status})")
+        return
+    p["dockerhub_url"] = "https://hub.docker.com/r/" + p["dockerhub_id"]
+    keep_max(p, "star_count", info.get("star_count") or None)
+    updated = parse_date(info.get("last_updated"))
+    if updated:
+        p["dockerhub_latest_release_published_at"] = updated
+        keep_max(p, "updated_at", updated)
+    pulls = int(info.get("pull_count") or 0)
+    if pulls:
+        p["dockerhub_pulls"] = pulls
+        months = max(1, diff_month(now, p["created_at"])) if p.get("created_at") else 1
+        p["monthly_downloads"] = (p.get("monthly_downloads") or 0) + int(pulls / months)
+
+
 # PyPI --------------------------------------------------------------------------------
 
 
 def pypistats(package: str) -> int | None:
     """Downloads in the last month; pypistats.org allows 30 requests a minute."""
+    package = re.sub(r"[-_.]+", "-", package).lower()  # it only knows normalized names
     for attempt in range(1, 10):
         status, _, content = request(PYPISTATS.format(package), tries=1, timeout=30)
         if status == 200:
@@ -528,6 +553,10 @@ def collect(config: dict, now: datetime, limit: int | None, token: str) -> list[
     log(f"GitLab: {len(gitlab_projects)} projects")
     for p in gitlab_projects:
         gitlab(p)
+
+    for p in projects:
+        if p.get("dockerhub_id"):
+            dockerhub(p, now)
 
     pypi = [p for p in projects if p.get("pypi_id")]
     log(f"PyPI: {len(pypi)} packages, about {len(pypi) * 2 // 60 + 1} minutes")
