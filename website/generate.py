@@ -248,6 +248,29 @@ def current_categories(config: dict):
     return category_of
 
 
+def yaml_descriptions(config: dict):
+    """Descriptions written in projects.yaml, looked up like categories.
+
+    best-of takes a project's description from projects.yaml when it has one, else
+    from GitHub; this shows a newly written one at once, not only after the next
+    weekly data update.
+    """
+    by_key: dict[str, str] = {}
+    for p in config["projects"]:
+        if p.get("description"):
+            for key in (p.get("name"), p.get("pypi_id"), p.get("github_id")):
+                if key:
+                    by_key.setdefault(str(key).lower(), str(p["description"]))
+
+    def description_of(row: dict) -> str:
+        for key in (row.get("name"), row.get("pypi_id"), row.get("github_id")):
+            if key and key.lower() in by_key:
+                return by_key[key.lower()]
+        return row.get("description", "")
+
+    return description_of
+
+
 def load():
     config = yaml.safe_load((ROOT / "projects.yaml").read_text(encoding="utf-8"))
     labels = {p["name"]: as_list(p.get("labels")) for p in config["projects"]}
@@ -256,11 +279,27 @@ def load():
     categories = {c["category"]: plain_title(c["title"]) for c in config["categories"]}
     lines = yaml_lines()
     category_of = current_categories(config)
+    description_of = yaml_descriptions(config)
 
     csv_path = sorted((ROOT / "history").glob("*_projects.csv"))[-1]
     data_date = csv_path.name.split("_")[0]
     with csv_path.open(encoding="utf-8") as f:
         rows = [r for r in csv.DictReader(f) if r.get("show", "True") == "True"]
+
+    # A project renamed in projects.yaml keeps its old name in the history CSV
+    # until the next weekly update: find it by package or repository instead.
+    names = {p["name"] for p in config["projects"]}
+    renamed = {}
+    for p in config["projects"]:
+        for key in (p.get("pypi_id"), p.get("github_id")):
+            if key:
+                renamed.setdefault(str(key).lower(), p["name"])
+    for row in rows:
+        if row["name"] not in names:
+            for key in (row.get("pypi_id"), row.get("github_id")):
+                if key and key.lower() in renamed:
+                    row["name"] = renamed[key.lower()]
+                    break
 
     projects = []
     for row in rows:
@@ -268,7 +307,7 @@ def load():
         projects.append(
             {
                 "name": row["name"],
-                "description": text(row.get("description", "")),
+                "description": text(description_of(row)),
                 "category": category if (category := category_of(row)) in categories else "other",
                 "type": main_type(project_labels),
                 "pypi": row.get("pypi_id", ""),

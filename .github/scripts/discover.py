@@ -65,20 +65,33 @@ SOURCE_KEYS = ("source", "source code", "repository", "code", "github", "homepag
 CATEGORY_RULES = [
     ("ai-llm", r"\bllms?\b|llms\.txt|\bai\b|chatbot|\bgpt\b|openai|\bmcp\b|\brag\b|ask ai|gemini|claude"),
     ("i18n-l10n", r"\bi18n\b|\bl10n\b|translat(?:e|es|ion|ions)\b|multilingual|multi-language|locali[sz]ation"),
-    ("versions-repos", r"\bmike\b|versioned|versioning|multi-?version|monorepo|multi-?repo|multiple (?:repos|repositories|sites|docs)"),
+    ("versions-repos", r"\bmike\b|versioned|versioning|multi-?version|monorepo|multi-?repo"
+                       r"|(?:multiple|several) (?:repos|repositories|sites|docs)"),
+    ("nav-pages", r"graph view|interactive graph|network graph|page ?tree"),  # before sitemap and Obsidian
     ("seo-social", r"\bseo\b|open ?graph|\bog[: -]?image|social (?:card|image|shar|media)|twitter card|meta description|sitemap|json-ld"),
+    # Markdown syntax that other rules' words (images, links, Obsidian) would otherwise claim.
+    ("markdown", r"admonition|callouts?\b|content tabs|\bquiz|pymdown|superfences|custom emojis?"),
     ("blogging", r"\bblog|\brss\b|\bfeeds?\b|newsletter"),
-    ("site-conversion", r"\bpdf\b|epub|latex|\bdocx?\b|confluence|print|man ?page"),
-    ("api-docs", r"\bapi\b|openapi|swagger|redoc|asyncapi|docstring|autodoc|graphql|protobuf|\bschema\b|argparse|\bclick\b|typer|\bcli\b|doxygen|typedoc"),
-    ("notebooks", r"jupyter|notebook|ipynb|marimo|pyodide|pyscript|runnable|execut|\bexec\b|\brepl\b|playground|sandbox"),
-    ("charts", r"diagram|mermaid|plantuml|\bpuml\b|drawio|draw\.io|excalidraw|kroki|graphviz|\bd2\b|dbml|\berd\b|bpmn|svgbob|wavedrom|blockdiag|chart|\bplots?\b|vega|matplotlib|mind ?map|markmap"),
-    ("media", r"\bimages?\b|\bimg\b|gallery|lightbox|figure|caption|thumbnail|video|youtube|audio|asciinema|\bsvg\b|\bzoom"),
+    ("site-conversion", r"\bpdf\b|epub|latex|\bdocx\b|word documents?|confluence|pandoc|\bprint|man ?page"),
+    ("api-docs", r"\bapi\b|openapi|swagger|redoc|asyncapi|docstring|autodoc|mkdocstrings|doc generator|graphql|protobuf"
+                 r"|\bschema\b|argparse|\bclick\b|typer|\bcli\b|doxygen|typedoc"),
+    ("notebooks", r"jupyter|notebook|ipynb|marimo|pyodide|pyscript|runnable|execut|\bexec\b|\brepl\b|playground"),
+    ("media", r"lightbox|pan (?:&|and) zoom|panzoom"),  # before diagrams: these also zoom Mermaid images
+    ("charts", r"diagram|mermaid|plantuml|\bpuml\b|drawio|draw\.io|excalidraw|kroki|graphviz|\bd2\b|dbml|\berd\b|bpmn|svgbob"
+               r"|wavedrom|blockdiag|aafigure|chart|\bplots?\b|vega|matplotlib|mind ?map|markmap"),
+    ("html-css", r"minif"),  # before media: minifiers also shrink SVG and PNG files
+    ("links-refs", r"cross-?ref|relative paths?|absolute paths?|wiki ?links?|backlinks?|autolinks?|link (?:previews?|cards?)"
+                   r"|wikipedia|intersphinx|objects\.inv"),
+    ("media", r"\bimages?\b|\bimg\b|gallery|\bfigures?\b|caption|thumbnail|video|youtube|audio|asciinema|\bplayer\b|\bsvg\b|\bzoom"),
+    ("snippets-include", r"\bsnippets?\b|external markdown|remote (?:git )?repositor"),  # before git: snippets *from* git
     ("git-info", r"\bgit\b|revision|committer|contributor|author|changelog|release notes|last updated"),
     ("code-exec-templating", r"jinja|macro|template|variable|placeholder|\bhooks?\b|extra ?data"),
-    ("quality", r"spell|lint|validat|proofread|languagetool|broken link|link ?check|\btest"),
-    ("links-refs", r"\blinks?\b|redirect|\burls?\b|bibtex|citation|bibliograph|glossary|abbreviation|footnote|wiki|backlink|autolink"),
+    ("quality", r"spell|lint|validat|proofread|languagetool|broken link|link ?check|pytest|\btest"),
+    ("links-refs", r"\blinks?\b|redirect|\burls?\b|bibtex|citation|bibliograph|glossary|abbreviation|footnote|wiki|autolink"),
     ("search-toc", r"\bsearch|\btoc\b|table of contents"),
-    ("snippets-include", r"include|snippet|embed|import|external|reuse|partial"),
+    # File selection, not inclusion: before snippets' "include".
+    ("site-management", r"\bexclud|file ?filter|encrypt|build cache|per-branch|pre-build|before (?:each |the )?build"),
+    ("snippets-include", r"include|snippet|embed|\bimport|external|reuse|partial"),
     ("integrations", r"obsidian|notion|jira|slack|github|gitlab|sphinx|backstage|techdocs|readthedocs|hugo|docusaurus|zensical|analytics"),
 ]
 WEAK_RULES = [
@@ -246,6 +259,12 @@ def guess_category(name: str, summary: str, is_theme: bool) -> tuple[str | None,
     return None, False
 
 
+# GitHub repository descriptions seen by canonical_repo. best-of shows a project's
+# GitHub description; a new project whose repository has none gets its PyPI
+# summary written into projects.yaml instead, so its card isn't blank.
+REPO_DESCRIPTIONS: dict[str, str] = {}
+
+
 def canonical_repo(repo: str) -> str | None:
     """The repository's current owner/name, or None if GitHub doesn't have it.
 
@@ -265,6 +284,7 @@ def canonical_repo(repo: str) -> str | None:
         return None
     if data.get("private") or data.get("archived"):
         return None
+    REPO_DESCRIPTIONS[data["full_name"].lower()] = (data.get("description") or "").strip()
     return data["full_name"]
 
 
@@ -315,6 +335,9 @@ def to_project(package: dict, category: str | None) -> dict:
         project["mkdocs_theme"] = themes[0] if len(themes) == 1 else themes
     if plugins:
         project["mkdocs_plugin"] = plugins[0] if len(plugins) == 1 else plugins
+    github = package.get("github_id")
+    if package.get("summary") and not (github and REPO_DESCRIPTIONS.get(github.lower())):
+        project["description"] = package["summary"]
     for key in ("github_id", "gitlab_id", "homepage"):
         if package.get(key):
             project[key] = package[key]
