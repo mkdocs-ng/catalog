@@ -10,13 +10,16 @@ next to the files from ``website/static/``:
 - ``compatibility.md``: which projects build on MkDocs 1.6.1, MkDocs NG,
   ProperDocs and Zensical;
 - ``rising.md``: the projects whose downloads grow fastest;
-- ``badge/<name>.svg`` and ``.json``: rank badges for READMEs;
+- ``badge/<name>.svg`` and ``.json``: rank badges for READMEs, and
+  ``badge/<name>-usage.svg`` and ``.json``: "used by N repos" badges;
+- ``most-used.md``: what public MkDocs sites on GitHub turn on (``usage.py``);
 - ``ng-tested.md`` and the home page.
 
 It also reads ``data/``: ``trends.json`` (download history, from
 ``.github/scripts/fetch_trends.py``), ``compat.json`` (the weekly build test,
 from ``.github/scripts/compat_test.py``), ``zensical.json`` (from
-``.github/scripts/fetch_zensical.py``) and ``replacements.yaml``. Any of them
+``.github/scripts/fetch_zensical.py``), ``usage.json`` (from
+``.github/scripts/scan_usage.py``) and ``replacements.yaml``. Any of them
 may be missing; the pages then leave that part out.
 
 The pages readers see (home, All projects, categories and project pages) are
@@ -45,6 +48,7 @@ import yaml
 
 import guides
 import storefront
+import usage
 from markdown.extensions.toc import slugify, unique
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -494,6 +498,7 @@ def enrich(projects: list[dict], data_date: str, now: datetime, category_of) -> 
     compat = read_data("compat.json")
     zensical = read_data("zensical.json")
     replacements = read_data("replacements.yaml")
+    used = usage.load(sys.modules[__name__])
     olds = old_ranks(data_date, category_of)
     by_pypi = {normalize(p["pypi"]): p for p in projects if p["pypi"]}
 
@@ -512,12 +517,13 @@ def enrich(projects: list[dict], data_date: str, now: datetime, category_of) -> 
         p["compat_entry"] = compat.get("projects", {}).get(key)
         p["zensical"] = zensical.get("projects", {}).get(key)
         p["health"] = health(p, now)
+        p["usage"] = usage.entry(p, used, sys.modules[__name__])
         r = replacements.get(key) or replacements.get(p["pypi"])
         p["replacement"] = None
         if r:
             target = by_pypi.get(normalize(r.get("use", ""))) if r.get("use") else None
             p["replacement"] = {"project": target, "builtin": r.get("builtin", ""), "note": r.get("note", "")}
-    return {"trends": trends, "compat": compat, "zensical": zensical}
+    return {"trends": trends, "compat": compat, "zensical": zensical, "usage": used, "by_pypi": by_pypi}
 
 
 def is_active(p: dict, now: datetime) -> bool:
@@ -635,6 +641,7 @@ def badge_section(p: dict) -> list[str]:
         f"   :alt: {alt}",
         "```",
         "",
+        *usage.badge_lines(p, sys.modules[__name__]),
     ]
 
 
@@ -717,13 +724,15 @@ def project_page(p: dict, categories: dict, alternatives: list[dict], now: datet
             summary += f", {change} compared with three months before"
         page += ["## Downloads", "", chart, "", summary + ".", ""]
 
+    page += usage.section(p, meta["usage"], meta["by_pypi"], sys.modules[__name__])
+
     facts = []
     if p["stars"]:
         facts.append(("GitHub stars", f"{p['stars']:,}"))
     if p["downloads"]:
         facts.append(("Downloads", f"{p['downloads']:,} a month"))
     if p["dependents"]:
-        facts.append(("Used by", f"{p['dependents']:,} projects"))
+        facts.append(("Dependents", f"{p['dependents']:,} projects"))
     if p["contributors"]:
         facts.append(("Contributors", f"{p['contributors']:,}"))
     if p["release"]:
@@ -1005,6 +1014,9 @@ def main() -> None:
         storefront.write(f"plugins/{p['slug']}.html", storefront.project_page(
             p, categories, alternatives, g, meta, data_date, now, compares.get(p["slug"], [])))
     write_badges(projects)
+    usage_badges = usage.write_badges(projects, sys.modules[__name__])
+    if meta["usage"]:
+        write("most-used.md", usage.page(projects, meta["usage"], meta["by_pypi"], sys.modules[__name__]))
 
     for key, title in categories.items():
         items = by_category[key]
@@ -1016,6 +1028,7 @@ def main() -> None:
             intro += " Rising fastest: " + ", ".join(
                 f"[{cell(p['name'])}](../plugins/{p['slug']}.md) ({growth_text(p, html_tags=False)})" for p in up
             ) + "."
+        intro += usage.category_line(items, sys.modules[__name__])
         schema = {
             "@type": "ItemList", "name": f"MkDocs {title}", "numberOfItems": len(items), "dateModified": data_date,
             "itemListOrder": "https://schema.org/ItemListOrderDescending",
@@ -1188,6 +1201,10 @@ def main() -> None:
         "| --- | --- | --- | --- | --- | --- |",
         *top_rows,
         "",
+        *([f"## Most used on GitHub", "", f"What {meta['usage']['repos']:,} public MkDocs sites turn on in their "
+           "mkdocs.yml. [All of them](most-used.md).", "",
+           *usage.leaderboard_rows([p for p in usage.ranked(projects) if not guides.own(p, g)], "plugins/", g, 10,
+                                   users=2, total=meta["usage"]["repos"]), ""] if meta["usage"] else []),
         "## Rising",
         "",
         "Downloads in the last 30 days compared with three months earlier.",
@@ -1211,9 +1228,10 @@ def main() -> None:
         "",
     ]
     write("index.md", "\n".join(body))
-    storefront.write("index.html", storefront.home(projects, categories, g, data_date, now, hot, weekly))
+    storefront.write("index.html", storefront.home(projects, categories, g, data_date, now, hot, weekly,
+                                                   usage.home_html(projects, meta["usage"], g)))
     print(
-        f"Wrote {len(projects)} project pages, {len(projects)} badges and {len(cards) + 5} other pages "
+        f"Wrote {len(projects)} project pages, {len(projects) + usage_badges} badges and {len(cards) + 5} other pages "
         f"({weekly} tested every week) from {data_date}."
     )
 

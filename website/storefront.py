@@ -20,6 +20,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 import guides
+import usage
 
 STORE = Path(__file__).resolve().parent / "store"
 HOME_CARDS = 12  # cards the home page shows before "Show all"
@@ -28,6 +29,7 @@ ALL_PAGE = 60  # cards the All projects page shows before "Show more"
 
 SORTS = [
     ("popular", "Popular"),
+    ("used", "Most used"),
     ("rising", "Rising"),
     ("released", "New releases"),
     ("stars", "Most stars"),
@@ -48,6 +50,7 @@ ICON = {
     "external": '<path d="M9.5 2.5h4v4m0-4L7.5 8.5m-1-5h-3c-.6 0-1 .4-1 1v8c0 .6.4 1 1 1h8c.6 0 1-.4 1-1v-3"/>',
     "trophy": '<path d="M5 2.5h6v3.8a3 3 0 0 1-6 0Zm0 1H2.5v.8A2.2 2.2 0 0 0 5 6.5m6-3h2.5v.8A2.2 2.2 0 0 1 11 6.5M8 9.3v2.7m-2.5 1.5h5"/>',
     "filter": '<path d="M2.5 3.5h11M4.5 8h7m-5 4.5h3"/>',
+    "users": '<circle cx="6" cy="5.5" r="2.5"/><path d="M1.8 13.5c.4-2.3 2.1-3.7 4.2-3.7s3.8 1.4 4.2 3.7M10.5 3.2a2.5 2.5 0 0 1 0 4.6m1.6 2.3c1.1.6 1.9 1.8 2.1 3.4"/>',
 }
 GITHUB_PATH = (
     "M8 .2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8"
@@ -134,6 +137,7 @@ def card(p: dict, categories: dict, g, prefix: str, index: int, now: datetime, r
         meta.append(f'<span class="cg-m cg-m--dl" title="PyPI downloads last month">{g.short_number(p["downloads"])}/mo</span>')
     if p["stars"]:
         meta.append(f'<span class="cg-m cg-m--star" title="GitHub stars">{g.short_number(p["stars"])}</span>')
+    meta.append(usage.card_meta(p, g))
     meta.append(growth(p, g))
     place = ""
     if rank:
@@ -148,7 +152,7 @@ def card(p: dict, categories: dict, g, prefix: str, index: int, now: datetime, r
     return (
         f'<a class="cg-card" href="{prefix}plugins/{p["slug"]}/" data-i="{index}" data-cat="{p["category"]}" '
         f'data-type="{p["type"]}" data-works="{works_on}" data-active="{active}" data-rising="{rising:.3f}" '
-        f'data-released="{released}" data-stars="{p["stars"]}"' + (f' data-q="{e(search)}"' if search else "") + ">"
+        f'data-released="{released}" data-stars="{p["stars"]}" data-used="{usage.repos(p)}"' + (f' data-q="{e(search)}"' if search else "") + ">"
         f'<span class="cg-card-top">{avatar(p)}<span class="cg-id"><span class="cg-name">{e(p["name"])}</span>'
         f'<span class="cg-by">{" · ".join(by)}</span></span>{place}{flag}</span>'
         f'<span class="cg-desc">{p["description"] or "&nbsp;"}</span>'
@@ -229,7 +233,7 @@ def empty() -> str:
 
 
 def home(projects: list[dict], categories: dict, g, data_date: str, now: datetime, rising: list[dict],
-         weekly: int) -> str:
+         weekly: int, used: str = "") -> str:
     counts = {k: sum(p["category"] == k for p in projects) for k in categories}
     total = len(projects)
     tiles = []
@@ -260,6 +264,7 @@ def home(projects: list[dict], categories: dict, g, data_date: str, now: datetim
   <div class="cg-section-head"><h2>Rising this month</h2><p>Downloads in the last 30 days compared with three months earlier.</p><a href="rising/">All rising {icon("arrow")}</a></div>
   {grid(up, categories, g, "", now, cls="cg-grid--static")}
 </section>
+{used}
 <section class="cg-section" id="categories">
   <div class="cg-section-head"><h2>Browse by category</h2><p>{len(tiles)} categories, from themes and API docs to search, i18n and AI.</p></div>
   <div class="cg-tiles">{"".join(tiles)}</div>
@@ -267,7 +272,7 @@ def home(projects: list[dict], categories: dict, g, data_date: str, now: datetim
 <section class="cg-section cg-how">
   <div><h3>Ranked by real use</h3><p>A score from GitHub and PyPI data: stars, downloads, dependents, contributors and recent activity. Download trends come from <a href="https://clickpy.clickhouse.com/">ClickPy</a>.</p></div>
   <div><h3>Built on every engine</h3><p>The {weekly} most used projects are built every week on MkDocs 1.6.1, MkDocs NG and ProperDocs; Zensical's support comes from its own docs. <a href="compatibility/">How it works</a></p></div>
-  <div><h3>Show your rank</h3><p>Every project page has a README badge with its place in its category. Maintainers can <a href="https://github.com/mkdocs-ng/catalog/issues/new?template=06_claim-project.yml">claim their page</a> to add a note.</p></div>
+  <div><h3>Show your rank</h3><p>Every project page has README badges with its place in its category and how many MkDocs sites use it. Maintainers can <a href="https://github.com/mkdocs-ng/catalog/issues/new?template=06_claim-project.yml">claim their page</a> to add a note.</p></div>
 </section>
 """
 
@@ -355,6 +360,8 @@ def project_page(p: dict, categories: dict, alternatives: list[dict], g, meta: d
         stats.append(f'<span>{icon("download")}<b>{g.short_number(p["downloads"])}</b>/month {growth(p, g)}</span>')
     if p["stars"]:
         stats.append(f'<span>{icon("star")}<b>{g.short_number(p["stars"])}</b> stars</span>')
+    if p.get("usage"):
+        stats.append(f'<span>{icon("users")}<a href="#used-by"><b>{usage.repos_text(p["usage"]["repos"], g)}</b></a> use it</span>')
     flags = []
     if p["health"] == "unmaintained":
         flags.append('<span class="cg-flag cg-flag--warn">Unmaintained</span>')
@@ -414,6 +421,7 @@ def project_page(p: dict, categories: dict, alternatives: list[dict], g, meta: d
         if change:
             summary += f", {change} compared with three months before"
         main.append(f'<section class="cg-panel" id="downloads"><h2>Downloads</h2>{chart}<p class="cg-small">{summary}.</p></section>')
+    main.append(usage.panel(p, meta, g))
 
     if alternatives:
         cards = "".join(card(a, categories, g, "../../", n, now, category=False) for n, a in enumerate(alternatives))
@@ -435,7 +443,8 @@ def project_page(p: dict, categories: dict, alternatives: list[dict], g, meta: d
         f'<section class="cg-panel" id="badge"><h2>README badge</h2><p>Show where {e(p["name"])} ranks. The badge updates every week.</p>'
         f'<p><img class="cg-badge" src="../../badge/{p["slug"]}.svg" alt="{e(alt)}" height="20"></p>'
         f'<div class="cg-cmd cg-cmd--wrap"><code>{e(md)}</code><button type="button" class="cg-copy" data-copy="{e(md)}" '
-        f'aria-label="Copy the badge Markdown">{icon("copy")}{icon("check", "cg-copied")}</button></div></section>'
+        f'aria-label="Copy the badge Markdown">{icon("copy")}{icon("check", "cg-copied")}</button></div>'
+        f'{usage.badge_html(p, g)}</section>'
     )
 
     # Sidebar
@@ -502,6 +511,7 @@ def project_page(p: dict, categories: dict, alternatives: list[dict], g, meta: d
     )
 
     tabs = [("setup", "Set up") if snippet else None, ("works-on", "Works on"), ("downloads", "Downloads") if chart else None,
+            ("used-by", "Used by") if p.get("usage") else None,
             ("alternatives", "Alternatives") if alternatives else None, ("badge", "Badge")]
     tabs_html = "".join(f'<a href="#{k}">{v}</a>' for k, v in filter(None, tabs))
 

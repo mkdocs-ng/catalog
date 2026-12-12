@@ -27,6 +27,7 @@ theme:
       links:
         - {text: Categories, link: "/#categories"}
         - {text: All projects, link: all/}
+        - {text: Most used, link: most-used/}
         - {text: Rising, link: rising/}
         - {text: Compatibility, link: compatibility/}
     - title: Contribute

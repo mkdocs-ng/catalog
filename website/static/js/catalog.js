@@ -37,7 +37,7 @@
   var showAll = $("[data-show-all]", root);
   var showMore = $("[data-show-more]", root);
   var state = { q: "", category: "", type: "", works: "", active: "", sort: "popular" };
-  var KEYS = { rising: "rising", released: "released", stars: "stars" };
+  var KEYS = { used: "used", rising: "rising", released: "released", stars: "stars" };
 
   function sortCards(list) {
     var key = KEYS[state.sort];

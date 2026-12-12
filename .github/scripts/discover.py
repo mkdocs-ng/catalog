@@ -53,6 +53,7 @@ GITLAB_PAGES = re.compile(r"https?://([\w-]+)\.gitlab\.io/([\w.-]+)", re.IGNOREC
 # Hosts that are not a project's source, so a link there says nothing.
 NOT_SOURCE_HOSTS = ("github.com", "pypi.org", "readthedocs", "mkdocs.org", "python.org", "github.io", "gitlab.io")
 CLICKPY = "https://sql-clickhouse.clickhouse.com/?user=demo"
+SHARED_REVIEW_MIN = 10_000  # downloads a month for a skipped same-repository package to be worth a look
 NOT_REPO_OWNERS = {"sponsors", "orgs", "topics", "features", "marketplace"}
 # project_urls keys that point to the source, best first.
 SOURCE_KEYS = ("source", "source code", "repository", "code", "github", "homepage", "home", "documentation")
@@ -458,6 +459,23 @@ def main() -> int:
             continue
         skipped.setdefault(reason, []).append(package["name"])
 
+    # A package whose repository the catalog already lists is usually a fork or
+    # a re-upload, but it can also be the old name of a renamed project that
+    # sites still use (mkdocs-awesome-pages-plugin, now awesome-nav). The popular
+    # ones go to the release notes for a person to decide.
+    review: list[str] = []
+    shared = skipped.get("repository already listed", [])
+    shared_downloads = monthly_downloads(shared) or {}
+    popular = sorted((n for n in shared if shared_downloads.get(normalize(n), 0) >= SHARED_REVIEW_MIN),
+                     key=lambda n: -shared_downloads[normalize(n)])
+    if popular:
+        review += ["", "## Same repository as a listed project", "",
+                   "Skipped because the catalog already lists their repository, but popular enough to check: "
+                   "an old name of a renamed project may deserve its own entry, with a pointer to the new one "
+                   "in `data/replacements.yaml`.", ""]
+        review += [f"- [{n}](https://pypi.org/project/{n}/): {shared_downloads[normalize(n)]:,} downloads in "
+                   "the last 30 days" for n in popular]
+
     entries = []
     for package, project in candidates:
         note = f"# {package['released'][:10]}: {package['summary']}".rstrip()
@@ -483,14 +501,15 @@ def main() -> int:
         projects_file.write_text(f"{current}\n{added}\n")
         yaml.safe_load(projects_file.read_text())  # still valid YAML
         unsure = [(package, project) for package, project in candidates if package["unsure"]]
-        if args.review and unsure:
+        if unsure:
             titles = {c["category"]: c["title"] for c in config["categories"]}
-            lines = ["", "## Check these categories", "",
-                     "Added this week with a guessed category. Fix any that are wrong in `projects.yaml`.", ""]
+            review += ["", "## Check these categories", "",
+                       "Added this week with a guessed category. Fix any that are wrong in `projects.yaml`.", ""]
             for package, project in unsure:
                 where = titles.get(project.get("category"), "Others")
-                lines.append(f"- [{project['name']}](https://pypi.org/project/{package['name']}/): {where}")
-            args.review.write_text("\n".join(lines) + "\n")
+                review.append(f"- [{project['name']}](https://pypi.org/project/{package['name']}/): {where}")
+    if args.review and review:
+        args.review.write_text("\n".join(review) + "\n")
     if not args.output and not args.add:
         print(text)
     return 0

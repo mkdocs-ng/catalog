@@ -1,0 +1,94 @@
+# Counts which catalog projects public MkDocs sites use: reads every public
+# mkdocs.yml that GitHub code search finds and commits the counts, notable users
+# and common pairs to data/usage.json for the website (project pages, the "Most
+# used" page, "used by N repos" badges). See .github/scripts/scan_usage.py.
+#
+# Code search needs a personal access token: a fine-grained token with
+# "Public repositories (read-only)" access and no permissions, in the
+# CATALOG_SEARCH_TOKEN repository secret. Without it the scan is skipped.
+#
+# A full search takes two to three hours (code search allows 10 requests a
+# minute). Parsed files are kept between runs in the usage-cache artifact, so
+# only changed files are downloaded again.
+name: usage
+
+on:
+  schedule:
+    - cron: "0 1 * * 2" # Tuesdays, before the compatibility test and the weekly update
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only scan; don't commit the results"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: usage
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: write
+      actions: read # to download the previous run's cache
+    env:
+      HAS_TOKEN: ${{ secrets.CATALOG_SEARCH_TOKEN != '' }}
+    steps:
+      - if: env.HAS_TOKEN != 'true'
+        run: echo "::notice::No CATALOG_SEARCH_TOKEN secret, so no usage scan. See the comment at the top of usage.yml"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.HAS_TOKEN == 'true'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: env.HAS_TOKEN == 'true'
+        with:
+          python-version: "3.13"
+      - if: env.HAS_TOKEN == 'true'
+        run: pip install pyyaml
+      - name: Get the files parsed last time
+        if: env.HAS_TOKEN == 'true'
+        continue-on-error: true
+        run: |
+          mkdir -p "$RUNNER_TEMP/usage"
+          for run_id in $(gh run list -R "$GITHUB_REPOSITORY" --workflow usage.yml --branch main \
+              --limit 10 --json databaseId --jq '.[].databaseId'); do
+            if gh run download "$run_id" -R "$GITHUB_REPOSITORY" -n usage-cache -D "$RUNNER_TEMP/usage"; then
+              echo "Using the cache from run $run_id"
+              break
+            fi
+          done
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Scan public mkdocs.yml files
+        if: env.HAS_TOKEN == 'true'
+        run: |
+          python .github/scripts/scan_usage.py --budget-minutes 320 \
+            --cache "$RUNNER_TEMP/usage/cache.json" --state "$RUNNER_TEMP/usage/state.json" \
+            --plan "$RUNNER_TEMP/usage/plan.json"
+        env:
+          GITHUB_TOKEN: ${{ secrets.CATALOG_SEARCH_TOKEN }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: env.HAS_TOKEN == 'true' && always()
+        with:
+          name: usage-cache
+          path: ${{ runner.temp }}/usage/
+          retention-days: 90
+          if-no-files-found: ignore
+      - name: Check and commit the report
+        if: env.HAS_TOKEN == 'true' && !inputs.dry_run
+        run: |
+          if [ ! -f data/usage.json ] || git diff --quiet data/usage.json; then
+            echo "No changes"
+            exit 0
+          fi
+          python .github/scripts/scan_usage.py --check data/usage.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/usage.json
+          git commit -m "Update usage scan"
+          git pull --rebase origin main
+          git push origin HEAD:main
