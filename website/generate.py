@@ -237,7 +237,7 @@ def current_categories(config: dict):
     for p in config["projects"]:
         for key in (p.get("name"), p.get("pypi_id"), p.get("github_id")):
             if key:
-                by_key.setdefault(str(key).lower(), p["category"])
+                by_key.setdefault(str(key).lower(), p.get("category", ""))
 
     def category_of(row: dict) -> str:
         for key in (row.get("name"), row.get("pypi_id"), row.get("github_id")):
