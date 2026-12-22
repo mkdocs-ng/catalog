@@ -89,9 +89,13 @@ def tile_hue(name: str) -> int:
 
 
 def avatar(p: dict, size: int = 40, cls: str = "") -> str:
-    """The owner's avatar on GitHub, GitLab or Codeberg; a letter tile when there is none."""
+    """A GitHub organization's avatar, or another forge's; else a letter tile.
+
+    An organization's avatar is usually the project's logo; a person's is a face,
+    which made the grid read like a social feed, so people's projects get the tile.
+    """
     klass = f"cg-av {cls}".strip()
-    if p.get("forge") == "GitHub" and owner(p):
+    if p.get("forge") == "GitHub" and owner(p) and p.get("owner_type") == "Organization":
         return (
             f'<img class="{klass}" style="--s:{size}px" src="https://avatars.githubusercontent.com/{quote(owner(p))}?s={size * 2}" '
             f'alt="" width="{size}" height="{size}" loading="lazy" decoding="async">'
@@ -101,7 +105,7 @@ def avatar(p: dict, size: int = 40, cls: str = "") -> str:
     # Another forge's avatar sits on the letter tile and goes away if it can't load;
     # Gravatar's generated patterns are skipped (d=404) in favour of the tile.
     picture = ""
-    if p.get("avatar"):
+    if p.get("avatar") and p.get("forge") != "GitHub":
         src = re.sub(r"([?&]d=)identicon", r"\g<1>404", p["avatar"])
         picture = (f'<img src="{e(src)}" alt="" width="{size}" height="{size}" loading="lazy" decoding="async" '
                    'referrerpolicy="no-referrer" onerror="this.remove()">')
@@ -123,8 +127,19 @@ def growth(p: dict, g) -> str:
     return g.growth_text(p)
 
 
-def works(p: dict, g) -> str:
-    """Four squares, one per engine, and how many of them the project works on."""
+RISING_TAG = 0.2
+
+
+def rising_tag(p: dict, g) -> str:
+    """A green "Rising 56%" when downloads grew a fifth or more in three months."""
+    if is_own(p, g) or p["growth"] is None or p["growth"] < RISING_TAG or p["last30"] < g.RISING_MIN:
+        return ""
+    return (f'<span class="cg-flag cg-flag--ok cg-rising" title="Downloads in the last 30 days against '
+            f'three months earlier">Rising {round(p["growth"] * 100)}%</span>')
+
+
+def works(p: dict, g, count: bool = False) -> str:
+    """Four squares, one per engine; with ``count``, also how many it works on ("3/4")."""
     states = p["compat"]
     tested = [s for s in states.values() if s != "none"]
     if not tested:
@@ -133,9 +148,10 @@ def works(p: dict, g) -> str:
     title = "; ".join(f"{g.ENGINES[k]['name']}: {g.STATE_TEXT[s]}" for k, s in states.items())
     dots = "".join(f'<i class="cg-dot--{g.STATE_CLASS[s]}"></i>' for s in states.values())
     tone = "ok" if good == len(states) else ("part" if good else "no")
+    number = f"{good}/{len(states)}" if count else f'<span class="cg-vh">Works on {good} of {len(states)} engines</span>'
     return (
         f'<span class="cg-works cg-works--{tone}" title="{e(title)}">'
-        f'<span class="cg-dots">{dots}</span>{good}/{len(states)}</span>'
+        f'<span class="cg-dots">{dots}</span>{number}</span>'
     )
 
 
@@ -153,13 +169,13 @@ def card(p: dict, categories: dict, g, prefix: str, index: int, now: datetime, r
         flag = '<span class="cg-flag cg-flag--warn">Replaced</span>'
     elif p["new"]:
         flag = '<span class="cg-flag cg-flag--new">New</span>'
+    # Two numbers and a tag, no red: stars, falling downloads and each engine's
+    # result are on the project page; the sort tabs still use them all.
     meta = []
     if p["downloads"] and not is_own(p, g):
         meta.append(f'<span class="cg-m cg-m--dl" title="PyPI downloads last month">{g.short_number(p["downloads"])}/mo</span>')
-    if p["stars"]:
-        meta.append(f'<span class="cg-m cg-m--star" title="{e(p["forge"] or "GitHub")} stars">{g.short_number(p["stars"])}</span>')
     meta.append(usage.card_meta(p, g))
-    meta.append(growth(p, g))
+    meta.append(rising_tag(p, g))
     place = ""
     if rank:
         place = f'<span class="cg-rank">#{p["category_rank"]}{g.rank_change(p)}</span>'
@@ -239,8 +255,8 @@ def legend(g, prefix: str) -> str:
     names = ", ".join(v["name"] for v in g.ENGINES.values())
     return (
         f'<p class="cg-legend"><span class="cg-works cg-works--ok"><span class="cg-dots"><i class="cg-dot--ok"></i>'
-        f'<i class="cg-dot--ok"></i><i class="cg-dot--ok"></i><i class="cg-dot--no"></i></span>3/4</span> '
-        f"builds on {names}, in that order. Green works, red doesn't, grey isn't tested. "
+        f'<i class="cg-dot--ok"></i><i class="cg-dot--ok"></i><i class="cg-dot--no"></i></span></span> '
+        f"The squares are {names}, in that order: green builds, red doesn't, grey isn't tested. "
         f'<a href="{prefix}compatibility/">How the test works</a></p>'
     )
 
@@ -266,7 +282,8 @@ def home(projects: list[dict], categories: dict, g, data_date: str, now: datetim
             f'<a class="cg-tile" href="categories/{key}/"><span class="cg-stack">{stack}</span>'
             f'<span class="cg-tile-t"><b>{e(short_category(categories[key]))}</b><span>{counts[key]} projects · {names}</span></span></a>'
         )
-    up = [p for p in rising if not is_own(p, g)][:6]
+    # The home page shows maintained projects; rising/ lists every one.
+    up = [p for p in rising if not is_own(p, g) and p["health"] != "unmaintained"][:6]
     return f"""
 <section class="cg-hero">
   <p class="cg-eyebrow">Updated every week<span class="cg-wide"> · data from {data_date}</span></p>

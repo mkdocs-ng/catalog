@@ -22,9 +22,11 @@ Usage: fetch_trends.py [PROJECTS_CSV] [OUTPUT_JSON]
 from __future__ import annotations
 
 import csv
+import http.client
 import json
 import re
 import sys
+import time
 import urllib.request
 from datetime import date, timedelta
 from pathlib import Path
@@ -39,13 +41,30 @@ def normalize(name: str) -> str:
     return re.sub(r"[-_.]+", "-", name).lower()
 
 
+ERRORS = (OSError, ValueError, IndexError, http.client.HTTPException)
+TRIES = 4
+
+
 def query(sql: str) -> list[list[str]]:
+    """Run one query; a dropped connection is tried again, up to TRIES times.
+
+    On 2026-12-17 ClickPy cut a reply short (IncompleteRead), and that one error
+    failed the whole weekly update.
+    """
     request = urllib.request.Request(
         URL, data=sql.encode(), headers={"User-Agent": "mkdocs-catalog-trends"}, method="POST"
     )
-    with urllib.request.urlopen(request, timeout=120) as response:
-        text = response.read().decode()
-    return [line.split("\t") for line in text.splitlines() if line]
+    for attempt in range(1, TRIES + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=120) as response:
+                text = response.read().decode()
+            return [line.split("\t") for line in text.splitlines() if line]
+        except ERRORS as e:
+            if attempt == TRIES:
+                raise
+            print(f"ClickPy query failed ({e!r}), trying again", file=sys.stderr)
+            time.sleep(15 * attempt)
+    raise AssertionError("unreachable")
 
 
 def main(csv_path: str | None = None, out_path: str | None = None) -> int:
@@ -79,7 +98,7 @@ def main(csv_path: str | None = None, out_path: str | None = None) -> int:
             f"WHERE project IN ({projects}) AND date > '{end_day - timedelta(days=120)}' AND date <= '{end_day}' "
             f"GROUP BY project FORMAT TSV"
         )
-    except (OSError, ValueError, IndexError) as e:
+    except ERRORS as e:
         print(f"::warning::Could not fetch download trends from ClickPy, keeping the old file: {e}", file=sys.stderr)
         return 0
 

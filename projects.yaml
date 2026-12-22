@@ -457,6 +457,7 @@ projects:
   mkdocs_plugin: rss
   github_id: Guts/mkdocs-rss-plugin
   pypi_id: mkdocs-rss-plugin
+  description: MkDocs plugin that generates RSS feeds for new and updated pages, from git log and page metadata.
   labels: [plugin, ng-tested]
   category: blogging
 - name: newsletter
@@ -597,6 +598,7 @@ projects:
   mkdocs_plugin: glightbox
   github_id: blueswen/mkdocs-glightbox
   pypi_id: mkdocs-glightbox
+  description: MkDocs plugin that adds an image lightbox (zoom effect) with GLightbox.
   labels: [plugin, ng-tested]
   category: media
 - name: import-statement
@@ -938,7 +940,7 @@ projects:
   pypi_id: mkdocs-git-latest-changes-plugin
   labels: [plugin]
   category: git-info
-- name: Github Releaase Changelog
+- name: GitHub Release Changelog
   mkdocs_plugin: mkdocs_github_changelog
   github_id: djpugh/mkdocs_github_changelog
   pypi_id: mkdocs-github-changelog
@@ -1096,6 +1098,7 @@ projects:
   mkdocs_plugin: swagger-ui-tag
   github_id: blueswen/mkdocs-swagger-ui-tag
   pypi_id: mkdocs-swagger-ui-tag
+  description: MkDocs plugin that embeds Swagger UI in a page.
   labels: [plugin, ng-tested]
   category: api-docs
 - name: MkDocs Dependency License Information
@@ -1217,6 +1220,7 @@ projects:
   mkdocs_plugin: htmlproofer
   github_id: manuzhang/mkdocs-htmlproofer-plugin
   pypi_id: mkdocs-htmlproofer-plugin
+  description: MkDocs plugin that checks the links and URLs in the built HTML pages.
   labels: [plugin]
   category: quality
 - name: tooltipster-links
@@ -1506,6 +1510,7 @@ projects:
   mkdocs_plugin: encryptcontent
   github_id: unverbuggt/mkdocs-encryptcontent-plugin
   pypi_id: mkdocs-encryptcontent-plugin
+  description: MkDocs plugin that encrypts page content with AES and decrypts it in the browser.
   labels: [plugin, ng-tested]
   category: site-management
 - name: awesome-list
@@ -1595,6 +1600,7 @@ projects:
   mkdocs_plugin: include_dir_to_nav
   github_id: mysiki/mkdocs_include_dir_to_nav
   pypi_id: mkdocs-include-dir-to-nav
+  description: MkDocs plugin that expands a directory in the navigation into the pages it contains.
   labels: [plugin]
   category: nav-pages
 - name: mkdocs-breadcrumbs-plugin
@@ -1878,6 +1884,7 @@ projects:
   mkdocs_plugin: techdocs-core
   github_id: backstage/mkdocs-techdocs-core
   pypi_id: mkdocs-techdocs-core
+  description: The MkDocs plugin behind Backstage TechDocs, bundling several MkDocs plugins and Python-Markdown extensions.
   labels: [plugin, ng-tested]
   category: integrations
 - name: same-dir
@@ -1942,6 +1949,7 @@ projects:
   mkdocs_plugin: include-markdown
   github_id: mondeja/mkdocs-include-markdown-plugin
   pypi_id: mkdocs-include-markdown-plugin
+  description: Include Markdown files, or parts of them, in other pages.
   labels: [plugin, ng-tested]
   category: snippets-include
 - name: meta-descriptions
@@ -2455,6 +2463,7 @@ projects:
   mkdocs_plugin: ask-ai
   github_id: mrkhachaturov/mkdocs-ask-ai
   pypi_id: mkdocs-ask-ai
+  description: "MkDocs plugin for AI-ready docs: a “Use with AI” menu, llms.txt, an MCP server and i18n."
   labels: [plugin]
   category: ai-llm
 - name: mkdocs-color-swatch-plugin

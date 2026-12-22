@@ -80,11 +80,17 @@ def is_own(p: dict, g) -> bool:
 
 
 def category_sub(p: dict, g) -> str:
+    """The category in a narrow column: the short name."""
     return e(g.SHORT_CATEGORIES.get(p["category"], ""))
 
 
+def category_line(p: dict, g) -> str:
+    """The category under a project's name, as the cards and chips name it."""
+    return e(p.get("category_name") or g.SHORT_CATEGORIES.get(p["category"], ""))
+
+
 def desc_sub(p: dict, g, limit: int = 90) -> str:
-    return g.shorten(p["description"], limit) if p["description"] else category_sub(p, g)
+    return g.shorten(p["description"], limit) if p["description"] else category_line(p, g)
 
 
 def downloads_cell(p: dict, g, value: int | None = None) -> str:
@@ -229,7 +235,7 @@ def most_used_page(projects: list[dict], used: dict, by_pypi: dict, g) -> str:
         Col("Used by", "minmax(150px, 220px)", lambda p: bar(p, top)),
         Col("Notable users", "minmax(200px, 300px)", who, "x"),
     ]
-    rows = board(items[:usage.LEADERBOARD], cols, "../", sub=lambda p: category_sub(p, g), search=True)
+    rows = board(items[:usage.LEADERBOARD], cols, "../", sub=lambda p: category_line(p, g), search=True)
     themes = [p for p in items if p["type"] == "theme"][:15]
     theme_rows = board(themes, [Col("Used by", "minmax(150px, 220px)", lambda p: bar(p, themes[0]["usage"]["repos"])),
                                 Col("Notable users", "minmax(200px, 300px)", who, "x")], "../", sub=lambda p: e(owner(p))) if themes else ""
@@ -303,8 +309,8 @@ def compat_page(projects: list[dict], meta: dict, s: dict, g) -> str:
         )
     cols = [Col(g.ENGINES[k]["name"], "minmax(92px, 118px)", lambda p, k=k: state_cell(p["compat"][k], g, short=True), "x")
             for k in g.ENGINES]
-    cols.append(Col("Works on", "auto", lambda p: storefront.works(p, g), "r m"))
-    rows = board(tested, cols, "../", sub=lambda p: category_sub(p, g), search=True)
+    cols.append(Col("Works on", "auto", lambda p: storefront.works(p, g, count=True), "r m"))
+    rows = board(tested, cols, "../", sub=lambda p: category_line(p, g), search=True)
     native = s["native"]
     chips = "".join(f'<a class="cg-chiplink" href="../plugins/{p["slug"]}/">{avatar(p, 22)}{e(p["name"])}</a>' for p in native)
     run = f' (<a href="{compat["run"]}">run</a>)' if compat.get("run") else ""
@@ -375,7 +381,7 @@ def ranked_cols(g) -> list[Col]:
         Col("3 months", "70px", lambda p: "" if is_own(p, g) else g.growth_text(p), "r x"),
         Col("Stars", "56px", lambda p: g.short_number(p["stars"]) if p["stars"] else '<span class="cg-dim">–</span>', "r x"),
         Col("Released", "86px", lambda p: release(p), "r x"),
-        Col("Works on", "70px", lambda p: storefront.works(p, g), "r"),
+        Col("Works on", "70px", lambda p: storefront.works(p, g, count=True), "r"),
     ]
 
 
@@ -570,7 +576,7 @@ def _used_board(projects: list[dict], used: dict, g) -> str:
                 f'<span class="cg-bar-n">{usage.repos_text(n, g)}</span>')
 
     return section("Most used on GitHub", board(items, [Col("Used by", "minmax(150px, 220px)", bar)], "../../",
-                                                sub=lambda p: category_sub(p, g)),
+                                                sub=lambda p: category_line(p, g)),
                    lead=f"From the scan of {used['updated']}.", more=f'<a href="../../most-used/">All {icon("arrow")}</a>')
 
 
