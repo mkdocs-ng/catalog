@@ -309,7 +309,7 @@ def compat_page(projects: list[dict], meta: dict, s: dict, g) -> str:
         )
     cols = [Col(g.ENGINES[k]["name"], "minmax(92px, 118px)", lambda p, k=k: state_cell(p["compat"][k], g, short=True), "x")
             for k in g.ENGINES]
-    cols.append(Col("Works on", "auto", lambda p: storefront.works(p, g), "r m"))
+    cols.append(Col("Works on", "auto", lambda p: storefront.works(p, g, count=True), "r m"))
     rows = board(tested, cols, "../", sub=lambda p: category_line(p, g), search=True)
     native = s["native"]
     chips = "".join(f'<a class="cg-chiplink" href="../plugins/{p["slug"]}/">{avatar(p, 22)}{e(p["name"])}</a>' for p in native)
@@ -381,7 +381,7 @@ def ranked_cols(g) -> list[Col]:
         Col("3 months", "70px", lambda p: "" if is_own(p, g) else g.growth_text(p), "r x"),
         Col("Stars", "56px", lambda p: g.short_number(p["stars"]) if p["stars"] else '<span class="cg-dim">–</span>', "r x"),
         Col("Released", "86px", lambda p: release(p), "r x"),
-        Col("Works on", "70px", lambda p: storefront.works(p, g), "r"),
+        Col("Works on", "70px", lambda p: storefront.works(p, g, count=True), "r"),
     ]
 
 

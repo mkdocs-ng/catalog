@@ -84,7 +84,6 @@
 .cg-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .cg-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .cg-card {
-    container-type: inline-size;
     display: flex; flex-direction: column; gap: 10px; min-height: 164px; padding: 18px;
     background: var(--cg-card); border: 1px solid var(--sumi-line); border-radius: var(--cg-radius); box-shadow: var(--sumi-shadow-sm);
     transition: border-color .15s, box-shadow .15s, transform .15s;
@@ -111,7 +110,7 @@
 .cg-name { font-weight: 620; font-size: 15px; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cg-by { font-size: 12.5px; color: var(--sumi-fg-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cg-desc { color: var(--sumi-fg-2); font-size: 13.5px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.cg-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: auto; font-size: 12.5px; color: var(--sumi-fg-3); font-variant-numeric: tabular-nums; min-width: 0; }
+.cg-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: auto; font-size: 12.5px; color: var(--sumi-fg-3); font-variant-numeric: tabular-nums; min-width: 0; }
 .cg-m { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 .cg-meta .catalog-growth { font-size: 12.5px; }
 .cg-m::before { content: ""; width: 13px; height: 13px; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
@@ -126,13 +125,9 @@
 .cg-rank .catalog-move { font-family: var(--sumi-font); }
 
 .cg-meta .cg-works { margin-left: auto; }
-/* A narrow card (phones, the All projects grid) has no room for five numbers on
-   one line: stars go (the project page has them), so the engine squares stay on
-   the line instead of wrapping onto one of their own. */
-@container (max-width: 320px) {
-    .cg-meta { column-gap: 9px; }
-    .cg-meta .cg-m--star { display: none; }
-}
+.cg-meta .cg-rising { align-self: center; font-size: 11.5px; padding: 1px 7px; }
+/* Squares alone, without "3/4": grey, so the green and red squares carry the colour. */
+.cg-meta .cg-works { color: var(--sumi-fg-3); }
 .cg-works { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; white-space: nowrap; color: var(--sumi-fg-3); }
 .cg-works--ok { color: var(--cg-ok); }
 .cg-works--part { color: var(--cg-part); }

@@ -354,6 +354,7 @@ def load():
                 "release_date": as_date(row.get("latest_stable_release_published_at", "")),
                 "last_commit": as_date(row.get("last_commit_pushed_at", "")),
                 "avatar": row.get("avatar_url", ""),
+                "owner_type": row.get("owner_type", ""),
                 "new": row.get("new_addition", "") == "True",
                 "tested": "ng-tested" in project_labels,
                 "line": lines.get(row["name"]),

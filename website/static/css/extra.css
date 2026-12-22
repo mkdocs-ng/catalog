@@ -171,7 +171,9 @@
    list them); below 1120px the search box becomes Sumi's search icon. */
 .sumi-brand { flex: none; }
 @media (min-width: 921px) {
-    .sumi-tabs-nav .sumi-tab-link[href*="categories/"] { display: none; }
+    /* hooks.py's ORDER puts the Categories section last; its link goes to the
+       first category page, so its href can't name it. */
+    .sumi-tabs-nav .sumi-tab-link:last-child { display: none; }
 }
 @media (min-width: 921px) and (max-width: 1120px) {
     .sumi-search-btn { flex: none; width: 36px; padding: 0; justify-content: center; border: 0; background: none; margin: 0; }
