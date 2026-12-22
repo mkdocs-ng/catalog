@@ -41,7 +41,7 @@ def entry(p: dict, usage: dict, g) -> dict | None:
 
 
 def repos_text(n: int, g) -> str:
-    return f"{g.short_number(n) if n >= 10000 else f'{n:,}'} repos"
+    return f"{g.short_number(n)} repos"
 
 
 def stars_text(n: int, g) -> str:
@@ -373,7 +373,7 @@ def home_html(projects: list[dict], used: dict, g, limit: int = 10) -> str:
         rows.append(
             f'<li><a href="plugins/{p["slug"]}/"><span class="cg-used-n">{n}</span>{storefront.avatar(p, 32)}'
             f'<span class="cg-used-id"><b>{html.escape(p["name"])}</b>'
-            f'<span>{html.escape(g.SHORT_CATEGORIES.get(p["category"], ""))}</span></span>'
+            f'<span>{html.escape(p.get("category_name") or g.SHORT_CATEGORIES.get(p["category"], ""))}</span></span>'
             f'<span class="cg-used-bar"><i style="width:{width}%"></i></span>'
             f'<span class="cg-used-count">{repos_text(e["repos"], g)}</span>'
             f'<span class="cg-used-who">{users}</span></a></li>'

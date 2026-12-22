@@ -163,3 +163,22 @@
     .cg-used a { grid-template-columns: 1.4em 28px minmax(0, 1fr) 5.2em; }
     .cg-used-bar, .cg-used-who { display: none; }
 }
+
+/* Header: seven links, Sumi's search box and two buttons are wider than the
+   1200px header, so the site name was cut to "MkDocs Cat…" and the last link
+   slid under the search box. The name keeps its width; Categories leaves the
+   bar (the home page, the All projects rail, the footer and the phone menu
+   list them); below 1120px the search box becomes Sumi's search icon. */
+.sumi-brand { flex: none; }
+@media (min-width: 921px) {
+    .sumi-tabs-nav .sumi-tab-link[href*="categories/"] { display: none; }
+}
+@media (min-width: 921px) and (max-width: 1120px) {
+    .sumi-search-btn { flex: none; width: 36px; padding: 0; justify-content: center; border: 0; background: none; margin: 0; }
+    .sumi-search-btn:hover { background: var(--sumi-bg-soft); box-shadow: none; }
+    .sumi-search-label, .sumi-search-kbd { display: none; }
+    .sumi-search-btn .sumi-icon { width: 19px; height: 19px; color: var(--sumi-fg-2); }
+}
+
+/* Project pages: the "Used by" chips shrink to the panel on phones. */
+.catalog-notable .catalog-users a.catalog-user { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }

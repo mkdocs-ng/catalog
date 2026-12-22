@@ -107,7 +107,7 @@ TYPES = {"theme": "Theme", "plugin": "Plugin", "markdown": "Markdown extension",
 
 # Category names short enough for a badge.
 SHORT_CATEGORIES = {
-    "theming": "Themes",
+    "theming": "Theming",
     "api-docs": "API docs",
     "blogging": "Blogging",
     "charts": "Diagrams",
@@ -198,6 +198,30 @@ def plain_title(title: str) -> str:
 def text(value: str) -> str:
     """Keep descriptions from injecting HTML into the page."""
     return html.escape(" ".join(value.split()), quote=False)
+
+
+# "mkdocs" or "markdown" as a word of its own, not part of a package, path or option
+# name such as mkdocs-material, mkdocs.yml or `markdown_extensions`.
+_PROPER = re.compile(r"(?<![\w./`-])(mkdocs|markdown)(?![\w/`-]|\.\w)", re.I)
+_PROPER_NAME = {"mkdocs": "MkDocs", "markdown": "Markdown"}
+
+
+def tidy(value: str) -> str:
+    """A description as the cards show it: one sentence style for upstream text.
+
+    Repository descriptions spell MkDocs five ways, start in lower case, end with or
+    without a full stop, or were cut with "..". The words stay the author's.
+    """
+    value = " ".join(value.split())
+    if not value:
+        return value
+    value = _PROPER.sub(lambda m: _PROPER_NAME[m.group(1).lower()], value)
+    value = re.sub(r"\.{2,}$", "…", value)
+    if value[0].islower() and not value.startswith(("e.g", "i.e")):
+        value = value[0].upper() + value[1:]
+    if value[-1].isalnum() or value[-1] in ")`":
+        value += "."
+    return value
 
 
 def cell(value: str) -> str:
@@ -310,7 +334,7 @@ def load():
         projects.append(
             {
                 "name": row["name"],
-                "description": text(description_of(row)),
+                "description": text(tidy(description_of(row))),
                 "category": category if (category := category_of(row)) in categories else "other",
                 "type": main_type(project_labels),
                 "pypi": row.get("pypi_id", ""),
@@ -345,6 +369,8 @@ def load():
     for p in projects:
         p["slug"] = unique(slugify(p["pypi"] or p["name"], "-") or "project", used)
         used.add(p["slug"])
+        # The category as the cards and chips name it, for lists that have the room.
+        p["category_name"] = categories[p["category"]].split(" (")[0]
     return categories, projects, data_date, category_of
 
 

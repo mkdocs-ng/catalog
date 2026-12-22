@@ -266,7 +266,8 @@ def home(projects: list[dict], categories: dict, g, data_date: str, now: datetim
             f'<a class="cg-tile" href="categories/{key}/"><span class="cg-stack">{stack}</span>'
             f'<span class="cg-tile-t"><b>{e(short_category(categories[key]))}</b><span>{counts[key]} projects · {names}</span></span></a>'
         )
-    up = [p for p in rising if not is_own(p, g)][:6]
+    # The home page shows maintained projects; rising/ lists every one.
+    up = [p for p in rising if not is_own(p, g) and p["health"] != "unmaintained"][:6]
     return f"""
 <section class="cg-hero">
   <p class="cg-eyebrow">Updated every week<span class="cg-wide"> · data from {data_date}</span></p>
