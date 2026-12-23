@@ -89,13 +89,13 @@ def tile_hue(name: str) -> int:
 
 
 def avatar(p: dict, size: int = 40, cls: str = "") -> str:
-    """A GitHub organization's avatar, or another forge's; else a letter tile.
+    """The owner's avatar on GitHub, GitLab or Codeberg; a letter tile when there is none.
 
-    An organization's avatar is usually the project's logo; a person's is a face,
-    which made the grid read like a social feed, so people's projects get the tile.
+    Most MkDocs plugins live under a person's account, so this is usually the
+    maintainer's face: tried letter tiles for people in 2026-12, went back to faces.
     """
     klass = f"cg-av {cls}".strip()
-    if p.get("forge") == "GitHub" and owner(p) and p.get("owner_type") == "Organization":
+    if p.get("forge") == "GitHub" and owner(p):
         return (
             f'<img class="{klass}" style="--s:{size}px" src="https://avatars.githubusercontent.com/{quote(owner(p))}?s={size * 2}" '
             f'alt="" width="{size}" height="{size}" loading="lazy" decoding="async">'
@@ -105,7 +105,7 @@ def avatar(p: dict, size: int = 40, cls: str = "") -> str:
     # Another forge's avatar sits on the letter tile and goes away if it can't load;
     # Gravatar's generated patterns are skipped (d=404) in favour of the tile.
     picture = ""
-    if p.get("avatar") and p.get("forge") != "GitHub":
+    if p.get("avatar"):
         src = re.sub(r"([?&]d=)identicon", r"\g<1>404", p["avatar"])
         picture = (f'<img src="{e(src)}" alt="" width="{size}" height="{size}" loading="lazy" decoding="async" '
                    'referrerpolicy="no-referrer" onerror="this.remove()">')
