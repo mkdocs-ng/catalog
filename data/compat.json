@@ -1,7 +1,7 @@
 {
  "engines": {
   "mkdocs": "1.6.1",
-  "ng": "1.12.0",
+  "ng": "1.12.1",
   "properdocs": "1.6.7"
  },
  "projects": {
@@ -11,19 +11,19 @@
    "results": {
     "mkdocs": {
      "log": "ERROR   -  Config value 'plugins': Plugin 'autolink_references' option 'autolinks': Required configuration not provided.\nAborted with a configuration error!",
-     "seconds": 1.2,
+     "seconds": 1.1,
      "status": "fail",
      "version": "1.6.1"
     },
     "ng": {
      "log": "ERROR   -  Config value 'plugins': Plugin 'autolink_references' option 'autolinks': Required configuration not provided.\nAborted with a configuration error!",
-     "seconds": 1.1,
+     "seconds": 0.9,
      "status": "fail",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
      "log": "WARNING -  Please select a theme explicitly in 'mkdocs.yml'. Defaulted to 'theme: mkdocs', but this may change in the future.\nERROR   -  Config value 'plugins': Plugin 'autolink_references' option 'autolinks': Required configuration not provided.\nAborted with a configuration error!",
-     "seconds": 1.3,
+     "seconds": 1.1,
      "status": "fail",
      "version": "1.6.7"
     }
@@ -34,20 +34,20 @@
    "config": "markdown_extensions: lightgallery",
    "results": {
     "mkdocs": {
-     "log": "ERROR   -  Config value 'markdown_extensions': Failed to load extension 'lightgallery'.\n  File \"/tmp/compat-lightgallery-mkdocs-9rot27od/venv/lib/python3.13/site-packages/lightgallery.py\", line 3, in <module>\n    from markdown.util import etree\nImportError: cannot import name 'etree' from 'markdown.util' (/tmp/compat-lightgallery-mkdocs-9rot27od/venv/lib/python3.13/site-packages/markdown/util.py)\nAborted with a configuration error!",
-     "seconds": 1.4,
+     "log": "ERROR   -  Config value 'markdown_extensions': Failed to load extension 'lightgallery'.\n  File \"/tmp/compat-lightgallery-mkdocs-u0eytfwb/venv/lib/python3.13/site-packages/lightgallery.py\", line 3, in <module>\n    from markdown.util import etree\nImportError: cannot import name 'etree' from 'markdown.util' (/tmp/compat-lightgallery-mkdocs-u0eytfwb/venv/lib/python3.13/site-packages/markdown/util.py)\nAborted with a configuration error!",
+     "seconds": 0.6,
      "status": "fail",
      "version": "1.6.1"
     },
     "ng": {
-     "log": "ERROR   -  Config value 'markdown_extensions': Failed to load extension 'lightgallery'.\n  File \"/tmp/compat-lightgallery-ng-m12ecadp/venv/lib/python3.13/site-packages/lightgallery.py\", line 3, in <module>\n    from markdown.util import etree\nImportError: cannot import name 'etree' from 'markdown.util' (/tmp/compat-lightgallery-ng-m12ecadp/venv/lib/python3.13/site-packages/markdown/util.py)\nAborted with a configuration error!",
-     "seconds": 1.5,
+     "log": "ERROR   -  Config value 'markdown_extensions': Failed to load extension 'lightgallery'.\n  File \"/tmp/compat-lightgallery-ng-yg8i3o5s/venv/lib/python3.13/site-packages/lightgallery.py\", line 3, in <module>\n    from markdown.util import etree\nImportError: cannot import name 'etree' from 'markdown.util' (/tmp/compat-lightgallery-ng-yg8i3o5s/venv/lib/python3.13/site-packages/markdown/util.py)\nAborted with a configuration error!",
+     "seconds": 0.8,
      "status": "fail",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "log": "WARNING -  Please select a theme explicitly in 'mkdocs.yml'. Defaulted to 'theme: mkdocs', but this may change in the future.\nERROR   -  Config value 'markdown_extensions': Failed to load extension 'lightgallery'.\n  File \"/tmp/compat-lightgallery-properdocs-jp9tc175/venv/lib/python3.13/site-packages/lightgallery.py\", line 3, in <module>\n    from markdown.util import etree\nImportError: cannot import name 'etree' from 'markdown.util' (/tmp/compat-lightgallery-properdocs-jp9tc175/venv/lib/python3.13/site-packages/markdown/util.py)\nAborted with a configuration error!",
-     "seconds": 0.7,
+     "log": "WARNING -  Please select a theme explicitly in 'mkdocs.yml'. Defaulted to 'theme: mkdocs', but this may change in the future.\nERROR   -  Config value 'markdown_extensions': Failed to load extension 'lightgallery'.\n  File \"/tmp/compat-lightgallery-properdocs-qa7duxu8/venv/lib/python3.13/site-packages/lightgallery.py\", line 3, in <module>\n    from markdown.util import etree\nImportError: cannot import name 'etree' from 'markdown.util' (/tmp/compat-lightgallery-properdocs-qa7duxu8/venv/lib/python3.13/site-packages/markdown/util.py)\nAborted with a configuration error!",
+     "seconds": 1.1,
      "status": "fail",
      "version": "1.6.7"
     }
@@ -58,20 +58,20 @@
    "config": "markdown_extensions: markdown_blockdiag",
    "results": {
     "mkdocs": {
-     "log": "ERROR   -  Config value 'markdown_extensions': Failed to load extension 'markdown_blockdiag'.\n  File \"/tmp/compat-markdown-blockdiag-mkdocs-t5r2t0cq/venv/lib/python3.13/site-packages/markdown_blockdiag/__init__.py\", line 1, in <module>\n    from markdown_blockdiag.extension import BlockdiagExtension\n  File \"/tmp/compat-markdown-blockdiag-mkdocs-t5r2t0cq/venv/lib/python3.13/site-packages/markdown_blockdiag/extension.py\", line 2, in <module>\n    from markdown_blockdiag.parser import BlockdiagProcessor\n  File \"/tmp/compat-markdown-blockdiag-mkdocs-t5r2t0cq/venv/lib/python3.13/site-packages/markdown_blockdiag/parser.py\", line 6, in <module>\n    from markdown.util import etree\nImportError: cannot import name 'etree' from 'markdown.util' (/tmp/compat-markdown-blockdiag-mkdocs-t5r2t0cq/venv/lib/python3.13/site-packages/markdown/util.py)\nAborted with a configuration error!",
-     "seconds": 1.0,
+     "log": "ERROR   -  Config value 'markdown_extensions': Failed to load extension 'markdown_blockdiag'.\n  File \"/tmp/compat-markdown-blockdiag-mkdocs-_r8wu68q/venv/lib/python3.13/site-packages/markdown_blockdiag/__init__.py\", line 1, in <module>\n    from markdown_blockdiag.extension import BlockdiagExtension\n  File \"/tmp/compat-markdown-blockdiag-mkdocs-_r8wu68q/venv/lib/python3.13/site-packages/markdown_blockdiag/extension.py\", line 2, in <module>\n    from markdown_blockdiag.parser import BlockdiagProcessor\n  File \"/tmp/compat-markdown-blockdiag-mkdocs-_r8wu68q/venv/lib/python3.13/site-packages/markdown_blockdiag/parser.py\", line 6, in <module>\n    from markdown.util import etree\nImportError: cannot import name 'etree' from 'markdown.util' (/tmp/compat-markdown-blockdiag-mkdocs-_r8wu68q/venv/lib/python3.13/site-packages/markdown/util.py)\nAborted with a configuration error!",
+     "seconds": 0.9,
      "status": "fail",
      "version": "1.6.1"
     },
     "ng": {
-     "log": "ERROR   -  Config value 'markdown_extensions': Failed to load extension 'markdown_blockdiag'.\n  File \"/tmp/compat-markdown-blockdiag-ng-7u8yb3p1/venv/lib/python3.13/site-packages/markdown_blockdiag/__init__.py\", line 1, in <module>\n    from markdown_blockdiag.extension import BlockdiagExtension\n  File \"/tmp/compat-markdown-blockdiag-ng-7u8yb3p1/venv/lib/python3.13/site-packages/markdown_blockdiag/extension.py\", line 2, in <module>\n    from markdown_blockdiag.parser import BlockdiagProcessor\n  File \"/tmp/compat-markdown-blockdiag-ng-7u8yb3p1/venv/lib/python3.13/site-packages/markdown_blockdiag/parser.py\", line 6, in <module>\n    from markdown.util import etree\nImportError: cannot import name 'etree' from 'markdown.util' (/tmp/compat-markdown-blockdiag-ng-7u8yb3p1/venv/lib/python3.13/site-packages/markdown/util.py)\nAborted with a configuration error!",
-     "seconds": 1.2,
+     "log": "ERROR   -  Config value 'markdown_extensions': Failed to load extension 'markdown_blockdiag'.\n  File \"/tmp/compat-markdown-blockdiag-ng-5rp6bo3x/venv/lib/python3.13/site-packages/markdown_blockdiag/__init__.py\", line 1, in <module>\n    from markdown_blockdiag.extension import BlockdiagExtension\n  File \"/tmp/compat-markdown-blockdiag-ng-5rp6bo3x/venv/lib/python3.13/site-packages/markdown_blockdiag/extension.py\", line 2, in <module>\n    from markdown_blockdiag.parser import BlockdiagProcessor\n  File \"/tmp/compat-markdown-blockdiag-ng-5rp6bo3x/venv/lib/python3.13/site-packages/markdown_blockdiag/parser.py\", line 6, in <module>\n    from markdown.util import etree\nImportError: cannot import name 'etree' from 'markdown.util' (/tmp/compat-markdown-blockdiag-ng-5rp6bo3x/venv/lib/python3.13/site-packages/markdown/util.py)\nAborted with a configuration error!",
+     "seconds": 0.7,
      "status": "fail",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "log": "WARNING -  Please select a theme explicitly in 'mkdocs.yml'. Defaulted to 'theme: mkdocs', but this may change in the future.\nERROR   -  Config value 'markdown_extensions': Failed to load extension 'markdown_blockdiag'.\n  File \"/tmp/compat-markdown-blockdiag-properdocs-sb5xql84/venv/lib/python3.13/site-packages/markdown_blockdiag/__init__.py\", line 1, in <module>\n    from markdown_blockdiag.extension import BlockdiagExtension\n  File \"/tmp/compat-markdown-blockdiag-properdocs-sb5xql84/venv/lib/python3.13/site-packages/markdown_blockdiag/extension.py\", line 2, in <module>\n    from markdown_blockdiag.parser import BlockdiagProcessor\n  File \"/tmp/compat-markdown-blockdiag-properdocs-sb5xql84/venv/lib/python3.13/site-packages/markdown_blockdiag/parser.py\", line 6, in <module>\n    from markdown.util import etree\nImportError: cannot import name 'etree' from 'markdown.util' (/tmp/compat-markdown-blockdiag-properdocs-sb5xql84/venv/lib/python3.13/site-packages/markdown/util.py)\nAborted with a configuration error!",
-     "seconds": 1.4,
+     "log": "WARNING -  Please select a theme explicitly in 'mkdocs.yml'. Defaulted to 'theme: mkdocs', but this may change in the future.\nERROR   -  Config value 'markdown_extensions': Failed to load extension 'markdown_blockdiag'.\n  File \"/tmp/compat-markdown-blockdiag-properdocs-g2mlc9cr/venv/lib/python3.13/site-packages/markdown_blockdiag/__init__.py\", line 1, in <module>\n    from markdown_blockdiag.extension import BlockdiagExtension\n  File \"/tmp/compat-markdown-blockdiag-properdocs-g2mlc9cr/venv/lib/python3.13/site-packages/markdown_blockdiag/extension.py\", line 2, in <module>\n    from markdown_blockdiag.parser import BlockdiagProcessor\n  File \"/tmp/compat-markdown-blockdiag-properdocs-g2mlc9cr/venv/lib/python3.13/site-packages/markdown_blockdiag/parser.py\", line 6, in <module>\n    from markdown.util import etree\nImportError: cannot import name 'etree' from 'markdown.util' (/tmp/compat-markdown-blockdiag-properdocs-g2mlc9cr/venv/lib/python3.13/site-packages/markdown/util.py)\nAborted with a configuration error!",
+     "seconds": 0.9,
      "status": "fail",
      "version": "1.6.7"
     }
@@ -82,17 +82,17 @@
    "config": "markdown_extensions: callouts",
    "results": {
     "mkdocs": {
-     "seconds": 1.2,
+     "seconds": 0.7,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.8,
+     "seconds": 1.4,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.0,
+     "seconds": 1.2,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -103,17 +103,17 @@
    "config": "markdown_extensions: markdown_captions",
    "results": {
     "mkdocs": {
-     "seconds": 1.4,
+     "seconds": 0.7,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
      "seconds": 1.0,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.4,
+     "seconds": 1.0,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -124,17 +124,17 @@
    "config": "markdown_extensions: markdown_checklist.extension",
    "results": {
     "mkdocs": {
-     "seconds": 1.3,
+     "seconds": 0.9,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.4,
+     "seconds": 1.1,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.1,
+     "seconds": 0.9,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -150,12 +150,12 @@
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.2,
+     "seconds": 1.3,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.3,
+     "seconds": 1.5,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -166,17 +166,17 @@
    "config": "markdown_extensions: markdown_grid_tables",
    "results": {
     "mkdocs": {
-     "seconds": 1.3,
+     "seconds": 0.7,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
      "seconds": 1.0,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 0.9,
+     "seconds": 1.3,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -187,17 +187,17 @@
    "config": "markdown_extensions: markdown_include.include",
    "results": {
     "mkdocs": {
-     "seconds": 1.4,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
      "seconds": 1.0,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.4,
+     "seconds": 0.7,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -208,17 +208,17 @@
    "config": "markdown_extensions: markdown_inline_graphviz",
    "results": {
     "mkdocs": {
-     "seconds": 1.2,
+     "seconds": 0.6,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.7,
+     "seconds": 0.7,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.0,
+     "seconds": 0.7,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -229,17 +229,17 @@
    "config": "markdown_extensions: markdown_katex",
    "results": {
     "mkdocs": {
-     "seconds": 5.3,
+     "seconds": 7.6,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 4.7,
+     "seconds": 7.5,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 4.5,
+     "seconds": 7.3,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -250,17 +250,17 @@
    "config": "markdown_extensions: markdown_version_annotations",
    "results": {
     "mkdocs": {
-     "seconds": 1.1,
+     "seconds": 1.3,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.7,
+     "seconds": 1.3,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.5,
+     "seconds": 1.2,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -271,17 +271,17 @@
    "config": "markdown_extensions: mdx_breakless_lists",
    "results": {
     "mkdocs": {
-     "seconds": 1.2,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.3,
+     "seconds": 1.1,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.2,
+     "seconds": 0.9,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -292,14 +292,14 @@
    "config": "markdown_extensions: mdx_gh_links",
    "results": {
     "mkdocs": {
-     "seconds": 1.5,
+     "seconds": 0.8,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
      "seconds": 1.0,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
      "seconds": 1.0,
@@ -313,14 +313,14 @@
    "config": "markdown_extensions: mdx_include",
    "results": {
     "mkdocs": {
-     "seconds": 1.3,
+     "seconds": 1.0,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.0,
+     "seconds": 1.1,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
      "seconds": 1.3,
@@ -334,17 +334,17 @@
    "config": "markdown_extensions: mdx_truly_sane_lists",
    "results": {
     "mkdocs": {
-     "seconds": 0.8,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.1,
+     "seconds": 1.0,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.4,
+     "seconds": 0.9,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -355,17 +355,17 @@
    "config": "markdown_extensions: mdx_wikilink_plus",
    "results": {
     "mkdocs": {
-     "seconds": 1.4,
+     "seconds": 0.6,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.0,
+     "seconds": 0.7,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.2,
+     "seconds": 0.7,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -376,17 +376,17 @@
    "config": "plugins: mike",
    "results": {
     "mkdocs": {
-     "seconds": 2.1,
+     "seconds": 1.2,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.9,
+     "seconds": 1.5,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.6,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -397,17 +397,17 @@
    "config": "plugins: mkapi",
    "results": {
     "mkdocs": {
-     "seconds": 1.9,
+     "seconds": 1.7,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 2.2,
+     "seconds": 1.5,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.7,
+     "seconds": 1.3,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -418,17 +418,17 @@
    "config": "markdown_extensions: mkautodoc",
    "results": {
     "mkdocs": {
-     "seconds": 1.0,
+     "seconds": 1.2,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.2,
+     "seconds": 1.1,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.4,
+     "seconds": 1.3,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -439,17 +439,17 @@
    "config": "plugins: add-number",
    "results": {
     "mkdocs": {
-     "seconds": 0.8,
+     "seconds": 0.6,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.5,
+     "seconds": 0.6,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.2,
+     "seconds": 0.7,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -460,17 +460,17 @@
    "config": "theme: ansible",
    "results": {
     "mkdocs": {
-     "seconds": 1.9,
+     "seconds": 1.5,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.7,
+     "seconds": 1.5,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 2.3,
+     "seconds": 1.3,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -481,17 +481,17 @@
    "config": "plugins: api-autonav",
    "results": {
     "mkdocs": {
-     "seconds": 1.6,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.4,
+     "seconds": 1.2,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.6,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -502,20 +502,20 @@
    "config": "plugins: mkdocs-autoapi",
    "results": {
     "mkdocs": {
-     "log": "WARNING -  mkdocs-autoapi: mkdocstrings is not included in mkdocs configuration.\n    HINT: Add `mkdocstrings` to the `plugins` list in mkdocs configuration file.\nINFO    -  Cleaning site directory\nINFO    -  Building documentation to directory: /tmp/compat-mkdocs-autoapi-mkdocs-nmoa8o1s/site/site\nERROR   -  'mkdocstrings'\nAborted with a BuildError!",
-     "seconds": 1.4,
+     "log": "WARNING -  mkdocs-autoapi: mkdocstrings is not included in mkdocs configuration.\n    HINT: Add `mkdocstrings` to the `plugins` list in mkdocs configuration file.\nINFO    -  Cleaning site directory\nINFO    -  Building documentation to directory: /tmp/compat-mkdocs-autoapi-mkdocs-lhme0r9f/site/site\nERROR   -  'mkdocstrings'\nAborted with a BuildError!",
+     "seconds": 1.0,
      "status": "fail",
      "version": "1.6.1"
     },
     "ng": {
-     "log": "WARNING -  mkdocs-autoapi: mkdocstrings is not included in mkdocs configuration.\n    HINT: Add `mkdocstrings` to the `plugins` list in mkdocs configuration file.\nINFO    -  Cleaning site directory\nINFO    -  Building documentation to directory: /tmp/compat-mkdocs-autoapi-ng-0rsphc7s/site/site\nERROR   -  'mkdocstrings'\nAborted with a BuildError!",
-     "seconds": 1.5,
+     "log": "WARNING -  mkdocs-autoapi: mkdocstrings is not included in mkdocs configuration.\n    HINT: Add `mkdocstrings` to the `plugins` list in mkdocs configuration file.\nINFO    -  Cleaning site directory\nINFO    -  Building documentation to directory: /tmp/compat-mkdocs-autoapi-ng-72xldqcn/site/site\nERROR   -  'mkdocstrings'\nAborted with a BuildError!",
+     "seconds": 1.3,
      "status": "fail",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "log": "WARNING -  Please select a theme explicitly in 'mkdocs.yml'. Defaulted to 'theme: mkdocs', but this may change in the future.\nWARNING -  mkdocs-autoapi: mkdocstrings is not included in mkdocs configuration.\n    HINT: Add `mkdocstrings` to the `plugins` list in mkdocs configuration file.\nINFO    -  Cleaning site directory\nINFO    -  Building documentation to directory: /tmp/compat-mkdocs-autoapi-properdocs-zxw8ppbm/site/site\nERROR   -  'mkdocstrings'\nAborted with a BuildError!",
-     "seconds": 1.1,
+     "log": "WARNING -  Please select a theme explicitly in 'mkdocs.yml'. Defaulted to 'theme: mkdocs', but this may change in the future.\nWARNING -  mkdocs-autoapi: mkdocstrings is not included in mkdocs configuration.\n    HINT: Add `mkdocstrings` to the `plugins` list in mkdocs configuration file.\nINFO    -  Cleaning site directory\nINFO    -  Building documentation to directory: /tmp/compat-mkdocs-autoapi-properdocs-48jp0q43/site/site\nERROR   -  'mkdocstrings'\nAborted with a BuildError!",
+     "seconds": 0.8,
      "status": "fail",
      "version": "1.6.7"
     }
@@ -526,17 +526,17 @@
    "config": "plugins: autolinks",
    "results": {
     "mkdocs": {
-     "seconds": 1.8,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 0.8,
+     "seconds": 1.2,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.9,
+     "seconds": 1.2,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -547,14 +547,14 @@
    "config": "plugins: autorefs",
    "results": {
     "mkdocs": {
-     "seconds": 0.8,
+     "seconds": 0.7,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.3,
+     "seconds": 1.0,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
      "seconds": 1.1,
@@ -573,12 +573,12 @@
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.7,
+     "seconds": 1.6,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 2.8,
+     "seconds": 1.5,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -589,17 +589,17 @@
    "config": "plugins: backlinks_section",
    "results": {
     "mkdocs": {
-     "seconds": 1.0,
+     "seconds": 0.8,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.3,
+     "seconds": 1.0,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.0,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -610,17 +610,17 @@
    "config": "plugins: bibtex",
    "results": {
     "mkdocs": {
-     "seconds": 2.3,
+     "seconds": 1.4,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 2.1,
+     "seconds": 1.1,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 2.2,
+     "seconds": 2.0,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -631,17 +631,17 @@
    "config": "plugins: blogging",
    "results": {
     "mkdocs": {
-     "seconds": 1.8,
+     "seconds": 1.6,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.8,
+     "seconds": 1.4,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.6,
+     "seconds": 1.5,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -652,17 +652,17 @@
    "config": "theme: bootstrap",
    "results": {
     "mkdocs": {
-     "seconds": 1.2,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.3,
+     "seconds": 1.1,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.7,
+     "seconds": 0.9,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -673,14 +673,14 @@
    "config": "theme: cerulean",
    "results": {
     "mkdocs": {
-     "seconds": 0.8,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.0,
+     "seconds": 1.3,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
      "seconds": 1.2,
@@ -694,17 +694,17 @@
    "config": "plugins: build_plantuml",
    "results": {
     "mkdocs": {
-     "seconds": 1.5,
+     "seconds": 0.9,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.9,
+     "seconds": 1.2,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.1,
+     "seconds": 1.5,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -715,17 +715,17 @@
    "config": "plugins: callouts",
    "results": {
     "mkdocs": {
-     "seconds": 1.5,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.9,
+     "seconds": 0.8,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.1,
+     "seconds": 0.9,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -736,17 +736,17 @@
    "config": "theme: carbon",
    "results": {
     "mkdocs": {
-     "seconds": 1.0,
+     "seconds": 0.6,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.1,
+     "seconds": 0.9,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.7,
+     "seconds": 0.9,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -758,15 +758,15 @@
    "results": {
     "mkdocs": {
      "log": "ERROR   -  [mkdocs_charts_plugin]: You have not configured any custom fences, please see the setup instructions.\nAborted with a BuildError!",
-     "seconds": 1.2,
+     "seconds": 0.7,
      "status": "fail",
      "version": "1.6.1"
     },
     "ng": {
      "log": "ERROR   -  [mkdocs_charts_plugin]: You have not configured any custom fences, please see the setup instructions.\nAborted with a BuildError!",
-     "seconds": 1.0,
+     "seconds": 0.9,
      "status": "fail",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
      "log": "WARNING -  Please select a theme explicitly in 'mkdocs.yml'. Defaulted to 'theme: mkdocs', but this may change in the future.\nERROR   -  [mkdocs_charts_plugin]: You have not configured any custom fences, please see the setup instructions.\nAborted with a BuildError!",
@@ -781,17 +781,17 @@
    "config": "theme: cinder",
    "results": {
     "mkdocs": {
-     "seconds": 1.2,
+     "seconds": 0.9,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.1,
+     "seconds": 0.7,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.1,
+     "seconds": 0.9,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -802,17 +802,17 @@
    "config": "markdown_extensions: mkdocs-click",
    "results": {
     "mkdocs": {
-     "seconds": 1.2,
+     "seconds": 1.3,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 2.2,
+     "seconds": 1.4,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 2.2,
+     "seconds": 1.0,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -823,17 +823,17 @@
    "config": "plugins: codeinclude",
    "results": {
     "mkdocs": {
-     "seconds": 1.4,
+     "seconds": 1.3,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.4,
+     "seconds": 0.9,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.3,
+     "seconds": 1.0,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -844,17 +844,17 @@
    "config": "plugins: coverage",
    "results": {
     "mkdocs": {
-     "seconds": 1.6,
+     "seconds": 0.9,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.2,
+     "seconds": 1.0,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.5,
+     "seconds": 1.0,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -866,19 +866,19 @@
    "results": {
     "mkdocs": {
      "log": "INFO    -  mkdocs-d2-plugin: Using cache at .cache/plugin/d2/db (None)\nError: executable 'd2' not found",
-     "seconds": 2.3,
+     "seconds": 1.3,
      "status": "fail",
      "version": "1.6.1"
     },
     "ng": {
      "log": "INFO    -  mkdocs-d2-plugin: Using cache at .cache/plugin/d2/db (None)\nError: executable 'd2' not found",
-     "seconds": 2.1,
+     "seconds": 1.8,
      "status": "fail",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
      "log": "WARNING -  Please select a theme explicitly in 'mkdocs.yml'. Defaulted to 'theme: mkdocs', but this may change in the future.\nINFO    -  mkdocs-d2-plugin: Using cache at .cache/plugin/d2/db (None)\nError: executable 'd2' not found",
-     "seconds": 2.1,
+     "seconds": 1.2,
      "status": "fail",
      "version": "1.6.7"
     }
@@ -889,17 +889,17 @@
    "config": "plugins: dbml",
    "results": {
     "mkdocs": {
-     "seconds": 1.8,
+     "seconds": 1.2,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 2.1,
+     "seconds": 0.9,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 2.1,
+     "seconds": 1.6,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -910,17 +910,17 @@
    "config": "plugins: diagrams",
    "results": {
     "mkdocs": {
-     "seconds": 1.3,
+     "seconds": 1.2,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.5,
+     "seconds": 1.0,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.6,
+     "seconds": 1.0,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -936,12 +936,12 @@
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.6,
+     "seconds": 1.3,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.1,
+     "seconds": 1.3,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -952,17 +952,17 @@
    "config": "theme: dracula",
    "results": {
     "mkdocs": {
-     "seconds": 0.7,
+     "seconds": 0.9,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 0.9,
+     "seconds": 0.8,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.2,
+     "seconds": 0.8,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -973,17 +973,17 @@
    "config": "plugins: drawio",
    "results": {
     "mkdocs": {
-     "seconds": 2.1,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
      "seconds": 1.7,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.7,
+     "seconds": 1.4,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -995,15 +995,15 @@
    "results": {
     "mkdocs": {
      "log": "Error: drawio-exporter: value \"None\" for key \"drawio_executable\" is invalid: Unable to find Draw.io executable; ensure it's on PATH or set drawio_executable option",
-     "seconds": 1.5,
+     "seconds": 0.7,
      "status": "fail",
      "version": "1.6.1"
     },
     "ng": {
      "log": "Error: drawio-exporter: value \"None\" for key \"drawio_executable\" is invalid: Unable to find Draw.io executable; ensure it's on PATH or set drawio_executable option",
-     "seconds": 1.3,
+     "seconds": 0.8,
      "status": "fail",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
      "log": "WARNING -  Please select a theme explicitly in 'mkdocs.yml'. Defaulted to 'theme: mkdocs', but this may change in the future.\nError: drawio-exporter: value \"None\" for key \"drawio_executable\" is invalid: Unable to find Draw.io executable; ensure it's on PATH or set drawio_executable option",
@@ -1018,17 +1018,17 @@
    "config": "plugins: external-markdown",
    "results": {
     "mkdocs": {
-     "seconds": 2.2,
+     "seconds": 1.6,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
      "seconds": 1.5,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.7,
+     "seconds": 1.3,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1039,17 +1039,17 @@
    "config": "plugins: encryptcontent",
    "results": {
     "mkdocs": {
-     "seconds": 1.7,
+     "seconds": 1.2,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.6,
+     "seconds": 1.3,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.7,
+     "seconds": 1.2,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1060,17 +1060,17 @@
    "config": "plugins: entangled",
    "results": {
     "mkdocs": {
-     "seconds": 2.4,
+     "seconds": 1.4,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.8,
+     "seconds": 1.2,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.7,
+     "seconds": 1.4,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1081,17 +1081,17 @@
    "config": "plugins: enumerate-headings",
    "results": {
     "mkdocs": {
-     "seconds": 1.6,
+     "seconds": 1.3,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.1,
+     "seconds": 1.6,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.3,
+     "seconds": 1.5,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1102,17 +1102,17 @@
    "config": "plugins: excalidraw",
    "results": {
     "mkdocs": {
-     "seconds": 1.4,
+     "seconds": 1.3,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.8,
+     "seconds": 1.2,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.4,
+     "seconds": 1.3,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1123,17 +1123,17 @@
    "config": "plugins: exclude",
    "results": {
     "mkdocs": {
-     "seconds": 1.8,
+     "seconds": 0.7,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.5,
+     "seconds": 0.8,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 0.9,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1144,17 +1144,17 @@
    "config": "plugins: exclude-search",
    "results": {
     "mkdocs": {
-     "seconds": 1.4,
+     "seconds": 0.9,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.6,
+     "seconds": 1.2,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.0,
+     "seconds": 1.3,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1170,12 +1170,12 @@
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 2.1,
+     "seconds": 1.8,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.9,
+     "seconds": 1.3,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1186,20 +1186,20 @@
    "config": "plugins: exporter",
    "results": {
     "mkdocs": {
-     "log": "INFO    -  [mkdocs-exporter] The 'mkdocs' theme has no dedicated support, generic adjustments will be used\nINFO    -  Cleaning site directory\nINFO    -  Building documentation to directory: /tmp/compat-mkdocs-exporter-mkdocs-t7gprrk7/site/site\nINFO    -  [mkdocs-exporter.pdf] Launching browser...\nERROR   -  [mkdocs-exporter.pdf] Chromium isn't installed: run `playwright install --with-deps --only-shell chromium` (or `python -m playwright install ...` with the Python running the exporter)\nAborted with a BuildError!",
-     "seconds": 4.0,
+     "log": "INFO    -  [mkdocs-exporter] The 'mkdocs' theme has no dedicated support, generic adjustments will be used\nINFO    -  Cleaning site directory\nINFO    -  Building documentation to directory: /tmp/compat-mkdocs-exporter-mkdocs-6j2g5v95/site/site\nINFO    -  [mkdocs-exporter.pdf] Launching browser...\nERROR   -  [mkdocs-exporter.pdf] Chromium isn't installed: run `playwright install --with-deps --only-shell chromium` (or `python -m playwright install ...` with the Python running the exporter)\nAborted with a BuildError!",
+     "seconds": 3.3,
      "status": "fail",
      "version": "1.6.1"
     },
     "ng": {
-     "log": "INFO    -  [mkdocs-exporter] The 'mkdocs' theme has no dedicated support, generic adjustments will be used\nINFO    -  Cleaning site directory\nINFO    -  Building documentation to directory: /tmp/compat-mkdocs-exporter-ng-8fm3kkr0/site/site\nINFO    -  [mkdocs-exporter.pdf] Launching browser...\nERROR   -  [mkdocs-exporter.pdf] Chromium isn't installed: run `playwright install --with-deps --only-shell chromium` (or `python -m playwright install ...` with the Python running the exporter)\nAborted with a BuildError!",
-     "seconds": 5.1,
+     "log": "INFO    -  [mkdocs-exporter] The 'mkdocs' theme has no dedicated support, generic adjustments will be used\nINFO    -  Cleaning site directory\nINFO    -  Building documentation to directory: /tmp/compat-mkdocs-exporter-ng-_cqdbshv/site/site\nINFO    -  [mkdocs-exporter.pdf] Launching browser...\nERROR   -  [mkdocs-exporter.pdf] Chromium isn't installed: run `playwright install --with-deps --only-shell chromium` (or `python -m playwright install ...` with the Python running the exporter)\nAborted with a BuildError!",
+     "seconds": 3.4,
      "status": "fail",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "log": "WARNING -  Please select a theme explicitly in 'mkdocs.yml'. Defaulted to 'theme: mkdocs', but this may change in the future.\nINFO    -  [mkdocs-exporter] The 'mkdocs' theme has no dedicated support, generic adjustments will be used\nINFO    -  Cleaning site directory\nINFO    -  Building documentation to directory: /tmp/compat-mkdocs-exporter-properdocs-d1dk34sp/site/site\nINFO    -  [mkdocs-exporter.pdf] Launching browser...\nERROR   -  [mkdocs-exporter.pdf] Chromium isn't installed: run `playwright install --with-deps --only-shell chromium` (or `python -m playwright install ...` with the Python running the exporter)\nAborted with a BuildError!",
-     "seconds": 4.5,
+     "log": "WARNING -  Please select a theme explicitly in 'mkdocs.yml'. Defaulted to 'theme: mkdocs', but this may change in the future.\nINFO    -  [mkdocs-exporter] The 'mkdocs' theme has no dedicated support, generic adjustments will be used\nINFO    -  Cleaning site directory\nINFO    -  Building documentation to directory: /tmp/compat-mkdocs-exporter-properdocs-5itzjee4/site/site\nINFO    -  [mkdocs-exporter.pdf] Launching browser...\nERROR   -  [mkdocs-exporter.pdf] Chromium isn't installed: run `playwright install --with-deps --only-shell chromium` (or `python -m playwright install ...` with the Python running the exporter)\nAborted with a BuildError!",
+     "seconds": 3.7,
      "status": "fail",
      "version": "1.6.7"
     }
@@ -1210,20 +1210,20 @@
    "config": "plugins: extra-sass",
    "results": {
     "mkdocs": {
-     "log": "    plugin_cls = self.installed_plugins[name].load()\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/importlib/metadata/__init__.py\", line 179, in load\n    module = import_module(match.group('module'))\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1404, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 1027, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/compat-mkdocs-extra-sass-plugin-mkdocs-c3uqs4m6/venv/lib/python3.13/site-packages/mkdocs_extra_sass_plugin/plugin.py\", line 10, in <module>\n    from livereload import Server\nModuleNotFoundError: No module named 'livereload'",
-     "seconds": 0.9,
+     "log": "    plugin_cls = self.installed_plugins[name].load()\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/importlib/metadata/__init__.py\", line 179, in load\n    module = import_module(match.group('module'))\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1404, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 1027, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/compat-mkdocs-extra-sass-plugin-mkdocs-y834xhxq/venv/lib/python3.13/site-packages/mkdocs_extra_sass_plugin/plugin.py\", line 10, in <module>\n    from livereload import Server\nModuleNotFoundError: No module named 'livereload'",
+     "seconds": 1.1,
      "status": "fail",
      "version": "1.6.1"
     },
     "ng": {
-     "log": "    plugin_cls = self.installed_plugins[name].load()\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/importlib/metadata/__init__.py\", line 179, in load\n    module = import_module(match.group('module'))\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1404, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 1027, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/compat-mkdocs-extra-sass-plugin-ng-0x5tafuv/venv/lib/python3.13/site-packages/mkdocs_extra_sass_plugin/plugin.py\", line 10, in <module>\n    from livereload import Server\nModuleNotFoundError: No module named 'livereload'",
-     "seconds": 1.7,
+     "log": "    plugin_cls = self.installed_plugins[name].load()\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/importlib/metadata/__init__.py\", line 179, in load\n    module = import_module(match.group('module'))\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1404, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 1027, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/compat-mkdocs-extra-sass-plugin-ng-okwj17ov/venv/lib/python3.13/site-packages/mkdocs_extra_sass_plugin/plugin.py\", line 10, in <module>\n    from livereload import Server\nModuleNotFoundError: No module named 'livereload'",
+     "seconds": 1.2,
      "status": "fail",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "log": "    plugin_cls = self.installed_plugins[name].load()\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/importlib/metadata/__init__.py\", line 179, in load\n    module = import_module(match.group('module'))\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1404, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 1027, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/compat-mkdocs-extra-sass-plugin-properdocs-3xh29h1e/venv/lib/python3.13/site-packages/mkdocs_extra_sass_plugin/plugin.py\", line 10, in <module>\n    from livereload import Server\nModuleNotFoundError: No module named 'livereload'",
-     "seconds": 1.3,
+     "log": "    plugin_cls = self.installed_plugins[name].load()\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/importlib/metadata/__init__.py\", line 179, in load\n    module = import_module(match.group('module'))\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1404, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 1027, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/compat-mkdocs-extra-sass-plugin-properdocs-1puravfe/venv/lib/python3.13/site-packages/mkdocs_extra_sass_plugin/plugin.py\", line 10, in <module>\n    from livereload import Server\nModuleNotFoundError: No module named 'livereload'",
+     "seconds": 1.1,
      "status": "fail",
      "version": "1.6.7"
     }
@@ -1234,17 +1234,17 @@
    "config": "plugins: ezglossary",
    "results": {
     "mkdocs": {
-     "seconds": 5.6,
+     "seconds": 4.1,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 5.2,
+     "seconds": 3.8,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 6.2,
+     "seconds": 4.2,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1255,17 +1255,17 @@
    "config": "plugins: ezlinks",
    "results": {
     "mkdocs": {
-     "seconds": 1.5,
+     "seconds": 1.2,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.7,
+     "seconds": 1.2,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.5,
+     "seconds": 1.3,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1276,17 +1276,17 @@
    "config": "plugins: file-filter",
    "results": {
     "mkdocs": {
-     "seconds": 1.9,
+     "seconds": 1.7,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 2.5,
+     "seconds": 1.8,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.7,
+     "seconds": 1.3,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1297,20 +1297,20 @@
    "config": "plugins: gallery",
    "results": {
     "mkdocs": {
-     "log": "  File \"/tmp/compat-mkdocs-gallery-mkdocs-1hmby5oz/venv/lib/python3.13/site-packages/mkdocs/plugins.py\", line 568, in run_event\n    result = method(**kwargs)\n  File \"/tmp/compat-mkdocs-gallery-mkdocs-1hmby5oz/venv/lib/python3.13/site-packages/mkdocs_gallery/plugin.py\", line 281, in on_pre_build\n    galleries_tocs, self.md_to_src = generate_gallery_md(self.config, config)\n                                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/compat-mkdocs-gallery-mkdocs-1hmby5oz/venv/lib/python3.13/site-packages/mkdocs_gallery/gen_gallery.py\", line 427, in generate_gallery_md\n    all_info = AllInformation.from_cfg(gallery_conf, mkdocs_conf)\n  File \"/tmp/compat-mkdocs-gallery-mkdocs-1hmby5oz/venv/lib/python3.13/site-packages/mkdocs_gallery/gen_data_model.py\", line 987, in from_cfg\n    all_info.add_gallery(scripts_dir=e_dir, generated_dir=g_dir)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/compat-mkdocs-gallery-mkdocs-1hmby5oz/venv/lib/python3.13/site-packages/mkdocs_gallery/gen_data_model.py\", line 905, in add_gallery\n    scripts_dir_rel_project = Path(scripts_dir).relative_to(self.project_root_dir)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/pathlib/_local.py\", line 385, in relative_to\n    raise ValueError(f\"{str(self)!r} is not in the subpath of {str(other)!r}\")\nValueError: '../examples' is not in the subpath of '/tmp/compat-mkdocs-gallery-mkdocs-1hmby5oz/site'",
-     "seconds": 1.5,
+     "log": "  File \"/tmp/compat-mkdocs-gallery-mkdocs-80t279gz/venv/lib/python3.13/site-packages/mkdocs/plugins.py\", line 568, in run_event\n    result = method(**kwargs)\n  File \"/tmp/compat-mkdocs-gallery-mkdocs-80t279gz/venv/lib/python3.13/site-packages/mkdocs_gallery/plugin.py\", line 281, in on_pre_build\n    galleries_tocs, self.md_to_src = generate_gallery_md(self.config, config)\n                                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/compat-mkdocs-gallery-mkdocs-80t279gz/venv/lib/python3.13/site-packages/mkdocs_gallery/gen_gallery.py\", line 427, in generate_gallery_md\n    all_info = AllInformation.from_cfg(gallery_conf, mkdocs_conf)\n  File \"/tmp/compat-mkdocs-gallery-mkdocs-80t279gz/venv/lib/python3.13/site-packages/mkdocs_gallery/gen_data_model.py\", line 987, in from_cfg\n    all_info.add_gallery(scripts_dir=e_dir, generated_dir=g_dir)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/compat-mkdocs-gallery-mkdocs-80t279gz/venv/lib/python3.13/site-packages/mkdocs_gallery/gen_data_model.py\", line 905, in add_gallery\n    scripts_dir_rel_project = Path(scripts_dir).relative_to(self.project_root_dir)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/pathlib/_local.py\", line 385, in relative_to\n    raise ValueError(f\"{str(self)!r} is not in the subpath of {str(other)!r}\")\nValueError: '../examples' is not in the subpath of '/tmp/compat-mkdocs-gallery-mkdocs-80t279gz/site'",
+     "seconds": 1.4,
      "status": "fail",
      "version": "1.6.1"
     },
     "ng": {
-     "log": "  File \"/tmp/compat-mkdocs-gallery-ng-g432dj3d/venv/lib/python3.13/site-packages/mkdocs_ng/mkdocs/plugins.py\", line 643, in run_event\n    result = method(**method_kwargs)\n  File \"/tmp/compat-mkdocs-gallery-ng-g432dj3d/venv/lib/python3.13/site-packages/mkdocs_gallery/plugin.py\", line 281, in on_pre_build\n    galleries_tocs, self.md_to_src = generate_gallery_md(self.config, config)\n                                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/compat-mkdocs-gallery-ng-g432dj3d/venv/lib/python3.13/site-packages/mkdocs_gallery/gen_gallery.py\", line 427, in generate_gallery_md\n    all_info = AllInformation.from_cfg(gallery_conf, mkdocs_conf)\n  File \"/tmp/compat-mkdocs-gallery-ng-g432dj3d/venv/lib/python3.13/site-packages/mkdocs_gallery/gen_data_model.py\", line 987, in from_cfg\n    all_info.add_gallery(scripts_dir=e_dir, generated_dir=g_dir)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/compat-mkdocs-gallery-ng-g432dj3d/venv/lib/python3.13/site-packages/mkdocs_gallery/gen_data_model.py\", line 905, in add_gallery\n    scripts_dir_rel_project = Path(scripts_dir).relative_to(self.project_root_dir)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/pathlib/_local.py\", line 385, in relative_to\n    raise ValueError(f\"{str(self)!r} is not in the subpath of {str(other)!r}\")\nValueError: '../examples' is not in the subpath of '/tmp/compat-mkdocs-gallery-ng-g432dj3d/site'",
-     "seconds": 1.7,
+     "log": "  File \"/tmp/compat-mkdocs-gallery-ng-g2t5_j5v/venv/lib/python3.13/site-packages/mkdocs_ng/mkdocs/plugins.py\", line 643, in run_event\n    result = method(**method_kwargs)\n  File \"/tmp/compat-mkdocs-gallery-ng-g2t5_j5v/venv/lib/python3.13/site-packages/mkdocs_gallery/plugin.py\", line 281, in on_pre_build\n    galleries_tocs, self.md_to_src = generate_gallery_md(self.config, config)\n                                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/compat-mkdocs-gallery-ng-g2t5_j5v/venv/lib/python3.13/site-packages/mkdocs_gallery/gen_gallery.py\", line 427, in generate_gallery_md\n    all_info = AllInformation.from_cfg(gallery_conf, mkdocs_conf)\n  File \"/tmp/compat-mkdocs-gallery-ng-g2t5_j5v/venv/lib/python3.13/site-packages/mkdocs_gallery/gen_data_model.py\", line 987, in from_cfg\n    all_info.add_gallery(scripts_dir=e_dir, generated_dir=g_dir)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/compat-mkdocs-gallery-ng-g2t5_j5v/venv/lib/python3.13/site-packages/mkdocs_gallery/gen_data_model.py\", line 905, in add_gallery\n    scripts_dir_rel_project = Path(scripts_dir).relative_to(self.project_root_dir)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/pathlib/_local.py\", line 385, in relative_to\n    raise ValueError(f\"{str(self)!r} is not in the subpath of {str(other)!r}\")\nValueError: '../examples' is not in the subpath of '/tmp/compat-mkdocs-gallery-ng-g2t5_j5v/site'",
+     "seconds": 1.1,
      "status": "fail",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "log": "  File \"/tmp/compat-mkdocs-gallery-properdocs-s7wos2wc/venv/lib/python3.13/site-packages/properdocs/plugins.py\", line 574, in run_event\n    result = method(**kwargs)\n  File \"/tmp/compat-mkdocs-gallery-properdocs-s7wos2wc/venv/lib/python3.13/site-packages/mkdocs_gallery/plugin.py\", line 281, in on_pre_build\n    galleries_tocs, self.md_to_src = generate_gallery_md(self.config, config)\n                                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/compat-mkdocs-gallery-properdocs-s7wos2wc/venv/lib/python3.13/site-packages/mkdocs_gallery/gen_gallery.py\", line 427, in generate_gallery_md\n    all_info = AllInformation.from_cfg(gallery_conf, mkdocs_conf)\n  File \"/tmp/compat-mkdocs-gallery-properdocs-s7wos2wc/venv/lib/python3.13/site-packages/mkdocs_gallery/gen_data_model.py\", line 987, in from_cfg\n    all_info.add_gallery(scripts_dir=e_dir, generated_dir=g_dir)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/compat-mkdocs-gallery-properdocs-s7wos2wc/venv/lib/python3.13/site-packages/mkdocs_gallery/gen_data_model.py\", line 905, in add_gallery\n    scripts_dir_rel_project = Path(scripts_dir).relative_to(self.project_root_dir)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/pathlib/_local.py\", line 385, in relative_to\n    raise ValueError(f\"{str(self)!r} is not in the subpath of {str(other)!r}\")\nValueError: '../examples' is not in the subpath of '/tmp/compat-mkdocs-gallery-properdocs-s7wos2wc/site'",
-     "seconds": 1.5,
+     "log": "  File \"/tmp/compat-mkdocs-gallery-properdocs-_9nrn6sw/venv/lib/python3.13/site-packages/properdocs/plugins.py\", line 574, in run_event\n    result = method(**kwargs)\n  File \"/tmp/compat-mkdocs-gallery-properdocs-_9nrn6sw/venv/lib/python3.13/site-packages/mkdocs_gallery/plugin.py\", line 281, in on_pre_build\n    galleries_tocs, self.md_to_src = generate_gallery_md(self.config, config)\n                                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/compat-mkdocs-gallery-properdocs-_9nrn6sw/venv/lib/python3.13/site-packages/mkdocs_gallery/gen_gallery.py\", line 427, in generate_gallery_md\n    all_info = AllInformation.from_cfg(gallery_conf, mkdocs_conf)\n  File \"/tmp/compat-mkdocs-gallery-properdocs-_9nrn6sw/venv/lib/python3.13/site-packages/mkdocs_gallery/gen_data_model.py\", line 987, in from_cfg\n    all_info.add_gallery(scripts_dir=e_dir, generated_dir=g_dir)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/compat-mkdocs-gallery-properdocs-_9nrn6sw/venv/lib/python3.13/site-packages/mkdocs_gallery/gen_data_model.py\", line 905, in add_gallery\n    scripts_dir_rel_project = Path(scripts_dir).relative_to(self.project_root_dir)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/pathlib/_local.py\", line 385, in relative_to\n    raise ValueError(f\"{str(self)!r} is not in the subpath of {str(other)!r}\")\nValueError: '../examples' is not in the subpath of '/tmp/compat-mkdocs-gallery-properdocs-_9nrn6sw/site'",
+     "seconds": 1.4,
      "status": "fail",
      "version": "1.6.7"
     }
@@ -1321,17 +1321,17 @@
    "config": "plugins: gen-files",
    "results": {
     "mkdocs": {
-     "seconds": 1.2,
+     "seconds": 1.3,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.3,
+     "seconds": 0.7,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.2,
+     "seconds": 1.0,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1342,17 +1342,17 @@
    "config": "plugins: git-authors",
    "results": {
     "mkdocs": {
-     "seconds": 1.6,
+     "seconds": 1.3,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.6,
+     "seconds": 1.3,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.2,
+     "seconds": 1.4,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1363,17 +1363,17 @@
    "config": "plugins: git-committers",
    "results": {
     "mkdocs": {
-     "seconds": 2.5,
+     "seconds": 1.8,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 2.5,
+     "seconds": 2.3,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 2.5,
+     "seconds": 1.5,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1384,20 +1384,20 @@
    "config": "plugins: git-committers",
    "results": {
     "mkdocs": {
-     "log": "        file.page, config, doc_files, nav, env, dirty, excluded=file.inclusion.is_excluded()\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/compat-mkdocs-git-committers-plugin-2-mkdocs-yjan8pqi/venv/lib/python3.13/site-packages/mkdocs/commands/build.py\", line 213, in _build_page\n    context = config.plugins.on_page_context(context, page=page, config=config, nav=nav)\n  File \"/tmp/compat-mkdocs-git-committers-plugin-2-mkdocs-yjan8pqi/venv/lib/python3.13/site-packages/mkdocs/plugins.py\", line 643, in on_page_context\n    return self.run_event('page_context', context, page=page, config=config, nav=nav)\n           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/compat-mkdocs-git-committers-plugin-2-mkdocs-yjan8pqi/venv/lib/python3.13/site-packages/mkdocs/plugins.py\", line 566, in run_event\n    result = method(item, **kwargs)\n  File \"/tmp/compat-mkdocs-git-committers-plugin-2-mkdocs-yjan8pqi/venv/lib/python3.13/site-packages/mkdocs_git_committers_plugin_2/plugin.py\", line 291, in on_page_context\n    if exclude(page.file.src_path, self.excluded_pages):\n                                   ^^^^^^^^^^^^^^^^^^^\nAttributeError: 'GitCommittersPlugin' object has no attribute 'excluded_pages'",
-     "seconds": 2.2,
+     "log": "        file.page, config, doc_files, nav, env, dirty, excluded=file.inclusion.is_excluded()\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/compat-mkdocs-git-committers-plugin-2-mkdocs-ytuk4uj5/venv/lib/python3.13/site-packages/mkdocs/commands/build.py\", line 213, in _build_page\n    context = config.plugins.on_page_context(context, page=page, config=config, nav=nav)\n  File \"/tmp/compat-mkdocs-git-committers-plugin-2-mkdocs-ytuk4uj5/venv/lib/python3.13/site-packages/mkdocs/plugins.py\", line 643, in on_page_context\n    return self.run_event('page_context', context, page=page, config=config, nav=nav)\n           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/compat-mkdocs-git-committers-plugin-2-mkdocs-ytuk4uj5/venv/lib/python3.13/site-packages/mkdocs/plugins.py\", line 566, in run_event\n    result = method(item, **kwargs)\n  File \"/tmp/compat-mkdocs-git-committers-plugin-2-mkdocs-ytuk4uj5/venv/lib/python3.13/site-packages/mkdocs_git_committers_plugin_2/plugin.py\", line 291, in on_page_context\n    if exclude(page.file.src_path, self.excluded_pages):\n                                   ^^^^^^^^^^^^^^^^^^^\nAttributeError: 'GitCommittersPlugin' object has no attribute 'excluded_pages'",
+     "seconds": 2.0,
      "status": "fail",
      "version": "1.6.1"
     },
     "ng": {
-     "log": "    return self.run_event(\n           ~~~~~~~~~~~~~~^\n        \"page_context\",\n        ^^^^^^^^^^^^^^^\n    ...<4 lines>...\n        _optional={\"env\": env} if env is not None else None,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/compat-mkdocs-git-committers-plugin-2-ng-avrwz3kc/venv/lib/python3.13/site-packages/mkdocs_ng/mkdocs/plugins.py\", line 641, in run_event\n    result = method(item, **method_kwargs)\n  File \"/tmp/compat-mkdocs-git-committers-plugin-2-ng-avrwz3kc/venv/lib/python3.13/site-packages/mkdocs_git_committers_plugin_2/plugin.py\", line 291, in on_page_context\n    if exclude(page.file.src_path, self.excluded_pages):\n                                   ^^^^^^^^^^^^^^^^^^^\nAttributeError: 'GitCommittersPlugin' object has no attribute 'excluded_pages'",
+     "log": "    return self.run_event(\n           ~~~~~~~~~~~~~~^\n        \"page_context\",\n        ^^^^^^^^^^^^^^^\n    ...<4 lines>...\n        _optional={\"env\": env} if env is not None else None,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/compat-mkdocs-git-committers-plugin-2-ng-f3vvgfbd/venv/lib/python3.13/site-packages/mkdocs_ng/mkdocs/plugins.py\", line 641, in run_event\n    result = method(item, **method_kwargs)\n  File \"/tmp/compat-mkdocs-git-committers-plugin-2-ng-f3vvgfbd/venv/lib/python3.13/site-packages/mkdocs_git_committers_plugin_2/plugin.py\", line 291, in on_page_context\n    if exclude(page.file.src_path, self.excluded_pages):\n                                   ^^^^^^^^^^^^^^^^^^^\nAttributeError: 'GitCommittersPlugin' object has no attribute 'excluded_pages'",
      "seconds": 1.5,
      "status": "fail",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "log": "        file.page, config, doc_files, nav, env, dirty, excluded=file.inclusion.is_excluded()\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/compat-mkdocs-git-committers-plugin-2-properdocs-2b1xmjjm/venv/lib/python3.13/site-packages/properdocs/commands/build.py\", line 223, in _build_page\n    context = config.plugins.on_page_context(context, page=page, config=config, nav=nav)\n  File \"/tmp/compat-mkdocs-git-committers-plugin-2-properdocs-2b1xmjjm/venv/lib/python3.13/site-packages/properdocs/plugins.py\", line 651, in on_page_context\n    return self.run_event('page_context', context, page=page, config=config, nav=nav)\n           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/compat-mkdocs-git-committers-plugin-2-properdocs-2b1xmjjm/venv/lib/python3.13/site-packages/properdocs/plugins.py\", line 572, in run_event\n    result = method(item, **kwargs)\n  File \"/tmp/compat-mkdocs-git-committers-plugin-2-properdocs-2b1xmjjm/venv/lib/python3.13/site-packages/mkdocs_git_committers_plugin_2/plugin.py\", line 291, in on_page_context\n    if exclude(page.file.src_path, self.excluded_pages):\n                                   ^^^^^^^^^^^^^^^^^^^\nAttributeError: 'GitCommittersPlugin' object has no attribute 'excluded_pages'",
-     "seconds": 1.9,
+     "log": "        file.page, config, doc_files, nav, env, dirty, excluded=file.inclusion.is_excluded()\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/compat-mkdocs-git-committers-plugin-2-properdocs-28uu6ok1/venv/lib/python3.13/site-packages/properdocs/commands/build.py\", line 223, in _build_page\n    context = config.plugins.on_page_context(context, page=page, config=config, nav=nav)\n  File \"/tmp/compat-mkdocs-git-committers-plugin-2-properdocs-28uu6ok1/venv/lib/python3.13/site-packages/properdocs/plugins.py\", line 651, in on_page_context\n    return self.run_event('page_context', context, page=page, config=config, nav=nav)\n           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/compat-mkdocs-git-committers-plugin-2-properdocs-28uu6ok1/venv/lib/python3.13/site-packages/properdocs/plugins.py\", line 572, in run_event\n    result = method(item, **kwargs)\n  File \"/tmp/compat-mkdocs-git-committers-plugin-2-properdocs-28uu6ok1/venv/lib/python3.13/site-packages/mkdocs_git_committers_plugin_2/plugin.py\", line 291, in on_page_context\n    if exclude(page.file.src_path, self.excluded_pages):\n                                   ^^^^^^^^^^^^^^^^^^^\nAttributeError: 'GitCommittersPlugin' object has no attribute 'excluded_pages'",
+     "seconds": 1.3,
      "status": "fail",
      "version": "1.6.7"
     }
@@ -1408,17 +1408,17 @@
    "config": "plugins: git-revision-date-localized",
    "results": {
     "mkdocs": {
-     "seconds": 2.1,
+     "seconds": 1.6,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 2.4,
+     "seconds": 1.6,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.9,
+     "seconds": 1.6,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1429,17 +1429,17 @@
    "config": "plugins: git-revision-date",
    "results": {
     "mkdocs": {
-     "seconds": 2.1,
+     "seconds": 1.5,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.8,
+     "seconds": 1.6,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 2.1,
+     "seconds": 1.6,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1450,17 +1450,17 @@
    "config": "theme: gitbook",
    "results": {
     "mkdocs": {
-     "seconds": 0.9,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.4,
+     "seconds": 0.7,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.1,
+     "seconds": 0.7,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1471,14 +1471,14 @@
    "config": "plugins: gh-admonitions",
    "results": {
     "mkdocs": {
-     "seconds": 1.2,
+     "seconds": 0.9,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 0.9,
+     "seconds": 0.7,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
      "seconds": 0.9,
@@ -1492,17 +1492,17 @@
    "config": "plugins: glightbox",
    "results": {
     "mkdocs": {
-     "seconds": 0.9,
+     "seconds": 1.0,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.3,
+     "seconds": 1.0,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.0,
+     "seconds": 0.9,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1513,17 +1513,17 @@
    "config": "plugins: mkdocs_graphviz",
    "results": {
     "mkdocs": {
-     "seconds": 1.0,
+     "seconds": 0.9,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.0,
+     "seconds": 0.8,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 0.8,
+     "seconds": 1.0,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1534,17 +1534,17 @@
    "config": "plugins: htmlproofer",
    "results": {
     "mkdocs": {
-     "seconds": 2.0,
+     "seconds": 1.5,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 2.1,
+     "seconds": 1.7,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.9,
+     "seconds": 1.7,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1555,17 +1555,17 @@
    "config": "plugins: img2fig",
    "results": {
     "mkdocs": {
-     "seconds": 1.4,
+     "seconds": 0.8,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.5,
+     "seconds": 1.4,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.5,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1581,9 +1581,9 @@
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.0,
+     "seconds": 0.7,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
      "seconds": 1.0,
@@ -1597,14 +1597,14 @@
    "config": "plugins: include_exclude_files",
    "results": {
     "mkdocs": {
-     "seconds": 1.6,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.6,
+     "seconds": 1.1,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
      "seconds": 1.3,
@@ -1618,14 +1618,14 @@
    "config": "plugins: include-markdown",
    "results": {
     "mkdocs": {
-     "seconds": 1.9,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.5,
+     "seconds": 1.4,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
      "seconds": 1.3,
@@ -1639,17 +1639,17 @@
    "config": "plugins: intersphinx",
    "results": {
     "mkdocs": {
-     "seconds": 1.1,
+     "seconds": 1.3,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.9,
+     "seconds": 1.4,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.8,
+     "seconds": 1.4,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1660,17 +1660,17 @@
    "config": "plugins: mkdocs-jupyter",
    "results": {
     "mkdocs": {
-     "seconds": 6.5,
+     "seconds": 4.2,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 6.5,
+     "seconds": 4.5,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 6.1,
+     "seconds": 4.8,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1681,17 +1681,17 @@
    "config": "plugins: kroki",
    "results": {
     "mkdocs": {
-     "seconds": 1.9,
+     "seconds": 1.6,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.6,
+     "seconds": 1.7,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.6,
+     "seconds": 0.8,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1702,17 +1702,17 @@
    "config": "plugins: link-marker",
    "results": {
     "mkdocs": {
-     "seconds": 0.8,
+     "seconds": 0.7,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.0,
+     "seconds": 0.7,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.3,
+     "seconds": 1.0,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1723,17 +1723,17 @@
    "config": "plugins: literate-nav",
    "results": {
     "mkdocs": {
-     "seconds": 1.9,
+     "seconds": 1.2,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 2.1,
+     "seconds": 1.1,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.5,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1745,19 +1745,19 @@
    "results": {
     "mkdocs": {
      "log": "ERROR   -  Config value 'plugins': Plugin 'llmstxt' option 'sections': Required configuration not provided.\nAborted with a configuration error!",
-     "seconds": 1.8,
+     "seconds": 1.2,
      "status": "fail",
      "version": "1.6.1"
     },
     "ng": {
      "log": "ERROR   -  Config value 'plugins': Plugin 'llmstxt' option 'sections': Required configuration not provided.\nAborted with a configuration error!",
-     "seconds": 2.0,
+     "seconds": 1.4,
      "status": "fail",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
      "log": "WARNING -  Please select a theme explicitly in 'mkdocs.yml'. Defaulted to 'theme: mkdocs', but this may change in the future.\nERROR   -  Config value 'plugins': Plugin 'llmstxt' option 'sections': Required configuration not provided.\nAborted with a configuration error!",
-     "seconds": 2.3,
+     "seconds": 0.8,
      "status": "fail",
      "version": "1.6.7"
     }
@@ -1768,17 +1768,17 @@
    "config": "plugins: llmstxt-md",
    "results": {
     "mkdocs": {
-     "seconds": 1.0,
+     "seconds": 0.8,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.1,
+     "seconds": 0.8,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.0,
+     "seconds": 0.7,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1789,17 +1789,17 @@
    "config": "plugins: localsearch",
    "results": {
     "mkdocs": {
-     "seconds": 1.7,
+     "seconds": 1.0,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.3,
+     "seconds": 0.9,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.1,
+     "seconds": 0.7,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1810,17 +1810,17 @@
    "config": "plugins: macros",
    "results": {
     "mkdocs": {
-     "seconds": 2.3,
+     "seconds": 1.5,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 2.0,
+     "seconds": 1.7,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 2.1,
+     "seconds": 1.3,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1831,17 +1831,17 @@
    "config": "plugins: markdown-filter",
    "results": {
     "mkdocs": {
-     "seconds": 1.1,
+     "seconds": 0.9,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.5,
+     "seconds": 0.9,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.3,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1852,17 +1852,17 @@
    "config": "plugins: markdownextradata",
    "results": {
     "mkdocs": {
-     "seconds": 0.9,
+     "seconds": 0.6,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.2,
+     "seconds": 0.8,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.0,
+     "seconds": 0.6,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1873,17 +1873,17 @@
    "config": "theme: material",
    "results": {
     "mkdocs": {
-     "seconds": 2.8,
+     "seconds": 1.4,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 3.2,
+     "seconds": 2.2,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 2.0,
+     "seconds": 2.3,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1894,17 +1894,17 @@
    "config": "theme: materialx",
    "results": {
     "mkdocs": {
-     "seconds": 2.5,
+     "seconds": 1.8,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 2.1,
+     "seconds": 1.8,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 2.3,
+     "seconds": 1.7,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1915,17 +1915,17 @@
    "config": "plugins: mermaid-to-svg",
    "results": {
     "mkdocs": {
-     "seconds": 2.8,
+     "seconds": 1.9,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 2.3,
+     "seconds": 1.7,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 2.6,
+     "seconds": 2.1,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1936,17 +1936,17 @@
    "config": "plugins: mermaid-zoom",
    "results": {
     "mkdocs": {
-     "seconds": 0.8,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.0,
+     "seconds": 0.9,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.0,
+     "seconds": 0.7,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1957,17 +1957,17 @@
    "config": "plugins: mermaid2",
    "results": {
     "mkdocs": {
-     "seconds": 2.6,
+     "seconds": 2.0,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 2.7,
+     "seconds": 2.2,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 2.8,
+     "seconds": 2.4,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1978,17 +1978,17 @@
    "config": "plugins: meta-descriptions",
    "results": {
     "mkdocs": {
-     "seconds": 1.4,
+     "seconds": 0.8,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.7,
+     "seconds": 0.8,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.9,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -1999,17 +1999,17 @@
    "config": "plugins: meta-manager",
    "results": {
     "mkdocs": {
-     "seconds": 1.3,
+     "seconds": 0.6,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.2,
+     "seconds": 1.1,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.4,
+     "seconds": 1.2,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2020,17 +2020,17 @@
    "config": "plugins: minify_html",
    "results": {
     "mkdocs": {
-     "seconds": 0.7,
+     "seconds": 0.9,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.4,
+     "seconds": 1.3,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.4,
+     "seconds": 0.9,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2041,17 +2041,17 @@
    "config": "plugins: minify",
    "results": {
     "mkdocs": {
-     "seconds": 1.8,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.2,
+     "seconds": 0.8,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.3,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2062,17 +2062,17 @@
    "config": "plugins: monorepo",
    "results": {
     "mkdocs": {
-     "seconds": 1.6,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.6,
+     "seconds": 1.1,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.0,
+     "seconds": 1.2,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2083,17 +2083,17 @@
    "config": "plugins: multirepo",
    "results": {
     "mkdocs": {
-     "seconds": 1.1,
+     "seconds": 1.4,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.5,
+     "seconds": 0.8,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.6,
+     "seconds": 0.9,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2104,17 +2104,17 @@
    "config": "plugins: mkdocs-nav-enhancements",
    "results": {
     "mkdocs": {
-     "seconds": 1.1,
+     "seconds": 1.0,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.3,
+     "seconds": 0.8,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.3,
+     "seconds": 0.9,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2125,17 +2125,17 @@
    "config": "plugins: mkdocs-nav-weight",
    "results": {
     "mkdocs": {
-     "seconds": 1.3,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.3,
+     "seconds": 1.1,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.1,
+     "seconds": 1.0,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2146,17 +2146,17 @@
    "config": "plugins: obsidian-bridge",
    "results": {
     "mkdocs": {
-     "seconds": 0.9,
+     "seconds": 0.6,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.3,
+     "seconds": 0.8,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.3,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2167,17 +2167,17 @@
    "config": "plugins: open-in-new-tab",
    "results": {
     "mkdocs": {
-     "seconds": 1.6,
+     "seconds": 1.0,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.3,
+     "seconds": 1.2,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.3,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2188,20 +2188,20 @@
    "config": "plugins: openapi",
    "results": {
     "mkdocs": {
-     "log": "INFO    -  Cleaning site directory\nINFO    -  Building documentation to directory: /tmp/compat-mkdocs-openapi-mkdocs-h13xec92/site/site\nERROR   -  openapi: nav must contain an OpenAPI .json, .yaml, or .yml entry\nAborted with a BuildError!",
-     "seconds": 0.8,
+     "log": "INFO    -  Cleaning site directory\nINFO    -  Building documentation to directory: /tmp/compat-mkdocs-openapi-mkdocs-du0kaago/site/site\nERROR   -  openapi: nav must contain an OpenAPI .json, .yaml, or .yml entry\nAborted with a BuildError!",
+     "seconds": 0.9,
      "status": "fail",
      "version": "1.6.1"
     },
     "ng": {
-     "log": "INFO    -  Cleaning site directory\nINFO    -  Building documentation to directory: /tmp/compat-mkdocs-openapi-ng-okz5wvd3/site/site\nERROR   -  openapi: nav must contain an OpenAPI .json, .yaml, or .yml entry\nAborted with a BuildError!",
-     "seconds": 0.7,
+     "log": "INFO    -  Cleaning site directory\nINFO    -  Building documentation to directory: /tmp/compat-mkdocs-openapi-ng-8r7hvxaq/site/site\nERROR   -  openapi: nav must contain an OpenAPI .json, .yaml, or .yml entry\nAborted with a BuildError!",
+     "seconds": 1.0,
      "status": "fail",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "log": "WARNING -  Please select a theme explicitly in 'mkdocs.yml'. Defaulted to 'theme: mkdocs', but this may change in the future.\nINFO    -  Cleaning site directory\nINFO    -  Building documentation to directory: /tmp/compat-mkdocs-openapi-properdocs-v6z1r1kb/site/site\nERROR   -  openapi: nav must contain an OpenAPI .json, .yaml, or .yml entry\nAborted with a BuildError!",
-     "seconds": 1.1,
+     "log": "WARNING -  Please select a theme explicitly in 'mkdocs.yml'. Defaulted to 'theme: mkdocs', but this may change in the future.\nINFO    -  Cleaning site directory\nINFO    -  Building documentation to directory: /tmp/compat-mkdocs-openapi-properdocs-w8au_r8l/site/site\nERROR   -  openapi: nav must contain an OpenAPI .json, .yaml, or .yml entry\nAborted with a BuildError!",
+     "seconds": 0.9,
      "status": "fail",
      "version": "1.6.7"
     }
@@ -2212,17 +2212,17 @@
    "config": "plugins: pagetree",
    "results": {
     "mkdocs": {
-     "seconds": 1.6,
+     "seconds": 0.8,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.0,
+     "seconds": 0.6,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.6,
+     "seconds": 1.4,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2233,17 +2233,17 @@
    "config": "plugins: panzoom",
    "results": {
     "mkdocs": {
-     "seconds": 1.4,
+     "seconds": 1.3,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.4,
+     "seconds": 1.0,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.2,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2254,17 +2254,17 @@
    "config": "plugins: pdf-export",
    "results": {
     "mkdocs": {
-     "seconds": 9.3,
+     "seconds": 6.5,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 8.6,
+     "seconds": 6.6,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 8.1,
+     "seconds": 6.9,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2275,20 +2275,20 @@
    "config": "plugins: placeholder",
    "results": {
     "mkdocs": {
-     "log": "red, stack trace:\nTraceback (most recent call last):\n  File \"/tmp/compat-mkdocs-placeholder-plugin-mkdocs-y_blx4rm/venv/lib/python3.13/site-packages/mkdocs_placeholder_plugin/mkdocs/plugin.py\", line 19, in wrap\n    return function(*args, **kwargs)\n  File \"/tmp/compat-mkdocs-placeholder-plugin-mkdocs-y_blx4rm/venv/lib/python3.13/site-packages/mkdocs_placeholder_plugin/mkdocs/plugin.py\", line 40, in on_config\n    self.configuration = initialize_plugin(config, self.config)\n                         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/compat-mkdocs-placeholder-plugin-mkdocs-y_blx4rm/venv/lib/python3.13/site-packages/mkdocs_placeholder_plugin/mkdocs/utils.py\", line 21, in initialize_plugin\n    placeholder_config = find_and_parse_configuration_file(mkdocs_config, plugin_config)\n  File \"/tmp/compat-mkdocs-placeholder-plugin-mkdocs-y_blx4rm/venv/lib/python3.13/site-packages/mkdocs_placeholder_plugin/mkdocs/utils.py\", line 58, in find_and_parse_configuration_file\n    raise PluginError(f\"Could not resolve the file '{plugin_config.placeholder_file}' either relatively to the current working directory or to the configuration file\")\nmkdocs.exceptions.PluginError: Could not resolve the file 'placeholder-plugin.yaml' either relatively to the current working directory or to the configuration file\nERROR   -  [placeholder] Could not resolve the file 'placeholder-plugin.yaml' either relatively to the current working directory or to the configuration file\nAborted with a BuildError!",
-     "seconds": 1.4,
+     "log": "red, stack trace:\nTraceback (most recent call last):\n  File \"/tmp/compat-mkdocs-placeholder-plugin-mkdocs-k1bnr1qk/venv/lib/python3.13/site-packages/mkdocs_placeholder_plugin/mkdocs/plugin.py\", line 19, in wrap\n    return function(*args, **kwargs)\n  File \"/tmp/compat-mkdocs-placeholder-plugin-mkdocs-k1bnr1qk/venv/lib/python3.13/site-packages/mkdocs_placeholder_plugin/mkdocs/plugin.py\", line 40, in on_config\n    self.configuration = initialize_plugin(config, self.config)\n                         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/compat-mkdocs-placeholder-plugin-mkdocs-k1bnr1qk/venv/lib/python3.13/site-packages/mkdocs_placeholder_plugin/mkdocs/utils.py\", line 21, in initialize_plugin\n    placeholder_config = find_and_parse_configuration_file(mkdocs_config, plugin_config)\n  File \"/tmp/compat-mkdocs-placeholder-plugin-mkdocs-k1bnr1qk/venv/lib/python3.13/site-packages/mkdocs_placeholder_plugin/mkdocs/utils.py\", line 58, in find_and_parse_configuration_file\n    raise PluginError(f\"Could not resolve the file '{plugin_config.placeholder_file}' either relatively to the current working directory or to the configuration file\")\nmkdocs.exceptions.PluginError: Could not resolve the file 'placeholder-plugin.yaml' either relatively to the current working directory or to the configuration file\nERROR   -  [placeholder] Could not resolve the file 'placeholder-plugin.yaml' either relatively to the current working directory or to the configuration file\nAborted with a BuildError!",
+     "seconds": 0.7,
      "status": "fail",
      "version": "1.6.1"
     },
     "ng": {
-     "log": " exception occurred, stack trace:\nTraceback (most recent call last):\n  File \"/tmp/compat-mkdocs-placeholder-plugin-ng-vj5fdb46/venv/lib/python3.13/site-packages/mkdocs_placeholder_plugin/mkdocs/plugin.py\", line 19, in wrap\n    return function(*args, **kwargs)\n  File \"/tmp/compat-mkdocs-placeholder-plugin-ng-vj5fdb46/venv/lib/python3.13/site-packages/mkdocs_placeholder_plugin/mkdocs/plugin.py\", line 40, in on_config\n    self.configuration = initialize_plugin(config, self.config)\n                         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/compat-mkdocs-placeholder-plugin-ng-vj5fdb46/venv/lib/python3.13/site-packages/mkdocs_placeholder_plugin/mkdocs/utils.py\", line 21, in initialize_plugin\n    placeholder_config = find_and_parse_configuration_file(mkdocs_config, plugin_config)\n  File \"/tmp/compat-mkdocs-placeholder-plugin-ng-vj5fdb46/venv/lib/python3.13/site-packages/mkdocs_placeholder_plugin/mkdocs/utils.py\", line 58, in find_and_parse_configuration_file\n    raise PluginError(f\"Could not resolve the file '{plugin_config.placeholder_file}' either relatively to the current working directory or to the configuration file\")\nmkdocs.exceptions.PluginError: Could not resolve the file 'placeholder-plugin.yaml' either relatively to the current working directory or to the configuration file\nERROR   -  [placeholder] Could not resolve the file 'placeholder-plugin.yaml' either relatively to the current working directory or to the configuration file\nAborted with a BuildError!",
-     "seconds": 1.3,
+     "log": " exception occurred, stack trace:\nTraceback (most recent call last):\n  File \"/tmp/compat-mkdocs-placeholder-plugin-ng-0q4g349m/venv/lib/python3.13/site-packages/mkdocs_placeholder_plugin/mkdocs/plugin.py\", line 19, in wrap\n    return function(*args, **kwargs)\n  File \"/tmp/compat-mkdocs-placeholder-plugin-ng-0q4g349m/venv/lib/python3.13/site-packages/mkdocs_placeholder_plugin/mkdocs/plugin.py\", line 40, in on_config\n    self.configuration = initialize_plugin(config, self.config)\n                         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/compat-mkdocs-placeholder-plugin-ng-0q4g349m/venv/lib/python3.13/site-packages/mkdocs_placeholder_plugin/mkdocs/utils.py\", line 21, in initialize_plugin\n    placeholder_config = find_and_parse_configuration_file(mkdocs_config, plugin_config)\n  File \"/tmp/compat-mkdocs-placeholder-plugin-ng-0q4g349m/venv/lib/python3.13/site-packages/mkdocs_placeholder_plugin/mkdocs/utils.py\", line 58, in find_and_parse_configuration_file\n    raise PluginError(f\"Could not resolve the file '{plugin_config.placeholder_file}' either relatively to the current working directory or to the configuration file\")\nmkdocs.exceptions.PluginError: Could not resolve the file 'placeholder-plugin.yaml' either relatively to the current working directory or to the configuration file\nERROR   -  [placeholder] Could not resolve the file 'placeholder-plugin.yaml' either relatively to the current working directory or to the configuration file\nAborted with a BuildError!",
+     "seconds": 1.0,
      "status": "fail",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "log": "aceback (most recent call last):\n  File \"/tmp/compat-mkdocs-placeholder-plugin-properdocs-e7fwf9lk/venv/lib/python3.13/site-packages/mkdocs_placeholder_plugin/mkdocs/plugin.py\", line 19, in wrap\n    return function(*args, **kwargs)\n  File \"/tmp/compat-mkdocs-placeholder-plugin-properdocs-e7fwf9lk/venv/lib/python3.13/site-packages/mkdocs_placeholder_plugin/mkdocs/plugin.py\", line 40, in on_config\n    self.configuration = initialize_plugin(config, self.config)\n                         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/compat-mkdocs-placeholder-plugin-properdocs-e7fwf9lk/venv/lib/python3.13/site-packages/mkdocs_placeholder_plugin/mkdocs/utils.py\", line 21, in initialize_plugin\n    placeholder_config = find_and_parse_configuration_file(mkdocs_config, plugin_config)\n  File \"/tmp/compat-mkdocs-placeholder-plugin-properdocs-e7fwf9lk/venv/lib/python3.13/site-packages/mkdocs_placeholder_plugin/mkdocs/utils.py\", line 58, in find_and_parse_configuration_file\n    raise PluginError(f\"Could not resolve the file '{plugin_config.placeholder_file}' either relatively to the current working directory or to the configuration file\")\nproperdocs.exceptions.PluginError: Could not resolve the file 'placeholder-plugin.yaml' either relatively to the current working directory or to the configuration file\nERROR   -  [placeholder] Could not resolve the file 'placeholder-plugin.yaml' either relatively to the current working directory or to the configuration file\nAborted with a BuildError!",
-     "seconds": 1.1,
+     "log": "aceback (most recent call last):\n  File \"/tmp/compat-mkdocs-placeholder-plugin-properdocs-k5a_i315/venv/lib/python3.13/site-packages/mkdocs_placeholder_plugin/mkdocs/plugin.py\", line 19, in wrap\n    return function(*args, **kwargs)\n  File \"/tmp/compat-mkdocs-placeholder-plugin-properdocs-k5a_i315/venv/lib/python3.13/site-packages/mkdocs_placeholder_plugin/mkdocs/plugin.py\", line 40, in on_config\n    self.configuration = initialize_plugin(config, self.config)\n                         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/compat-mkdocs-placeholder-plugin-properdocs-k5a_i315/venv/lib/python3.13/site-packages/mkdocs_placeholder_plugin/mkdocs/utils.py\", line 21, in initialize_plugin\n    placeholder_config = find_and_parse_configuration_file(mkdocs_config, plugin_config)\n  File \"/tmp/compat-mkdocs-placeholder-plugin-properdocs-k5a_i315/venv/lib/python3.13/site-packages/mkdocs_placeholder_plugin/mkdocs/utils.py\", line 58, in find_and_parse_configuration_file\n    raise PluginError(f\"Could not resolve the file '{plugin_config.placeholder_file}' either relatively to the current working directory or to the configuration file\")\nproperdocs.exceptions.PluginError: Could not resolve the file 'placeholder-plugin.yaml' either relatively to the current working directory or to the configuration file\nERROR   -  [placeholder] Could not resolve the file 'placeholder-plugin.yaml' either relatively to the current working directory or to the configuration file\nAborted with a BuildError!",
+     "seconds": 0.9,
      "status": "fail",
      "version": "1.6.7"
     }
@@ -2299,20 +2299,20 @@
    "config": "plugins: plotly",
    "results": {
     "mkdocs": {
-     "log": "ERROR   -  [mkdocs_plotly_plugin]: You have not configured any custom fences, please see the setup instructions.\n/tmp/compat-mkdocs-plotly-plugin-mkdocs-ahhuov1d/venv/lib/python3.13/site-packages/mkdocs_plotly_plugin\nAborted with a BuildError!",
-     "seconds": 1.2,
+     "log": "ERROR   -  [mkdocs_plotly_plugin]: You have not configured any custom fences, please see the setup instructions.\n/tmp/compat-mkdocs-plotly-plugin-mkdocs-00sxjmdh/venv/lib/python3.13/site-packages/mkdocs_plotly_plugin\nAborted with a BuildError!",
+     "seconds": 0.7,
      "status": "fail",
      "version": "1.6.1"
     },
     "ng": {
-     "log": "ERROR   -  [mkdocs_plotly_plugin]: You have not configured any custom fences, please see the setup instructions.\n/tmp/compat-mkdocs-plotly-plugin-ng-zsz1uf3k/venv/lib/python3.13/site-packages/mkdocs_plotly_plugin\nAborted with a BuildError!",
-     "seconds": 1.1,
+     "log": "ERROR   -  [mkdocs_plotly_plugin]: You have not configured any custom fences, please see the setup instructions.\n/tmp/compat-mkdocs-plotly-plugin-ng-vxsc8gto/venv/lib/python3.13/site-packages/mkdocs_plotly_plugin\nAborted with a BuildError!",
+     "seconds": 0.7,
      "status": "fail",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "log": "WARNING -  Please select a theme explicitly in 'mkdocs.yml'. Defaulted to 'theme: mkdocs', but this may change in the future.\nERROR   -  [mkdocs_plotly_plugin]: You have not configured any custom fences, please see the setup instructions.\n/tmp/compat-mkdocs-plotly-plugin-properdocs-rom8w96j/venv/lib/python3.13/site-packages/mkdocs_plotly_plugin\nAborted with a BuildError!",
-     "seconds": 1.3,
+     "log": "WARNING -  Please select a theme explicitly in 'mkdocs.yml'. Defaulted to 'theme: mkdocs', but this may change in the future.\nERROR   -  [mkdocs_plotly_plugin]: You have not configured any custom fences, please see the setup instructions.\n/tmp/compat-mkdocs-plotly-plugin-properdocs-azn3v5bm/venv/lib/python3.13/site-packages/mkdocs_plotly_plugin\nAborted with a BuildError!",
+     "seconds": 0.6,
      "status": "fail",
      "version": "1.6.7"
     }
@@ -2323,17 +2323,17 @@
    "config": "plugins: print-site",
    "results": {
     "mkdocs": {
-     "seconds": 1.4,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.5,
+     "seconds": 0.9,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.5,
+     "seconds": 1.4,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2344,17 +2344,17 @@
    "config": "plugins: pub-blog",
    "results": {
     "mkdocs": {
-     "seconds": 1.1,
+     "seconds": 0.7,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.4,
+     "seconds": 0.7,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.1,
+     "seconds": 0.7,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2366,19 +2366,19 @@
    "results": {
     "mkdocs": {
      "log": "ERROR   -  Config value 'plugins': Plugin 'plantuml' option 'puml_url': Required configuration not provided.\nAborted with a configuration error!",
-     "seconds": 2.7,
+     "seconds": 1.8,
      "status": "fail",
      "version": "1.6.1"
     },
     "ng": {
      "log": "ERROR   -  Config value 'plugins': Plugin 'plantuml' option 'puml_url': Required configuration not provided.\nAborted with a configuration error!",
-     "seconds": 2.0,
+     "seconds": 1.7,
      "status": "fail",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
      "log": "WARNING -  Please select a theme explicitly in 'mkdocs.yml'. Defaulted to 'theme: mkdocs', but this may change in the future.\nERROR   -  Config value 'plugins': Plugin 'plantuml' option 'puml_url': Required configuration not provided.\nAborted with a configuration error!",
-     "seconds": 1.8,
+     "seconds": 2.1,
      "status": "fail",
      "version": "1.6.7"
     }
@@ -2389,17 +2389,17 @@
    "config": "plugins: mkdocs_pymdownx_material_extras",
    "results": {
     "mkdocs": {
-     "seconds": 0.8,
+     "seconds": 1.3,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.9,
+     "seconds": 1.1,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 2.1,
+     "seconds": 0.7,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2410,17 +2410,17 @@
    "config": "plugins: mkdocs_quiz",
    "results": {
     "mkdocs": {
-     "seconds": 0.7,
+     "seconds": 0.6,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.0,
+     "seconds": 0.6,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.1,
+     "seconds": 0.7,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2431,14 +2431,14 @@
    "config": "plugins: redirects",
    "results": {
     "mkdocs": {
-     "seconds": 1.2,
+     "seconds": 0.9,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.6,
+     "seconds": 1.2,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
      "seconds": 1.3,
@@ -2452,17 +2452,17 @@
    "config": "plugins: redoc-tag",
    "results": {
     "mkdocs": {
-     "seconds": 1.5,
+     "seconds": 1.4,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.7,
+     "seconds": 1.2,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 2.2,
+     "seconds": 1.6,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2473,17 +2473,17 @@
    "config": "plugins: render_swagger",
    "results": {
     "mkdocs": {
-     "seconds": 2.1,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.7,
+     "seconds": 1.1,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.7,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2494,17 +2494,17 @@
    "config": "plugins: roamlinks",
    "results": {
     "mkdocs": {
-     "seconds": 1.5,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
      "seconds": 1.2,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 0.8,
+     "seconds": 0.7,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2515,17 +2515,17 @@
    "config": "plugins: rss",
    "results": {
     "mkdocs": {
-     "seconds": 2.9,
+     "seconds": 2.4,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 2.1,
+     "seconds": 2.7,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 2.8,
+     "seconds": 1.8,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2536,14 +2536,14 @@
    "config": "plugins: same-dir",
    "results": {
     "mkdocs": {
-     "seconds": 1.3,
+     "seconds": 0.8,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.4,
+     "seconds": 1.0,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
      "seconds": 1.1,
@@ -2557,17 +2557,17 @@
    "config": "plugins: section-index",
    "results": {
     "mkdocs": {
-     "seconds": 1.1,
+     "seconds": 0.7,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.4,
+     "seconds": 0.6,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 0.8,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2578,17 +2578,17 @@
    "config": "theme: shadcn",
    "results": {
     "mkdocs": {
-     "seconds": 1.8,
+     "seconds": 1.3,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 2.2,
+     "seconds": 1.7,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 2.2,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2599,17 +2599,17 @@
    "config": "plugins: mkdocs-simple-hooks",
    "results": {
     "mkdocs": {
-     "seconds": 1.6,
+     "seconds": 0.8,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.4,
+     "seconds": 1.2,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.6,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2620,17 +2620,17 @@
    "config": "plugins: simple",
    "results": {
     "mkdocs": {
-     "seconds": 1.6,
+     "seconds": 1.3,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.5,
+     "seconds": 1.4,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.1,
+     "seconds": 1.3,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2641,14 +2641,14 @@
    "config": "plugins: site-urls",
    "results": {
     "mkdocs": {
-     "seconds": 1.2,
+     "seconds": 0.6,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.1,
+     "seconds": 0.7,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
      "seconds": 0.7,
@@ -2662,17 +2662,17 @@
    "config": "plugins: snippets",
    "results": {
     "mkdocs": {
-     "seconds": 1.0,
+     "seconds": 0.7,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.1,
+     "seconds": 1.2,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.6,
+     "seconds": 0.9,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2683,17 +2683,17 @@
    "config": "plugins: spellcheck",
    "results": {
     "mkdocs": {
-     "seconds": 1.2,
+     "seconds": 0.9,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.3,
+     "seconds": 1.0,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.0,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2704,17 +2704,17 @@
    "config": "plugins: i18n",
    "results": {
     "mkdocs": {
-     "seconds": 1.8,
+     "seconds": 1.2,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.9,
+     "seconds": 0.9,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.2,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2725,17 +2725,17 @@
    "config": "plugins: swagger-ui-tag",
    "results": {
     "mkdocs": {
-     "seconds": 1.2,
+     "seconds": 1.3,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 2.3,
+     "seconds": 1.6,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.7,
+     "seconds": 1.3,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2746,17 +2746,17 @@
    "config": "plugins: table-reader",
    "results": {
     "mkdocs": {
-     "seconds": 4.8,
+     "seconds": 3.7,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 4.9,
+     "seconds": 3.1,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 4.1,
+     "seconds": 2.7,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2767,17 +2767,17 @@
    "config": "plugins: task-collector",
    "results": {
     "mkdocs": {
-     "seconds": 1.5,
+     "seconds": 1.3,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.5,
+     "seconds": 1.0,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.1,
+     "seconds": 1.0,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2788,17 +2788,17 @@
    "config": "plugins: techdocs-core",
    "results": {
     "mkdocs": {
-     "seconds": 3.8,
+     "seconds": 1.9,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 3.5,
+     "seconds": 2.4,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 2.7,
+     "seconds": 2.0,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2809,17 +2809,17 @@
    "config": "theme: terminal",
    "results": {
     "mkdocs": {
-     "seconds": 1.7,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 0.8,
+     "seconds": 1.4,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.6,
+     "seconds": 0.9,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2831,19 +2831,19 @@
    "results": {
     "mkdocs": {
      "log": "    json.dump(mapping, f, indent=4)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/__init__.py\", line 181, in dump\n    for chunk in iterable:\n                 ^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/encoder.py\", line 435, in _iterencode\n    yield from _iterencode_dict(o, _current_indent_level)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/encoder.py\", line 409, in _iterencode_dict\n    yield from chunks\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/encoder.py\", line 409, in _iterencode_dict\n    yield from chunks\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/encoder.py\", line 378, in _iterencode_dict\n    raise TypeError(f'keys must be str, int, float, bool or None, '\n                    f'not {key.__class__.__name__}')\nTypeError: keys must be str, int, float, bool or None, not File",
-     "seconds": 5.6,
+     "seconds": 4.5,
      "status": "fail",
      "version": "1.6.1"
     },
     "ng": {
      "log": "    json.dump(mapping, f, indent=4)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/__init__.py\", line 181, in dump\n    for chunk in iterable:\n                 ^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/encoder.py\", line 435, in _iterencode\n    yield from _iterencode_dict(o, _current_indent_level)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/encoder.py\", line 409, in _iterencode_dict\n    yield from chunks\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/encoder.py\", line 409, in _iterencode_dict\n    yield from chunks\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/encoder.py\", line 378, in _iterencode_dict\n    raise TypeError(f'keys must be str, int, float, bool or None, '\n                    f'not {key.__class__.__name__}')\nTypeError: keys must be str, int, float, bool or None, not File",
-     "seconds": 5.6,
+     "seconds": 4.4,
      "status": "fail",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
      "log": "    json.dump(mapping, f, indent=4)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/__init__.py\", line 181, in dump\n    for chunk in iterable:\n                 ^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/encoder.py\", line 435, in _iterencode\n    yield from _iterencode_dict(o, _current_indent_level)\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/encoder.py\", line 409, in _iterencode_dict\n    yield from chunks\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/encoder.py\", line 409, in _iterencode_dict\n    yield from chunks\n  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/encoder.py\", line 378, in _iterencode_dict\n    raise TypeError(f'keys must be str, int, float, bool or None, '\n                    f'not {key.__class__.__name__}')\nTypeError: keys must be str, int, float, bool or None, not File",
-     "seconds": 5.9,
+     "seconds": 4.0,
      "status": "fail",
      "version": "1.6.7"
     }
@@ -2854,17 +2854,17 @@
    "config": "plugins: to-pdf",
    "results": {
     "mkdocs": {
-     "seconds": 8.3,
+     "seconds": 6.5,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 8.8,
+     "seconds": 6.4,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 8.2,
+     "seconds": 6.5,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2875,17 +2875,17 @@
    "config": "plugins: toggle-sidebar",
    "results": {
     "mkdocs": {
-     "seconds": 0.8,
+     "seconds": 0.7,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 0.9,
+     "seconds": 0.6,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 0.8,
+     "seconds": 0.6,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2896,17 +2896,17 @@
    "config": "markdown_extensions: mkdocs-typer",
    "results": {
     "mkdocs": {
-     "seconds": 1.4,
+     "seconds": 0.9,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.4,
+     "seconds": 0.7,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.8,
+     "seconds": 0.7,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2917,17 +2917,17 @@
    "config": "plugins: mkdocs-typer2",
    "results": {
     "mkdocs": {
-     "seconds": 2.4,
+     "seconds": 1.7,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 2.5,
+     "seconds": 1.4,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 2.5,
+     "seconds": 1.3,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2938,17 +2938,17 @@
    "config": "plugins: unused_files",
    "results": {
     "mkdocs": {
-     "seconds": 1.4,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.8,
+     "seconds": 1.2,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 2.0,
+     "seconds": 1.0,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2959,17 +2959,17 @@
    "config": "plugins: mkdocs-video",
    "results": {
     "mkdocs": {
-     "seconds": 1.3,
+     "seconds": 1.2,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.1,
+     "seconds": 1.0,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.4,
+     "seconds": 1.0,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -2980,17 +2980,17 @@
    "config": "theme: windmill",
    "results": {
     "mkdocs": {
-     "seconds": 1.3,
+     "seconds": 1.0,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.6,
+     "seconds": 1.3,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.0,
+     "seconds": 1.2,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -3001,17 +3001,17 @@
    "config": "plugins: with-pdf",
    "results": {
     "mkdocs": {
-     "seconds": 8.5,
+     "seconds": 8.0,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 8.3,
+     "seconds": 7.3,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 9.7,
+     "seconds": 7.4,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -3022,17 +3022,17 @@
    "config": "plugins: mkdocstrings",
    "results": {
     "mkdocs": {
-     "seconds": 2.6,
+     "seconds": 2.1,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 2.2,
+     "seconds": 1.7,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 2.4,
+     "seconds": 2.3,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -3048,12 +3048,12 @@
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 2.8,
+     "seconds": 1.5,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 2.2,
+     "seconds": 1.6,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -3069,12 +3069,12 @@
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.6,
+     "seconds": 1.3,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.8,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -3085,17 +3085,17 @@
    "config": "plugins: mknotebooks",
    "results": {
     "mkdocs": {
-     "seconds": 3.0,
+     "seconds": 2.3,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 3.8,
+     "seconds": 2.8,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 3.0,
+     "seconds": 2.5,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -3106,17 +3106,17 @@
    "config": "markdown_extensions: neoteroi.timeline, neoteroi.cards",
    "results": {
     "mkdocs": {
-     "seconds": 2.0,
+     "seconds": 1.5,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 2.1,
+     "seconds": 1.8,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 2.1,
+     "seconds": 1.5,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -3127,17 +3127,17 @@
    "config": "markdown_extensions: plantuml_markdown",
    "results": {
     "mkdocs": {
-     "seconds": 1.7,
+     "seconds": 1.3,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 2.2,
+     "seconds": 1.0,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 2.0,
+     "seconds": 1.0,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -3148,17 +3148,17 @@
    "config": "markdown_extensions: admonition, pymdownx.details, pymdownx.highlight, pymdownx.inlinehilite, pymdownx.superfences, pymdownx.tabbed, pymdownx.tasklist, pymdownx.snippets",
    "results": {
     "mkdocs": {
-     "seconds": 1.8,
+     "seconds": 1.5,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.2,
+     "seconds": 1.1,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.9,
+     "seconds": 1.4,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -3169,17 +3169,17 @@
    "config": "markdown_extensions: mdx_math",
    "results": {
     "mkdocs": {
-     "seconds": 1.6,
+     "seconds": 0.7,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.8,
+     "seconds": 1.3,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 0.9,
+     "seconds": 1.1,
      "status": "pass",
      "version": "1.6.7"
     }
@@ -3190,23 +3190,23 @@
    "config": "plugins: termynal",
    "results": {
     "mkdocs": {
-     "seconds": 1.3,
+     "seconds": 1.2,
      "status": "pass",
      "version": "1.6.1"
     },
     "ng": {
-     "seconds": 1.0,
+     "seconds": 1.3,
      "status": "pass",
-     "version": "1.12.0"
+     "version": "1.12.1"
     },
     "properdocs": {
-     "seconds": 1.8,
+     "seconds": 1.0,
      "status": "pass",
      "version": "1.6.7"
     }
    }
   }
  },
- "run": "https://github.com/mkdocs-ng/catalog/actions/runs/49853064990",
- "updated": "2026-12-16"
+ "run": "https://github.com/mkdocs-ng/catalog/actions/runs/51344243522",
+ "updated": "2026-12-23"
 }
