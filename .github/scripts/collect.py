@@ -79,10 +79,6 @@ COLUMNS = [
     # Added 2026-12 for projects that aren't on GitHub: their repository on
     # another forge (GitLab's stays in gitlab_url) and an avatar for the cards.
     "source_url", "avatar_url",
-    # Added 2026-12-22: "Organization" or "User", the GitHub account that owns the
-    # repository. The cards show an organization's avatar (usually the project's
-    # logo) and a letter tile for a person's.
-    "owner_type",
 ]
 
 # Licenses the ranking knows (best-of-generator's list); "warning" ones score one point less.
@@ -104,7 +100,6 @@ SEMVER = re.compile(
 
 REPO_FIELDS = """
     name nameWithOwner description url homepageUrl createdAt updatedAt pushedAt
-    owner { __typename }
     licenseInfo { spdxId }
     stargazerCount
     pullRequests { totalCount }
@@ -230,7 +225,6 @@ def github_rest(github_id: str, token: str, since: str) -> dict | None:
         "pushedAt": repo.get("pushed_at"), "licenseInfo": {"spdxId": (repo.get("license") or {}).get("spdx_id")},
         "stargazerCount": repo.get("stargazers_count"), "forks": {"totalCount": repo.get("forks_count")},
         "watchers": {"totalCount": repo.get("subscribers_count")},
-        "owner": {"__typename": (repo.get("owner") or {}).get("type")},
     }
     branch = repo.get("default_branch")
     if branch:
@@ -278,9 +272,6 @@ def apply_github(p: dict, info: dict, now: datetime) -> None:
         p["github_url"] = info["url"]
     if not p.get("homepage"):
         p["homepage"] = p.get("github_url")
-    owner_type = (info.get("owner") or {}).get("__typename")
-    if owner_type in ("Organization", "User"):
-        p["owner_type"] = owner_type
     renamed = info.get("nameWithOwner")
     if renamed and simplify(renamed) != simplify(p["github_id"]):
         p["updated_github_id"] = renamed
