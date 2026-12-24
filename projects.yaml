@@ -1486,7 +1486,7 @@ projects:
   mkdocs_plugin: awesome-pages
   github_id: lukasgeiter/mkdocs-awesome-nav
   pypi_id: mkdocs-awesome-pages-plugin
-  labels: [plugin]
+  labels: [plugin, ng-tested]
   category: nav-pages
 - name: mkdocs-nav-enhancements
   mkdocs_plugin: mkdocs-nav-enhancements
@@ -3208,3 +3208,237 @@ projects:
   pypi_id: material-plausible-plugin
   labels: [plugin]
   category: integrations
+- name: ontoink
+  mkdocs_plugin: ontoink
+  github_id: ISE-FIZKarlsruhe/ontoink
+  pypi_id: ontoink
+  labels: [plugin]
+  category: quality
+- name: sg-text-forge
+  mkdocs_plugin: text-forge
+  github_id: shared-goals/text-forge
+  pypi_id: sg-text-forge
+  labels: [plugin]
+  category: site-conversion
+- name: tts-ci-cd
+  mkdocs_plugin: [tts-github-links, tts-version-selector]
+  github_id: NASA-JPL-Teamtools-Studio/tts_ci_cd
+  pypi_id: tts-ci-cd
+  labels: [plugin]
+- name: mkdocs-cdoc
+  mkdocs_plugin: cdoc
+  github_id: pawelsikora/mkdocs-cdoc
+  pypi_id: mkdocs-cdoc
+  labels: [plugin]
+  category: integrations
+- name: datamaestro
+  mkdocs_plugin: datamaestro
+  description: Add your description here
+  pypi_id: datamaestro
+  labels: [plugin]
+- name: zensical-gradient-theme
+  mkdocs_theme: gradient
+  github_id: maxludden/zensical-gradient-theme
+  pypi_id: zensical-gradient-theme
+  labels: [theme]
+  category: theming
+- name: asyncapi-viewer
+  mkdocs_plugin: [asyncapi-tag, asyncapi-viewer]
+  github_id: Weesho-Lapara/asyncapi-viewer
+  pypi_id: asyncapi-viewer
+  labels: [plugin]
+  category: api-docs
+- name: chloroplast
+  mkdocs_theme: chloroplast
+  github_id: YAN-Daohui/chloroplast
+  pypi_id: chloroplast
+  labels: [theme]
+  category: theming
+- name: provide-foundry
+  mkdocs_plugin: [crossrepo-links, markdown-export]
+  description: Shared documentation infrastructure for provide.io ecosystem
+  github_id: provide-io/provide-foundry
+  pypi_id: provide-foundry
+  labels: [plugin]
+- name: mkdocs-shadcn-lwq
+  mkdocs_theme: shadcn-lwq
+  mkdocs_plugin: [shadcn-lwq/autonumber, shadcn-lwq/excalidraw, shadcn-lwq/search]
+  description: Documentation that also shines
+  pypi_id: mkdocs-shadcn-lwq
+  shadowed: [mkdocs_plugin]
+  labels: [theme, plugin]
+  category: theming
+- name: superfences-ps1
+  mkdocs_plugin: superfences-ps1
+  github_id: dusktreader/superfences-ps1
+  pypi_id: superfences-ps1
+  labels: [plugin]
+  category: markdown
+- name: reserve-it
+  mkdocs_plugin: reserve-it
+  github_id: joshhubert-dsp/reserve-it
+  pypi_id: reserve-it
+  labels: [plugin]
+  category: site-management
+- name: mkrdf
+  mkdocs_plugin: mkrdf
+  github_id: AKSW/mkrdf
+  pypi_id: mkrdf
+  labels: [plugin]
+- name: mkquartodocs
+  mkdocs_plugin: mkquartodocs
+  pypi_id: mkquartodocs
+  labels: [plugin]
+- name: mkdocs-izsam-search
+  mkdocs_plugin: izsam-search
+  description: MkDocs plugin to extend search functions
+  pypi_id: mkdocs-izsam-search
+  labels: [plugin]
+  category: search-toc
+- name: hippogriffe
+  mkdocs_plugin: hippogriffe
+  github_id: patrick-kidger/hippogriffe
+  pypi_id: hippogriffe
+  labels: [plugin]
+  category: api-docs
+- name: Numkdoc
+  mkdocs_plugin: numkdoc
+  github_id: fel-thomas/numkdoc
+  pypi_id: Numkdoc
+  labels: [plugin]
+  category: api-docs
+- name: mkdocs-inline-svg-plugin
+  mkdocs_plugin: inline-svg
+  description: MkDocs plugin for inlining svg-href img tags
+  github_id: oniboni/mkdocs-inline-svg-plugin
+  pypi_id: mkdocs-inline-svg-plugin
+  shadowed: [mkdocs_plugin]
+  labels: [plugin]
+  category: media
+- name: mkdocs-swagger-ui
+  mkdocs_plugin: swagger-ui
+  description: An MkDocs plugin to generate a markdown file containing an API reference built using Swagger UI from a base OAS3 specification.
+  github_id: byrnereese/mkdocs-swagger-ui
+  pypi_id: mkdocs-swagger-ui
+  labels: [plugin]
+  category: api-docs
+- name: mkdocs-material-igwn
+  mkdocs_theme: material_igwn
+  description: IGWN extensions to Material for MkDocs
+  homepage: https://git.ligo.org/computing/igwn-material
+  pypi_id: mkdocs-material-igwn
+  labels: [theme]
+  category: theming
+- name: mkdocs-techdocs-diamond
+  mkdocs_plugin: techdocs-diamond
+  github_id: DiamondLightSource/mkdocs-techdocs-diamond
+  pypi_id: mkdocs-techdocs-diamond
+  labels: [plugin]
+  category: integrations
+- name: mkdocs-pdf
+  mkdocs_plugin: mkdocs-pdf
+  github_id: ThomasTNO/mkdocs-pdf
+  pypi_id: mkdocs-pdf
+  labels: [plugin]
+  category: site-conversion
+- name: mkdocs-plantuml-local
+  mkdocs_plugin: plantuml-local
+  github_id: acodeninja/mkdocs-plantuml-local
+  pypi_id: mkdocs-plantuml-local
+  labels: [plugin]
+  category: charts
+- name: mkdocs-pages-j2-plugin
+  mkdocs_plugin: pages-j2
+  description: An MkDocs plugin to generate '.pages' from 'pages.j2'
+  github_id: supcik/mkdocs-pages-j2-plugin
+  pypi_id: mkdocs-pages-j2-plugin
+  labels: [plugin]
+  category: nav-pages
+- name: mkdocs-inline-select-svg-plugin
+  mkdocs_plugin: inline-select-svg
+  github_id: temperlang/svg-inline-mkdocs-plugin
+  pypi_id: mkdocs-inline-select-svg-plugin
+  labels: [plugin]
+  category: media
+- name: mkdocs-homepage-copier
+  mkdocs_plugin: mkdocs-homepage-copier
+  github_id: kli4d-o/MkDocs-homepage-copier
+  pypi_id: mkdocs-homepage-copier
+  labels: [plugin]
+  category: snippets-include
+- name: mkdocs-rebalance-theme
+  mkdocs_theme: rebalance
+  github_id: kubilus1/mkdocs-rebalance-theme
+  pypi_id: mkdocs-rebalance-theme
+  labels: [theme]
+  category: theming
+- name: mkdocs-latest-git-tag-plugin
+  mkdocs_plugin: latest-git-tag
+  github_id: seapagan/mkdocs-latest-git-tag-plugin
+  pypi_id: mkdocs-latest-git-tag-plugin
+  labels: [plugin]
+  category: git-info
+- name: mkdocs-i18n
+  mkdocs_plugin: i18n
+  description: MkDocs i18n plugin
+  gitlab_id: mkdocs-i18n/mkdocs-i18n
+  pypi_id: mkdocs-i18n
+  shadowed: [mkdocs_plugin]
+  labels: [plugin]
+  category: i18n-l10n
+- name: mkdocs-ringcentral
+  mkdocs_theme: ringcentral
+  github_id: byrnereese/mkdocs-ringcentral
+  pypi_id: mkdocs-ringcentral
+  labels: [theme]
+  category: theming
+- name: mkdocs-drawio-file
+  mkdocs_plugin: drawio_file
+  github_id: onixpro/mkdocs-drawio-file
+  pypi_id: mkdocs-drawio-file
+  labels: [plugin]
+  category: charts
+- name: mkdocs-ezlinked-plugin
+  mkdocs_plugin: ezlinks
+  github_id: Mara-Li/mkdocs-obsidian-links
+  pypi_id: mkdocs-ezlinked-plugin
+  shadowed: [mkdocs_plugin]
+  labels: [plugin]
+- name: mkdocs-timetoread-plugin
+  mkdocs_plugin: timetoread
+  github_id: ntt4/mkdocs-timetoread-plugin
+  pypi_id: mkdocs-timetoread-plugin
+  labels: [plugin]
+- name: mkdocs-glossary-plugin
+  mkdocs_plugin: mkdocs-glossary-plugin
+  description: This plugin automatically turns specific words into links to specific pages.
+  github_id: AngryMane/mkdocs-glossary-plugin
+  pypi_id: mkdocs-glossary-plugin
+  labels: [plugin]
+  category: links-refs
+- name: mkdocs-asyncapi-plugin
+  mkdocs_plugin: render_asyncapi
+  github_id: YushiOMOTE/mkdocs-asyncapi-plugin
+  pypi_id: mkdocs-asyncapi-plugin
+  labels: [plugin]
+  category: api-docs
+- name: mkdocs-bootstrap4
+  mkdocs_theme: bootstrap4
+  github_id: byrnereese/mkdocs-bootstrap4
+  pypi_id: mkdocs-bootstrap4
+  shadowed: [mkdocs_theme]
+  labels: [theme]
+  category: theming
+- name: mkdocs-plugin-progress
+  mkdocs_plugin: progress
+  github_id: RDIL/mkdocs-plugin-progress
+  pypi_id: mkdocs-plugin-progress
+  shadowed: [mkdocs_plugin]
+  labels: [plugin]
+  category: site-management
+- name: mkdocs-rtd-dropdown
+  mkdocs_theme: rtd-dropdown
+  github_id: cjsheets/mkdocs-rtd-dropdown
+  pypi_id: mkdocs-rtd-dropdown
+  labels: [theme]
+  category: theming

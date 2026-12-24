@@ -14,11 +14,11 @@
 
 <p align="center">
   <strong>Find the right MkDocs plugin.</strong><br>
-  481 plugins, themes and Markdown extensions, ranked by real use and built every week on MkDocs 1.6.1, MkDocs NG, ProperDocs and Zensical.
+  541 plugins, themes and Markdown extensions, ranked by real use and built every week on MkDocs 1.6.1, MkDocs NG, ProperDocs and Zensical.
 </p>
 
 <p align="center">
-  <a href="https://catalog.mkdocs-ng.org/"><img src="https://img.shields.io/badge/projects-481-0061FE.svg" alt="481 projects"></a>
+  <a href="https://catalog.mkdocs-ng.org/"><img src="https://img.shields.io/badge/projects-541-0061FE.svg" alt="541 projects"></a>
   <a href="https://github.com/mkdocs-ng/catalog/releases"><img src="https://img.shields.io/github/release-date/mkdocs-ng/catalog?color=011C46&label=updated" alt="Last updated"></a>
 </p>
 
@@ -37,213 +37,213 @@
 
 ## Top projects by category
 
-The top 5 of each category, from data of 2026-12-11. The website has all 481, with search, filters, download trends and a page for every project.
+The top 5 of each category, from data of 2026-12-24. The website has all 541, with search, filters, download trends and a page for every project.
 
-**Downloads**: PyPI, last month. **Used by**: public GitHub repositories that turn it on in their mkdocs.yml (of 100,885 scanned). **Works on**: MkDocs 1.6.1, MkDocs NG, ProperDocs, Zensical, in that order.
+**Downloads**: PyPI, last month. **Used by**: public GitHub repositories that turn it on in their mkdocs.yml (of 101,050 scanned). **Works on**: MkDocs 1.6.1, MkDocs NG, ProperDocs, Zensical, in that order.
 
-[Markdown extensions](#markdown-extensions) 50 · [Theming](#theming) 47 · [API & reference docs](#api--reference-docs) 37 · [Navigation & page building](#navigation--page-building) 37 · [Diagrams & charts](#diagrams--charts) 35 · [Links & references](#links--references) 34 · [Build tooling](#build-tooling) 26 · [Images & media](#images--media) 24 · [Site conversion](#site-conversion) 21 · [AI & LLMs](#ai--llms) 20 · [HTML processing & CSS styling](#html-processing--css-styling) 19 · [Snippets & includes](#snippets--includes) 18 · [Variables & templating](#variables--templating) 17 · [Notebooks & runnable code](#notebooks--runnable-code) 16 · [Git repos & info](#git-repos--info) 16 · [Integrations with other tools](#integrations-with-other-tools) 14 · [Versioning & multi-repo](#versioning--multi-repo) 11 · [Quality checks](#quality-checks) 9 · [Blogging](#blogging) 8 · [SEO & social sharing](#seo--social-sharing) 8 · [Search & tables of content](#search--tables-of-content) 8 · [Internationalization & localization](#internationalization--localization) 6
-
-### Markdown extensions
-
-| # | Project | Downloads | Used&nbsp;by | Works&nbsp;on |
-| ---: | --- | ---: | ---: | --- |
-| 1 | <img src="https://avatars.githubusercontent.com/facelessuser?s=40" width="20" height="20" alt="" align="top"> **[PyMdown Extensions](https://catalog.mkdocs-ng.org/plugins/pymdown-extensions/)**<br><sub>facelessuser · Extensions for Python Markdown.</sub> | 25.9M | 68k | ●●●○&nbsp;3/4 |
-| 2 | <img src="https://avatars.githubusercontent.com/mitya57?s=40" width="20" height="20" alt="" align="top"> **[Math extension](https://catalog.mkdocs-ng.org/plugins/python-markdown-math/)**<br><sub>mitya57 · Math extension for Python-Markdown.</sub> | 536k | 959 | ●●●○&nbsp;3/4 |
-| 3 | <img src="https://avatars.githubusercontent.com/PGijsbers?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-github-admonitions-plugin](https://catalog.mkdocs-ng.org/plugins/mkdocs-github-admonitions-plugin/)**<br><sub>PGijsbers · Plugin to convert GitHub-style admonitions to `mkdocs-material`-style…</sub> | 768k | 139 | ●●●●&nbsp;4/4 |
-| 4 | <img src="https://avatars.githubusercontent.com/sondregronas?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-callouts](https://catalog.mkdocs-ng.org/plugins/mkdocs-callouts/)**<br><sub>sondregronas · A simple MkDocs plugin that converts Obsidian callout blocks to mkdocs…</sub> | 60k | 418 | ●●●●&nbsp;4/4 |
-| 5 | <img src="https://avatars.githubusercontent.com/oprypin?s=40" width="20" height="20" alt="" align="top"> **[markdown-callouts](https://catalog.mkdocs-ng.org/plugins/markdown-callouts/)**<br><sub>oprypin · Markdown extension: a classier syntax for admonitions.</sub> | 145k | 578 | ●●●○&nbsp;3/4 |
-
-[All 50 in Markdown extensions →](https://catalog.mkdocs-ng.org/categories/markdown/)
+[Theming](#theming) 57 · [Markdown extensions](#markdown-extensions) 53 · [API & reference docs](#api--reference-docs) 43 · [Navigation & page building](#navigation--page-building) 40 · [Diagrams & charts](#diagrams--charts) 38 · [Links & references](#links--references) 35 · [Images & media](#images--media) 32 · [Build tooling](#build-tooling) 28 · [Site conversion](#site-conversion) 25 · [AI & LLMs](#ai--llms) 20 · [Snippets & includes](#snippets--includes) 20 · [HTML processing & CSS styling](#html-processing--css-styling) 19 · [Git repos & info](#git-repos--info) 18 · [Integrations with other tools](#integrations-with-other-tools) 18 · [Notebooks & runnable code](#notebooks--runnable-code) 17 · [Variables & templating](#variables--templating) 17 · [Versioning & multi-repo](#versioning--multi-repo) 11 · [Quality checks](#quality-checks) 10 · [Blogging](#blogging) 9 · [Search & tables of content](#search--tables-of-content) 9 · [SEO & social sharing](#seo--social-sharing) 8 · [Internationalization & localization](#internationalization--localization) 7 · [Others](#others) 7
 
 ### Theming
 
 | # | Project | Downloads | Used&nbsp;by | Works&nbsp;on |
 | ---: | --- | ---: | ---: | --- |
-| 1 | <img src="https://avatars.githubusercontent.com/squidfunk?s=40" width="20" height="20" alt="" align="top"> **[Material for MkDocs](https://catalog.mkdocs-ng.org/plugins/mkdocs-material/)**<br><sub>squidfunk · Documentation that simply works.</sub> | 16.1M | 79k | ●●●●&nbsp;4/4 |
-| 2 | <img src="https://avatars.githubusercontent.com/asiffer?s=40" width="20" height="20" alt="" align="top"> **[Shadcn](https://catalog.mkdocs-ng.org/plugins/mkdocs-shadcn/)**<br><sub>asiffer · Documentation that also shines.</sub> | 85k | 172 | ●●●○&nbsp;3/4 |
-| 3 | <img src="https://avatars.githubusercontent.com/chrissimpkins?s=40" width="20" height="20" alt="" align="top"> **[Cinder](https://catalog.mkdocs-ng.org/plugins/mkdocs-cinder/)**<br><sub>chrissimpkins · A clean, responsive MkDocs theme.</sub> | 5.9k | 152 | ●●●○&nbsp;3/4 |
-| 4 | <img src="https://avatars.githubusercontent.com/jaywhj?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-materialx](https://catalog.mkdocs-ng.org/plugins/mkdocs-materialx/)**<br><sub>jaywhj · MaterialX, the next generation of mkdocs-material.</sub> | 20k | 71 | ●●●○&nbsp;3/4 |
-| 5 | <img src="https://avatars.githubusercontent.com/mkdocs?s=40" width="20" height="20" alt="" align="top"> **[Bootswatch](https://catalog.mkdocs-ng.org/plugins/mkdocs-bootswatch/)**<br><sub>mkdocs · MkDocs Bootswatch Themes.</sub> | 20k | 443 | ●●●○&nbsp;3/4 |
+| 1 | <img src="https://avatars.githubusercontent.com/squidfunk?s=40" width="20" height="20" alt="" align="top"> **[Material for MkDocs](https://catalog.mkdocs-ng.org/plugins/mkdocs-material/)**<br><sub>squidfunk · Documentation that simply works.</sub> | 15.7M | 79k | ●●●●&nbsp;4/4 |
+| 2 | <img src="https://avatars.githubusercontent.com/asiffer?s=40" width="20" height="20" alt="" align="top"> **[Shadcn](https://catalog.mkdocs-ng.org/plugins/mkdocs-shadcn/)**<br><sub>asiffer · Documentation that also shines.</sub> | 83k | 171 | ●●●○&nbsp;3/4 |
+| 3 | <img src="https://avatars.githubusercontent.com/chrissimpkins?s=40" width="20" height="20" alt="" align="top"> **[Cinder](https://catalog.mkdocs-ng.org/plugins/mkdocs-cinder/)**<br><sub>chrissimpkins · A clean, responsive MkDocs theme.</sub> | 6.5k | 153 | ●●●○&nbsp;3/4 |
+| 4 | <img src="https://avatars.githubusercontent.com/jaywhj?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-materialx](https://catalog.mkdocs-ng.org/plugins/mkdocs-materialx/)**<br><sub>jaywhj · MaterialX, the next generation of mkdocs-material.</sub> | 21k | 65 | ●●●○&nbsp;3/4 |
+| 5 | <img src="https://avatars.githubusercontent.com/FernandoCelmer?s=40" width="20" height="20" alt="" align="top"> **[Simple Blog](https://catalog.mkdocs-ng.org/plugins/mkdocs-simple-blog/)**<br><sub>FernandoCelmer · Blog Template for MkDocs.</sub> | 1.4k | 44 | <sub>Not tested</sub> |
 
-[All 47 in Theming →](https://catalog.mkdocs-ng.org/categories/theming/)
+[All 57 in Theming →](https://catalog.mkdocs-ng.org/categories/theming/)
+
+### Markdown extensions
+
+| # | Project | Downloads | Used&nbsp;by | Works&nbsp;on |
+| ---: | --- | ---: | ---: | --- |
+| 1 | <img src="https://avatars.githubusercontent.com/facelessuser?s=40" width="20" height="20" alt="" align="top"> **[PyMdown Extensions](https://catalog.mkdocs-ng.org/plugins/pymdown-extensions/)**<br><sub>facelessuser · Extensions for Python Markdown.</sub> | 26.2M | 68k | ●●●○&nbsp;3/4 |
+| 2 | <img src="https://avatars.githubusercontent.com/mitya57?s=40" width="20" height="20" alt="" align="top"> **[Math extension](https://catalog.mkdocs-ng.org/plugins/python-markdown-math/)**<br><sub>mitya57 · Math extension for Python-Markdown.</sub> | 581k | 952 | ●●●○&nbsp;3/4 |
+| 3 | <img src="https://avatars.githubusercontent.com/PGijsbers?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-github-admonitions-plugin](https://catalog.mkdocs-ng.org/plugins/mkdocs-github-admonitions-plugin/)**<br><sub>PGijsbers · Plugin to convert GitHub-style admonitions to `mkdocs-material`-style…</sub> | 801k | 136 | ●●●●&nbsp;4/4 |
+| 4 | <img src="https://avatars.githubusercontent.com/sondregronas?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-callouts](https://catalog.mkdocs-ng.org/plugins/mkdocs-callouts/)**<br><sub>sondregronas · A simple MkDocs plugin that converts Obsidian callout blocks to MkDocs…</sub> | 63k | 421 | ●●●●&nbsp;4/4 |
+| 5 | <img src="https://avatars.githubusercontent.com/oprypin?s=40" width="20" height="20" alt="" align="top"> **[markdown-callouts](https://catalog.mkdocs-ng.org/plugins/markdown-callouts/)**<br><sub>oprypin · Markdown extension: a classier syntax for admonitions.</sub> | 150k | 600 | ●●●○&nbsp;3/4 |
+
+[All 53 in Markdown extensions →](https://catalog.mkdocs-ng.org/categories/markdown/)
 
 ### API & reference docs
 
 | # | Project | Downloads | Used&nbsp;by | Works&nbsp;on |
 | ---: | --- | ---: | ---: | --- |
-| 1 | <img src="https://avatars.githubusercontent.com/mkdocstrings?s=40" width="20" height="20" alt="" align="top"> **[mkdocstrings](https://catalog.mkdocs-ng.org/plugins/mkdocstrings/)**<br><sub>mkdocstrings · Automatic documentation from sources, for MkDocs.</sub> | 7.2M | 22k | ●●●●&nbsp;4/4 |
-| 2 | <img src="https://avatars.githubusercontent.com/mkdocstrings?s=40" width="20" height="20" alt="" align="top"> **[mkdocstrings-python](https://catalog.mkdocs-ng.org/plugins/mkdocstrings-python/)**<br><sub>mkdocstrings · A Python handler for mkdocstrings.</sub> | 7.1M |  | ●●●●&nbsp;4/4 |
-| 3 | <img src="https://avatars.githubusercontent.com/mkdocs?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-click](https://catalog.mkdocs-ng.org/plugins/mkdocs-click/)**<br><sub>mkdocs · An MkDocs extension to generate documentation for Click command line…</sub> | 280k | 643 | ●●●○&nbsp;3/4 |
+| 1 | <img src="https://avatars.githubusercontent.com/mkdocstrings?s=40" width="20" height="20" alt="" align="top"> **[mkdocstrings](https://catalog.mkdocs-ng.org/plugins/mkdocstrings/)**<br><sub>mkdocstrings · Automatic documentation from sources, for MkDocs.</sub> | 7M | 22k | ●●●●&nbsp;4/4 |
+| 2 | <img src="https://avatars.githubusercontent.com/mkdocstrings?s=40" width="20" height="20" alt="" align="top"> **[mkdocstrings-python](https://catalog.mkdocs-ng.org/plugins/mkdocstrings-python/)**<br><sub>mkdocstrings · A Python handler for mkdocstrings.</sub> | 7M |  | ●●●●&nbsp;4/4 |
+| 3 | <img src="https://avatars.githubusercontent.com/mkdocs?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-click](https://catalog.mkdocs-ng.org/plugins/mkdocs-click/)**<br><sub>mkdocs · An MkDocs extension to generate documentation for Click command line…</sub> | 324k | 635 | ●●●○&nbsp;3/4 |
 | 4 | <img src="https://avatars.githubusercontent.com/JakubAndrysek?s=40" width="20" height="20" alt="" align="top"> **[mkdoxy](https://catalog.mkdocs-ng.org/plugins/mkdoxy/)**<br><sub>JakubAndrysek · Automatically generates API documentation for your project based on…</sub> | 43k | 171 | ●●●○&nbsp;3/4 |
-| 5 | <img src="https://avatars.githubusercontent.com/blueswen?s=40" width="20" height="20" alt="" align="top"> **[MkDocs Swagger UI Tag](https://catalog.mkdocs-ng.org/plugins/mkdocs-swagger-ui-tag/)**<br><sub>blueswen · A MkDocs plugin supports adding Swagger UI to the page.</sub> | 460k | 340 | ●●●○&nbsp;3/4 |
+| 5 | <img src="https://avatars.githubusercontent.com/blueswen?s=40" width="20" height="20" alt="" align="top"> **[MkDocs Swagger UI Tag](https://catalog.mkdocs-ng.org/plugins/mkdocs-swagger-ui-tag/)**<br><sub>blueswen · MkDocs plugin that embeds Swagger UI in a page.</sub> | 456k | 342 | ●●●○&nbsp;3/4 |
 
-[All 37 in API & reference docs →](https://catalog.mkdocs-ng.org/categories/api-docs/)
+[All 43 in API & reference docs →](https://catalog.mkdocs-ng.org/categories/api-docs/)
 
 ### Navigation & page building
 
 | # | Project | Downloads | Used&nbsp;by | Works&nbsp;on |
 | ---: | --- | ---: | ---: | --- |
-| 1 | <img src="https://avatars.githubusercontent.com/oprypin?s=40" width="20" height="20" alt="" align="top"> **[literate-nav](https://catalog.mkdocs-ng.org/plugins/mkdocs-literate-nav/)**<br><sub>oprypin · MkDocs plugin to specify the navigation in Markdown instead of YAML.</sub> | 1M | 2,166 | ●●●●&nbsp;4/4 |
-| 2 | <img src="https://avatars.githubusercontent.com/lukasgeiter?s=40" width="20" height="20" alt="" align="top"> **[awesome-nav](https://catalog.mkdocs-ng.org/plugins/mkdocs-awesome-nav/)**<br><sub>lukasgeiter · A plugin for customizing the navigation structure of your MkDocs site.</sub> | 363k | 874 | ●●●●&nbsp;4/4 |
-| 3 | <img src="https://avatars.githubusercontent.com/mkdocs-publisher?s=40" width="20" height="20" alt="" align="top"> **[Publisher for MkDocs - meta](https://catalog.mkdocs-ng.org/plugins/mkdocs-publisher_2/)**<br><sub>mkdocs-publisher · Automatic navigation based on files metadata with URL name and…</sub> | 11k | 27 | ●●●○&nbsp;3/4 |
-| 4 | <img src="https://avatars.githubusercontent.com/oprypin?s=40" width="20" height="20" alt="" align="top"> **[section-index](https://catalog.mkdocs-ng.org/plugins/mkdocs-section-index/)**<br><sub>oprypin · MkDocs plugin to allow clickable sections that lead to an index page.</sub> | 657k | 1,614 | ●●●●&nbsp;4/4 |
-| 5 | <img src="https://avatars.githubusercontent.com/daxcore?s=40" width="20" height="20" alt="" align="top"> **[Interactive Graph](https://catalog.mkdocs-ng.org/plugins/mkdocs-obsidian-interactive-graph-plugin/)**<br><sub>daxcore · interactive graph for Material for MkDocs like Obsidian, refer demo:.</sub> | 2.7k | 28 | <sub>Not tested</sub> |
+| 1 | <img src="https://avatars.githubusercontent.com/oprypin?s=40" width="20" height="20" alt="" align="top"> **[literate-nav](https://catalog.mkdocs-ng.org/plugins/mkdocs-literate-nav/)**<br><sub>oprypin · MkDocs plugin to specify the navigation in Markdown instead of YAML.</sub> | 1M | 2,214 | ●●●●&nbsp;4/4 |
+| 2 | <img src="https://avatars.githubusercontent.com/lukasgeiter?s=40" width="20" height="20" alt="" align="top"> **[awesome-pages](https://catalog.mkdocs-ng.org/plugins/mkdocs-awesome-pages-plugin/)**<br><sub>lukasgeiter · A plugin for customizing the navigation structure of your MkDocs site.</sub> | 807k |  | ○●○○&nbsp;1/4 |
+| 3 | <img src="https://avatars.githubusercontent.com/lukasgeiter?s=40" width="20" height="20" alt="" align="top"> **[awesome-nav](https://catalog.mkdocs-ng.org/plugins/mkdocs-awesome-nav/)**<br><sub>lukasgeiter · A plugin for customizing the navigation structure of your MkDocs site.</sub> | 389k | 866 | ●●●●&nbsp;4/4 |
+| 4 | <img src="https://avatars.githubusercontent.com/daxcore?s=40" width="20" height="20" alt="" align="top"> **[Interactive Graph](https://catalog.mkdocs-ng.org/plugins/mkdocs-obsidian-interactive-graph-plugin/)**<br><sub>daxcore · Interactive graph for Material for MkDocs like Obsidian, refer demo:.</sub> | 3.2k | 28 | <sub>Not tested</sub> |
+| 5 | <img src="https://avatars.githubusercontent.com/mkdocs-publisher?s=40" width="20" height="20" alt="" align="top"> **[Publisher for MkDocs - meta](https://catalog.mkdocs-ng.org/plugins/mkdocs-publisher_2/)**<br><sub>mkdocs-publisher · Automatic navigation based on files metadata with URL name and…</sub> | 13k | 24 | ●●●○&nbsp;3/4 |
 
-[All 37 in Navigation & page building →](https://catalog.mkdocs-ng.org/categories/nav-pages/)
+[All 40 in Navigation & page building →](https://catalog.mkdocs-ng.org/categories/nav-pages/)
 
 ### Diagrams & charts
 
 | # | Project | Downloads | Used&nbsp;by | Works&nbsp;on |
 | ---: | --- | ---: | ---: | --- |
-| 1 | <img src="https://avatars.githubusercontent.com/mikitex70?s=40" width="20" height="20" alt="" align="top"> **[plantuml-markdown](https://catalog.mkdocs-ng.org/plugins/plantuml-markdown/)**<br><sub>mikitex70 · PlantUML plugin for Python-Markdown.</sub> | 1.1M | 718 | ●●●○&nbsp;3/4 |
-| 2 | <img src="https://avatars.githubusercontent.com/fralau?s=40" width="20" height="20" alt="" align="top"> **[mermaid2](https://catalog.mkdocs-ng.org/plugins/mkdocs-mermaid2-plugin/)**<br><sub>fralau · A Mermaid graphs plugin for mkdocs.</sub> | 844k | 2,256 | ●●●○&nbsp;3/4 |
-| 3 | <img src="https://avatars.githubusercontent.com/AVATEAM-IT-SYSTEMHAUS?s=40" width="20" height="20" alt="" align="top"> **[kroki](https://catalog.mkdocs-ng.org/plugins/mkdocs-kroki-plugin/)**<br><sub>AVATEAM-IT-SYSTEMHAUS · MkDocs plugin for Kroki-Diagrams.</sub> | 109k | 121 | ●●●○&nbsp;3/4 |
-| 4 | <img src="https://avatars.githubusercontent.com/christo-ph?s=40" width="20" height="20" alt="" align="top"> **[build-plantuml](https://catalog.mkdocs-ng.org/plugins/mkdocs-build-plantuml-plugin/)**<br><sub>christo-ph · MkDocs plugin to help generate your plantuml images locally or…</sub> | 45k | 76 | ●●●○&nbsp;3/4 |
-| 5 | <img src="https://avatars.githubusercontent.com/MikhailKravets?s=40" width="20" height="20" alt="" align="top"> **[mkdocs_puml](https://catalog.mkdocs-ng.org/plugins/mkdocs-puml/)**<br><sub>MikhailKravets · Inline PlantUML diagrams in your MkDocs documentation.</sub> | 33k | 126 | <sub>Not tested</sub> |
+| 1 | <img src="https://avatars.githubusercontent.com/mikitex70?s=40" width="20" height="20" alt="" align="top"> **[plantuml-markdown](https://catalog.mkdocs-ng.org/plugins/plantuml-markdown/)**<br><sub>mikitex70 · PlantUML plugin for Python-Markdown.</sub> | 1.2M | 727 | ●●●○&nbsp;3/4 |
+| 2 | <img src="https://avatars.githubusercontent.com/fralau?s=40" width="20" height="20" alt="" align="top"> **[mermaid2](https://catalog.mkdocs-ng.org/plugins/mkdocs-mermaid2-plugin/)**<br><sub>fralau · A Mermaid graphs plugin for MkDocs.</sub> | 834k | 2,240 | ●●●○&nbsp;3/4 |
+| 3 | <img src="https://avatars.githubusercontent.com/AVATEAM-IT-SYSTEMHAUS?s=40" width="20" height="20" alt="" align="top"> **[kroki](https://catalog.mkdocs-ng.org/plugins/mkdocs-kroki-plugin/)**<br><sub>AVATEAM-IT-SYSTEMHAUS · MkDocs plugin for Kroki-Diagrams.</sub> | 103k | 119 | ●●●○&nbsp;3/4 |
+| 4 | <img src="https://avatars.githubusercontent.com/christo-ph?s=40" width="20" height="20" alt="" align="top"> **[build-plantuml](https://catalog.mkdocs-ng.org/plugins/mkdocs-build-plantuml-plugin/)**<br><sub>christo-ph · MkDocs plugin to help generate your plantuml images locally or…</sub> | 43k | 80 | ●●●○&nbsp;3/4 |
+| 5 | <img src="https://avatars.githubusercontent.com/MikhailKravets?s=40" width="20" height="20" alt="" align="top"> **[mkdocs_puml](https://catalog.mkdocs-ng.org/plugins/mkdocs-puml/)**<br><sub>MikhailKravets · Inline PlantUML diagrams in your MkDocs documentation.</sub> | 32k | 131 | <sub>Not tested</sub> |
 
-[All 35 in Diagrams & charts →](https://catalog.mkdocs-ng.org/categories/charts/)
+[All 38 in Diagrams & charts →](https://catalog.mkdocs-ng.org/categories/charts/)
 
 ### Links & references
 
 | # | Project | Downloads | Used&nbsp;by | Works&nbsp;on |
 | ---: | --- | ---: | ---: | --- |
-| 1 | <img src="https://avatars.githubusercontent.com/mkdocs?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-redirects](https://catalog.mkdocs-ng.org/plugins/mkdocs-redirects/)**<br><sub>mkdocs · Open source plugin for Mkdocs page redirects.</sub> | 1.8M | 3,790 | ●●●●&nbsp;4/4 |
-| 2 | <img src="https://avatars.githubusercontent.com/JakubAndrysek?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-open-in-new-tab](https://catalog.mkdocs-ng.org/plugins/mkdocs-open-in-new-tab/)**<br><sub>JakubAndrysek · This plugin adds JS to open outgoing links and PDFs in a new tab.</sub> | 123k | 458 | ●●●○&nbsp;3/4 |
-| 3 | <img src="https://avatars.githubusercontent.com/mkdocstrings?s=40" width="20" height="20" alt="" align="top"> **[autorefs](https://catalog.mkdocs-ng.org/plugins/mkdocs-autorefs/)**<br><sub>mkdocstrings · Automatically link across pages in MkDocs.</sub> | 7.2M | 3,276 | ●●●●&nbsp;4/4 |
-| 4 | <img src="https://avatars.githubusercontent.com/shyamd?s=40" width="20" height="20" alt="" align="top"> **[bibtex](https://catalog.mkdocs-ng.org/plugins/mkdocs-bibtex/)**<br><sub>shyamd · A MkDocs plugin for citation management using bibtex.</sub> | 42k | 339 | ●●●○&nbsp;3/4 |
-| 5 | <img src="https://avatars.githubusercontent.com/zachhannum?s=40" width="20" height="20" alt="" align="top"> **[autolinks](https://catalog.mkdocs-ng.org/plugins/mkdocs-autolinks-plugin/)**<br><sub>zachhannum · An MkDocs plugin that automagically generates relative links between…</sub> | 55k | 274 | ●●●○&nbsp;3/4 |
+| 1 | <img src="https://avatars.githubusercontent.com/mkdocs?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-redirects](https://catalog.mkdocs-ng.org/plugins/mkdocs-redirects/)**<br><sub>mkdocs · Open source plugin for MkDocs page redirects.</sub> | 1.8M | 3,858 | ●●●●&nbsp;4/4 |
+| 2 | <img src="https://avatars.githubusercontent.com/mkdocstrings?s=40" width="20" height="20" alt="" align="top"> **[autorefs](https://catalog.mkdocs-ng.org/plugins/mkdocs-autorefs/)**<br><sub>mkdocstrings · Automatically link across pages in MkDocs.</sub> | 7M | 3,294 | ●●●●&nbsp;4/4 |
+| 3 | <img src="https://avatars.githubusercontent.com/JakubAndrysek?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-open-in-new-tab](https://catalog.mkdocs-ng.org/plugins/mkdocs-open-in-new-tab/)**<br><sub>JakubAndrysek · This plugin adds JS to open outgoing links and PDFs in a new tab.</sub> | 146k | 459 | ●●●○&nbsp;3/4 |
+| 4 | <img src="https://avatars.githubusercontent.com/shyamd?s=40" width="20" height="20" alt="" align="top"> **[bibtex](https://catalog.mkdocs-ng.org/plugins/mkdocs-bibtex/)**<br><sub>shyamd · A MkDocs plugin for citation management using bibtex.</sub> | 38k | 348 | ●●●○&nbsp;3/4 |
+| 5 | <img src="https://avatars.githubusercontent.com/zachhannum?s=40" width="20" height="20" alt="" align="top"> **[autolinks](https://catalog.mkdocs-ng.org/plugins/mkdocs-autolinks-plugin/)**<br><sub>zachhannum · An MkDocs plugin that automagically generates relative links between…</sub> | 59k | 257 | ●●●○&nbsp;3/4 |
 
-[All 34 in Links & references →](https://catalog.mkdocs-ng.org/categories/links-refs/)
-
-### Build tooling
-
-| # | Project | Downloads | Used&nbsp;by | Works&nbsp;on |
-| ---: | --- | ---: | ---: | --- |
-| 1 | <img src="https://avatars.githubusercontent.com/unverbuggt?s=40" width="20" height="20" alt="" align="top"> **[encryptcontent](https://catalog.mkdocs-ng.org/plugins/mkdocs-encryptcontent-plugin/)**<br><sub>unverbuggt · A MkDocs plugin that encrypt/decrypt markdown content with AES.</sub> | 13k | 156 | ●●●○&nbsp;3/4 |
-| 2 | <img src="https://avatars.githubusercontent.com/athackst?s=40" width="20" height="20" alt="" align="top"> **[simple](https://catalog.mkdocs-ng.org/plugins/mkdocs-simple-plugin/)**<br><sub>athackst · Build documentation files inside your code into a MkDocs site.</sub> | 24k | 27 | ●●●○&nbsp;3/4 |
-| 3 | <img src="https://avatars.githubusercontent.com/oprypin?s=40" width="20" height="20" alt="" align="top"> **[same-dir](https://catalog.mkdocs-ng.org/plugins/mkdocs-same-dir/)**<br><sub>oprypin · ProperDocs plugin to allow placing mkdocs.yml in the same directory as…</sub> | 263k | 359 | ●●●○&nbsp;3/4 |
-| 4 | <img src="https://avatars.githubusercontent.com/mkdocs-publisher?s=40" width="20" height="20" alt="" align="top"> **[Publisher for MkDocs - debugger](https://catalog.mkdocs-ng.org/plugins/mkdocs-publisher_1/)**<br><sub>mkdocs-publisher · Advanced console and file logger from build and serve process</sub> | 11k | 27 | ●●●○&nbsp;3/4 |
-| 5 | <img src="https://avatars.githubusercontent.com/apenwarr?s=40" width="20" height="20" alt="" align="top"> **[exclude](https://catalog.mkdocs-ng.org/plugins/mkdocs-exclude/)**<br><sub>apenwarr · A mkdocs plugin that lets you exclude files or trees from your output.</sub> | 285k | 941 | ●●●●&nbsp;4/4 |
-
-[All 26 in Build tooling →](https://catalog.mkdocs-ng.org/categories/site-management/)
+[All 35 in Links & references →](https://catalog.mkdocs-ng.org/categories/links-refs/)
 
 ### Images & media
 
 | # | Project | Downloads | Used&nbsp;by | Works&nbsp;on |
 | ---: | --- | ---: | ---: | --- |
-| 1 | <img src="https://avatars.githubusercontent.com/blueswen?s=40" width="20" height="20" alt="" align="top"> **[MkDocs GLightbox](https://catalog.mkdocs-ng.org/plugins/mkdocs-glightbox/)**<br><sub>blueswen · A MkDocs plugin supports image lightbox (zoom effect) with GLightbox.</sub> | 1.2M | 4,338 | ●●●●&nbsp;4/4 |
-| 2 | <img src="https://avatars.githubusercontent.com/PLAYG0N?s=40" width="20" height="20" alt="" align="top"> **[panzoom](https://catalog.mkdocs-ng.org/plugins/mkdocs-panzoom-plugin/)**<br><sub>PLAYG0N · MkDocs Plugin to enable pan &amp; zoom on images and mermaid/d2…</sub> | 166k | 113 | ●●●○&nbsp;3/4 |
-| 3 | <img src="https://avatars.githubusercontent.com/soulless-viewer?s=40" width="20" height="20" alt="" align="top"> **[MkDocs Video](https://catalog.mkdocs-ng.org/plugins/mkdocs-video/)**<br><sub>soulless-viewer · MkDocs Video plugin.</sub> | 139k | 728 | ●●●●&nbsp;4/4 |
-| 4 | <img src="https://avatars.githubusercontent.com/pa-decarvalho?s=40" width="20" height="20" alt="" align="top"> **[MkDocs asciinema-player](https://catalog.mkdocs-ng.org/plugins/mkdocs-asciinema-player/)**<br><sub>pa-decarvalho · Mkdocs Plugin to include asciinema player in your documentation.</sub> | 893 | 20 | <sub>Not tested</sub> |
-| 5 | <img src="https://avatars.githubusercontent.com/g-provost?s=40" width="20" height="20" alt="" align="top"> **[Lightgallery](https://catalog.mkdocs-ng.org/plugins/lightgallery/)**<br><sub>g-provost · Markdown extension to wrap images in a lightbox.</sub> | 3.7k | 23 | <sub>Not tested</sub> |
+| 1 | <img src="https://avatars.githubusercontent.com/blueswen?s=40" width="20" height="20" alt="" align="top"> **[MkDocs GLightbox](https://catalog.mkdocs-ng.org/plugins/mkdocs-glightbox/)**<br><sub>blueswen · MkDocs plugin that adds an image lightbox (zoom effect) with GLightbox.</sub> | 1.1M | 4,317 | ●●●●&nbsp;4/4 |
+| 2 | <img src="https://avatars.githubusercontent.com/PLAYG0N?s=40" width="20" height="20" alt="" align="top"> **[panzoom](https://catalog.mkdocs-ng.org/plugins/mkdocs-panzoom-plugin/)**<br><sub>PLAYG0N · MkDocs Plugin to enable pan &amp; zoom on images and mermaid/d2…</sub> | 199k | 113 | ●●●○&nbsp;3/4 |
+| 3 | <img src="https://avatars.githubusercontent.com/soulless-viewer?s=40" width="20" height="20" alt="" align="top"> **[MkDocs Video](https://catalog.mkdocs-ng.org/plugins/mkdocs-video/)**<br><sub>soulless-viewer · MkDocs Video plugin.</sub> | 125k | 718 | ●●●●&nbsp;4/4 |
+| 4 | <img src="https://avatars.githubusercontent.com/pa-decarvalho?s=40" width="20" height="20" alt="" align="top"> **[MkDocs asciinema-player](https://catalog.mkdocs-ng.org/plugins/mkdocs-asciinema-player/)**<br><sub>pa-decarvalho · MkDocs Plugin to include asciinema player in your documentation.</sub> | 963 | 21 | <sub>Not tested</sub> |
+| 5 | <img src="https://avatars.githubusercontent.com/g-provost?s=40" width="20" height="20" alt="" align="top"> **[Lightgallery](https://catalog.mkdocs-ng.org/plugins/lightgallery/)**<br><sub>g-provost · Markdown extension to wrap images in a lightbox.</sub> | 3.6k | 25 | <sub>Not tested</sub> |
 
-[All 24 in Images & media →](https://catalog.mkdocs-ng.org/categories/media/)
+[All 32 in Images & media →](https://catalog.mkdocs-ng.org/categories/media/)
+
+### Build tooling
+
+| # | Project | Downloads | Used&nbsp;by | Works&nbsp;on |
+| ---: | --- | ---: | ---: | --- |
+| 1 | <img src="https://avatars.githubusercontent.com/unverbuggt?s=40" width="20" height="20" alt="" align="top"> **[encryptcontent](https://catalog.mkdocs-ng.org/plugins/mkdocs-encryptcontent-plugin/)**<br><sub>unverbuggt · MkDocs plugin that encrypts page content with AES and decrypts it in…</sub> | 21k | 150 | ●●●○&nbsp;3/4 |
+| 2 | <img src="https://avatars.githubusercontent.com/athackst?s=40" width="20" height="20" alt="" align="top"> **[simple](https://catalog.mkdocs-ng.org/plugins/mkdocs-simple-plugin/)**<br><sub>athackst · Build documentation files inside your code into a MkDocs site.</sub> | 25k | 26 | ●●●○&nbsp;3/4 |
+| 3 | <img src="https://avatars.githubusercontent.com/oprypin?s=40" width="20" height="20" alt="" align="top"> **[same-dir](https://catalog.mkdocs-ng.org/plugins/mkdocs-same-dir/)**<br><sub>oprypin · ProperDocs plugin to allow placing mkdocs.yml in the same directory as…</sub> | 285k | 354 | ●●●○&nbsp;3/4 |
+| 4 | <img src="https://avatars.githubusercontent.com/mkdocs-publisher?s=40" width="20" height="20" alt="" align="top"> **[Publisher for MkDocs - debugger](https://catalog.mkdocs-ng.org/plugins/mkdocs-publisher_1/)**<br><sub>mkdocs-publisher · Advanced console and file logger from build and serve process.</sub> | 13k | 24 | ●●●○&nbsp;3/4 |
+| 5 | <img src="https://avatars.githubusercontent.com/apenwarr?s=40" width="20" height="20" alt="" align="top"> **[exclude](https://catalog.mkdocs-ng.org/plugins/mkdocs-exclude/)**<br><sub>apenwarr · A MkDocs plugin that lets you exclude files or trees from your output.</sub> | 284k | 940 | ●●●●&nbsp;4/4 |
+
+[All 28 in Build tooling →](https://catalog.mkdocs-ng.org/categories/site-management/)
 
 ### Site conversion
 
 | # | Project | Downloads | Used&nbsp;by | Works&nbsp;on |
 | ---: | --- | ---: | ---: | --- |
-| 1 | <img src="https://avatars.githubusercontent.com/timvink?s=40" width="20" height="20" alt="" align="top"> **[print-site](https://catalog.mkdocs-ng.org/plugins/mkdocs-print-site-plugin/)**<br><sub>timvink · MkDocs Plugin that adds an additional page that combines all pages…</sub> | 216k | 414 | ●●●○&nbsp;3/4 |
-| 2 | <img src="https://avatars.githubusercontent.com/orzih?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-with-pdf](https://catalog.mkdocs-ng.org/plugins/mkdocs-with-pdf/)**<br><sub>orzih · Generate a single PDF file from MkDocs repository.</sub> | 161k | 306 | ●●●○&nbsp;3/4 |
-| 3 | <img src="https://avatars.githubusercontent.com/domWalters?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-to-pdf](https://catalog.mkdocs-ng.org/plugins/mkdocs-to-pdf/)**<br><sub>domWalters · Generate a single PDF file from an MkDocs repository.</sub> | 54k | 73 | ●●●○&nbsp;3/4 |
-| 4 | <img src="https://avatars.githubusercontent.com/adrienbrignon?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-exporter](https://catalog.mkdocs-ng.org/plugins/mkdocs-exporter/)**<br><sub>adrienbrignon · The fastest and most configurable plugin for MkDocs (ProperDocs…</sub> | 24k | 44 | <sub>Not tested</sub> |
-| 5 | <img src="https://avatars.githubusercontent.com/zhaoterryy?s=40" width="20" height="20" alt="" align="top"> **[pdf-export](https://catalog.mkdocs-ng.org/plugins/mkdocs-pdf-export-plugin/)**<br><sub>zhaoterryy · An MkDocs plugin to export content pages as PDF files.</sub> | 29k | 102 | ●●●○&nbsp;3/4 |
+| 1 | <img src="https://avatars.githubusercontent.com/timvink?s=40" width="20" height="20" alt="" align="top"> **[print-site](https://catalog.mkdocs-ng.org/plugins/mkdocs-print-site-plugin/)**<br><sub>timvink · MkDocs Plugin that adds an additional page that combines all pages…</sub> | 195k | 413 | ●●●○&nbsp;3/4 |
+| 2 | <img src="https://avatars.githubusercontent.com/orzih?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-with-pdf](https://catalog.mkdocs-ng.org/plugins/mkdocs-with-pdf/)**<br><sub>orzih · Generate a single PDF file from MkDocs repository.</sub> | 155k | 295 | ●●●○&nbsp;3/4 |
+| 3 | <img src="https://avatars.githubusercontent.com/domWalters?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-to-pdf](https://catalog.mkdocs-ng.org/plugins/mkdocs-to-pdf/)**<br><sub>domWalters · Generate a single PDF file from an MkDocs repository.</sub> | 51k | 72 | ●●●○&nbsp;3/4 |
+| 4 | <img src="https://avatars.githubusercontent.com/adrienbrignon?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-exporter](https://catalog.mkdocs-ng.org/plugins/mkdocs-exporter/)**<br><sub>adrienbrignon · The fastest and most configurable plugin for MkDocs (ProperDocs…</sub> | 23k | 41 | <sub>Not tested</sub> |
+| 5 | <img src="https://avatars.githubusercontent.com/zhaoterryy?s=40" width="20" height="20" alt="" align="top"> **[pdf-export](https://catalog.mkdocs-ng.org/plugins/mkdocs-pdf-export-plugin/)**<br><sub>zhaoterryy · An MkDocs plugin to export content pages as PDF files.</sub> | 28k | 103 | ●●●○&nbsp;3/4 |
 
-[All 21 in Site conversion →](https://catalog.mkdocs-ng.org/categories/site-conversion/)
+[All 25 in Site conversion →](https://catalog.mkdocs-ng.org/categories/site-conversion/)
 
 ### AI & LLMs
 
 | # | Project | Downloads | Used&nbsp;by | Works&nbsp;on |
 | ---: | --- | ---: | ---: | --- |
-| 1 | <img src="https://avatars.githubusercontent.com/pawamoy?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-llmstxt](https://catalog.mkdocs-ng.org/plugins/mkdocs-llmstxt/)**<br><sub>pawamoy · MkDocs plugin to generate an /llms.txt file (https://llmstxt.org/).</sub> | 293k | 566 | <sub>Not tested</sub> |
-| 2 | <img src="https://avatars.githubusercontent.com/mikilabs?s=40" width="20" height="20" alt="" align="top"> **[qmdc-mkdocs](https://catalog.mkdocs-ng.org/plugins/qmdc-mkdocs/)**<br><sub>mikilabs · A Markdown-native context graph for humans and AI agents.</sub> | 1.4k |  | <sub>Not tested</sub> |
-| 3 | <img src="https://avatars.githubusercontent.com/vexyart?s=40" width="20" height="20" alt="" align="top"> **[vexy-mkdocs-output-as-input](https://catalog.mkdocs-ng.org/plugins/vexy-mkdocs-output-as-input/)**<br><sub>vexyart · MkDocs plugin that captures HTML output and creates cousin Markdown…</sub> | 176 |  | <sub>Not tested</sub> |
-| 4 | <img src="https://avatars.githubusercontent.com/leonardocustodio?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-copy-to-llm](https://catalog.mkdocs-ng.org/plugins/mkdocs-copy-to-llm/)**<br><sub>leonardocustodio · A MkDocs plugin that adds a Copy to LLM button to your documentation…</sub> | 2.9k | 72 | <sub>Not tested</sub> |
-| 5 | <img src="https://avatars.githubusercontent.com/exowatt-oss?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-llms-source](https://catalog.mkdocs-ng.org/plugins/mkdocs-llms-source/)**<br><sub>exowatt-oss · MkDocs plugin to generate /llms.txt files for LLM-friendly…</sub> | 1.8k | 8 | <sub>Not tested</sub> |
+| 1 | <img src="https://avatars.githubusercontent.com/pawamoy?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-llmstxt](https://catalog.mkdocs-ng.org/plugins/mkdocs-llmstxt/)**<br><sub>pawamoy · MkDocs plugin to generate an /llms.txt file (https://llmstxt.org/).</sub> | 288k | 583 | <sub>Not tested</sub> |
+| 2 | <img src="https://avatars.githubusercontent.com/leonardocustodio?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-copy-to-llm](https://catalog.mkdocs-ng.org/plugins/mkdocs-copy-to-llm/)**<br><sub>leonardocustodio · A MkDocs plugin that adds a Copy to LLM button to your documentation…</sub> | 2.5k | 70 | <sub>Not tested</sub> |
+| 3 | <img src="https://avatars.githubusercontent.com/mikilabs?s=40" width="20" height="20" alt="" align="top"> **[qmdc-mkdocs](https://catalog.mkdocs-ng.org/plugins/qmdc-mkdocs/)**<br><sub>mikilabs · A Markdown-native context graph for humans and AI agents.</sub> | 624 |  | <sub>Not tested</sub> |
+| 4 | <img src="https://avatars.githubusercontent.com/vexyart?s=40" width="20" height="20" alt="" align="top"> **[vexy-mkdocs-output-as-input](https://catalog.mkdocs-ng.org/plugins/vexy-mkdocs-output-as-input/)**<br><sub>vexyart · MkDocs plugin that captures HTML output and creates cousin Markdown…</sub> | 213 |  | <sub>Not tested</sub> |
+| 5 | <img src="https://avatars.githubusercontent.com/exowatt-oss?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-llms-source](https://catalog.mkdocs-ng.org/plugins/mkdocs-llms-source/)**<br><sub>exowatt-oss · MkDocs plugin to generate /llms.txt files for LLM-friendly…</sub> | 2.2k | 8 | <sub>Not tested</sub> |
 
 [All 20 in AI & LLMs →](https://catalog.mkdocs-ng.org/categories/ai-llm/)
-
-### HTML processing & CSS styling
-
-| # | Project | Downloads | Used&nbsp;by | Works&nbsp;on |
-| ---: | --- | ---: | ---: | --- |
-| 1 | <img src="https://avatars.githubusercontent.com/byrnereese?s=40" width="20" height="20" alt="" align="top"> **[minify](https://catalog.mkdocs-ng.org/plugins/mkdocs-minify-plugin/)**<br><sub>byrnereese · A mkdocs plugin to minify the HTML of a page before it is written to…</sub> | 785k | 5,318 | ●●●●&nbsp;4/4 |
-| 2 | <img src="https://avatars.githubusercontent.com/monosans?s=40" width="20" height="20" alt="" align="top"> **[minify-html](https://catalog.mkdocs-ng.org/plugins/mkdocs-minify-html-plugin/)**<br><sub>monosans · ProperDocs and MkDocs plugin that minifies HTML pages with their…</sub> | 33k | 19 | ●●●○&nbsp;3/4 |
-| 3 | <img src="https://avatars.githubusercontent.com/timvink?s=40" width="20" height="20" alt="" align="top"> **[enumerate-headings](https://catalog.mkdocs-ng.org/plugins/mkdocs-enumerate-headings-plugin/)**<br><sub>timvink · MkDocs Plugin to enumerate the headings across site pages.</sub> | 31k | 64 | ●●●○&nbsp;3/4 |
-| 4 | <img src="https://avatars.githubusercontent.com/mkdocs-publisher?s=40" width="20" height="20" alt="" align="top"> **[Publisher for MkDocs - minifier](https://catalog.mkdocs-ng.org/plugins/mkdocs-publisher_3/)**<br><sub>mkdocs-publisher · Size optimization (minification) for HTML, CSS, JS, SVG, PNG and JPEG…</sub> | 11k | 27 | ●●●○&nbsp;3/4 |
-| 5 | <img src="https://avatars.githubusercontent.com/ignorantshr?s=40" width="20" height="20" alt="" align="top"> **[add-number](https://catalog.mkdocs-ng.org/plugins/mkdocs-add-number-plugin/)**<br><sub>ignorantshr · MkDocs plugin to automatically number the headings (h1-h6) in each…</sub> | 4.8k | 12 | ●●●○&nbsp;3/4 |
-
-[All 19 in HTML processing & CSS styling →](https://catalog.mkdocs-ng.org/categories/html-css/)
 
 ### Snippets & includes
 
 | # | Project | Downloads | Used&nbsp;by | Works&nbsp;on |
 | ---: | --- | ---: | ---: | --- |
-| 1 | <img src="https://avatars.githubusercontent.com/mondeja?s=40" width="20" height="20" alt="" align="top"> **[include-markdown](https://catalog.mkdocs-ng.org/plugins/mkdocs-include-markdown-plugin/)**<br><sub>mondeja · Mkdocs Markdown includer plugin.</sub> | 809k | 2,420 | ●●●●&nbsp;4/4 |
-| 2 | <img src="https://avatars.githubusercontent.com/timvink?s=40" width="20" height="20" alt="" align="top"> **[table-reader](https://catalog.mkdocs-ng.org/plugins/mkdocs-table-reader-plugin/)**<br><sub>timvink · MkDocs plugin that enables a markdown tag like {{ read_csv(table.csv)…</sub> | 131k | 508 | ●●●●&nbsp;4/4 |
-| 3 | <img src="https://avatars.githubusercontent.com/cmacmackin?s=40" width="20" height="20" alt="" align="top"> **[Markdown-Include](https://catalog.mkdocs-ng.org/plugins/markdown-include/)**<br><sub>cmacmackin · Provides syntax for Python-Markdown which allows for the inclusion of…</sub> | 284k | 1,233 | ●●●○&nbsp;3/4 |
-| 4 | <img src="https://avatars.githubusercontent.com/rnorth?s=40" width="20" height="20" alt="" align="top"> **[codeinclude](https://catalog.mkdocs-ng.org/plugins/mkdocs-codeinclude-plugin/)**<br><sub>rnorth · A plugin to include code snippets into mkdocs pages</sub> | 30k | 50 | ●●●○&nbsp;3/4 |
-| 5 | <img src="https://avatars.githubusercontent.com/fire1ce?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-embed-external-markdown](https://catalog.mkdocs-ng.org/plugins/mkdocs-embed-external-markdown/)**<br><sub>fire1ce · MkDocs Embed External Markdown plugin that allow to inject section or…</sub> | 9.7k | 52 | ●●●○&nbsp;3/4 |
+| 1 | <img src="https://avatars.githubusercontent.com/mondeja?s=40" width="20" height="20" alt="" align="top"> **[include-markdown](https://catalog.mkdocs-ng.org/plugins/mkdocs-include-markdown-plugin/)**<br><sub>mondeja · Include Markdown files, or parts of them, in other pages.</sub> | 701k | 2,410 | ●●●●&nbsp;4/4 |
+| 2 | <img src="https://avatars.githubusercontent.com/timvink?s=40" width="20" height="20" alt="" align="top"> **[table-reader](https://catalog.mkdocs-ng.org/plugins/mkdocs-table-reader-plugin/)**<br><sub>timvink · MkDocs plugin that enables a Markdown tag like {{ read_csv(table.csv)…</sub> | 129k | 508 | ●●●●&nbsp;4/4 |
+| 3 | <img src="https://avatars.githubusercontent.com/cmacmackin?s=40" width="20" height="20" alt="" align="top"> **[Markdown-Include](https://catalog.mkdocs-ng.org/plugins/markdown-include/)**<br><sub>cmacmackin · Provides syntax for Python-Markdown which allows for the inclusion of…</sub> | 248k | 1,259 | ●●●○&nbsp;3/4 |
+| 4 | <img src="https://avatars.githubusercontent.com/rnorth?s=40" width="20" height="20" alt="" align="top"> **[codeinclude](https://catalog.mkdocs-ng.org/plugins/mkdocs-codeinclude-plugin/)**<br><sub>rnorth · A plugin to include code snippets into MkDocs pages.</sub> | 30k | 48 | ●●●○&nbsp;3/4 |
+| 5 | <img src="https://avatars.githubusercontent.com/fire1ce?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-embed-external-markdown](https://catalog.mkdocs-ng.org/plugins/mkdocs-embed-external-markdown/)**<br><sub>fire1ce · MkDocs Embed External Markdown plugin that allow to inject section or…</sub> | 9.9k | 52 | ●●●○&nbsp;3/4 |
 
-[All 18 in Snippets & includes →](https://catalog.mkdocs-ng.org/categories/snippets-include/)
+[All 20 in Snippets & includes →](https://catalog.mkdocs-ng.org/categories/snippets-include/)
 
-### Variables & templating
-
-| # | Project | Downloads | Used&nbsp;by | Works&nbsp;on |
-| ---: | --- | ---: | ---: | --- |
-| 1 | <img src="https://avatars.githubusercontent.com/fralau?s=40" width="20" height="20" alt="" align="top"> **[macros](https://catalog.mkdocs-ng.org/plugins/mkdocs-macros-plugin/)**<br><sub>fralau · Create richer and more beautiful pages in MkDocs, by using variables…</sub> | 1.4M | 3,490 | ●●●●&nbsp;4/4 |
-| 2 | <img src="https://avatars.githubusercontent.com/oprypin?s=40" width="20" height="20" alt="" align="top"> **[gen-files](https://catalog.mkdocs-ng.org/plugins/mkdocs-gen-files/)**<br><sub>oprypin · MkDocs plugin to programmatically generate documentation pages during…</sub> | 1.3M | 2,325 | ●●●○&nbsp;3/4 |
-| 3 | <img src="https://avatars.githubusercontent.com/rosscdh?s=40" width="20" height="20" alt="" align="top"> **[markdownextradata](https://catalog.mkdocs-ng.org/plugins/mkdocs-markdownextradata-plugin/)**<br><sub>rosscdh · A MkDocs plugin that injects the mkdocs.yml extra variables into the…</sub> | 65k | 441 | ●●●●&nbsp;4/4 |
-| 4 | <img src="https://avatars.githubusercontent.com/aklajnert?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-simple-hooks](https://catalog.mkdocs-ng.org/plugins/mkdocs-simple-hooks/)**<br><sub>aklajnert · Define your own hooks for mkdocs, without having to create a new…</sub> | 53k | 328 | ●●●○&nbsp;3/4 |
-| 5 | <img src="https://avatars.githubusercontent.com/phil65?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-mknodes](https://catalog.mkdocs-ng.org/plugins/mkdocs-mknodes/)**<br><sub>phil65 · A MkDocs plugin for MkNodes.</sub> | 2.8k |  | <sub>Not tested</sub> |
-
-[All 17 in Variables & templating →](https://catalog.mkdocs-ng.org/categories/code-exec-templating/)
-
-### Notebooks & runnable code
+### HTML processing & CSS styling
 
 | # | Project | Downloads | Used&nbsp;by | Works&nbsp;on |
 | ---: | --- | ---: | ---: | --- |
-| 1 | <img src="https://avatars.githubusercontent.com/danielfrg?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-jupyter](https://catalog.mkdocs-ng.org/plugins/mkdocs-jupyter/)**<br><sub>danielfrg · Use Jupyter Notebook in mkdocs.</sub> | 333k | 3,587 | ●●●○&nbsp;3/4 |
-| 2 | <img src="https://avatars.githubusercontent.com/pawamoy?s=40" width="20" height="20" alt="" align="top"> **[markdown-exec](https://catalog.mkdocs-ng.org/plugins/markdown-exec/)**<br><sub>pawamoy · Utilities to execute code blocks in Markdown files.</sub> | 1.3M | 621 | ●●●●&nbsp;4/4 |
-| 3 | <img src="https://avatars.githubusercontent.com/greenape?s=40" width="20" height="20" alt="" align="top"> **[mknotebooks](https://catalog.mkdocs-ng.org/plugins/mknotebooks/)**<br><sub>greenape · A plugin for mkdocs to help you include Jupyter notebooks in your…</sub> | 79k | 403 | ●●●○&nbsp;3/4 |
-| 4 | <img src="https://avatars.githubusercontent.com/smarie?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-gallery](https://catalog.mkdocs-ng.org/plugins/mkdocs-gallery/)**<br><sub>smarie · Same features as sphinx-gallery (https://sphinx-gallery.github.io/)…</sub> | 4.9k | 55 | <sub>Not tested</sub> |
-| 5 | <img src="https://avatars.githubusercontent.com/marimo-team?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-marimo](https://catalog.mkdocs-ng.org/plugins/mkdocs-marimo/)**<br><sub>marimo-team · mkdocs plugin for reactive and interactive docs with marimo.</sub> | 1.8k | 16 | <sub>Not tested</sub> |
+| 1 | <img src="https://avatars.githubusercontent.com/byrnereese?s=40" width="20" height="20" alt="" align="top"> **[minify](https://catalog.mkdocs-ng.org/plugins/mkdocs-minify-plugin/)**<br><sub>byrnereese · A MkDocs plugin to minify the HTML of a page before it is written to…</sub> | 857k | 5,382 | ●●●●&nbsp;4/4 |
+| 2 | <img src="https://avatars.githubusercontent.com/monosans?s=40" width="20" height="20" alt="" align="top"> **[minify-html](https://catalog.mkdocs-ng.org/plugins/mkdocs-minify-html-plugin/)**<br><sub>monosans · ProperDocs and MkDocs plugin that minifies HTML pages with their…</sub> | 42k | 18 | ●●●○&nbsp;3/4 |
+| 3 | <img src="https://avatars.githubusercontent.com/timvink?s=40" width="20" height="20" alt="" align="top"> **[enumerate-headings](https://catalog.mkdocs-ng.org/plugins/mkdocs-enumerate-headings-plugin/)**<br><sub>timvink · MkDocs Plugin to enumerate the headings across site pages.</sub> | 28k | 62 | ●●●○&nbsp;3/4 |
+| 4 | <img src="https://avatars.githubusercontent.com/mkdocs-publisher?s=40" width="20" height="20" alt="" align="top"> **[Publisher for MkDocs - minifier](https://catalog.mkdocs-ng.org/plugins/mkdocs-publisher_3/)**<br><sub>mkdocs-publisher · Size optimization (minification) for HTML, CSS, JS, SVG, PNG and JPEG…</sub> | 13k | 24 | ●●●○&nbsp;3/4 |
+| 5 | <img src="https://avatars.githubusercontent.com/ignorantshr?s=40" width="20" height="20" alt="" align="top"> **[add-number](https://catalog.mkdocs-ng.org/plugins/mkdocs-add-number-plugin/)**<br><sub>ignorantshr · MkDocs plugin to automatically number the headings (h1-h6) in each…</sub> | 4.2k | 13 | ●●●○&nbsp;3/4 |
 
-[All 16 in Notebooks & runnable code →](https://catalog.mkdocs-ng.org/categories/notebooks/)
+[All 19 in HTML processing & CSS styling →](https://catalog.mkdocs-ng.org/categories/html-css/)
 
 ### Git repos & info
 
 | # | Project | Downloads | Used&nbsp;by | Works&nbsp;on |
 | ---: | --- | ---: | ---: | --- |
-| 1 | <img src="https://avatars.githubusercontent.com/timvink?s=40" width="20" height="20" alt="" align="top"> **[git-revision-date-localized](https://catalog.mkdocs-ng.org/plugins/mkdocs-git-revision-date-localized-plugin/)**<br><sub>timvink · MkDocs plugin to add a last updated date to your site pages.</sub> | 1.4M | 6,955 | ●●●●&nbsp;4/4 |
-| 2 | <img src="https://avatars.githubusercontent.com/timvink?s=40" width="20" height="20" alt="" align="top"> **[git-authors](https://catalog.mkdocs-ng.org/plugins/mkdocs-git-authors-plugin/)**<br><sub>timvink · MkDocs plugin to display git authors of a page.</sub> | 276k | 895 | ●●●●&nbsp;4/4 |
-| 3 | <img src="https://avatars.githubusercontent.com/ojacques?s=40" width="20" height="20" alt="" align="top"> **[git-committers-2](https://catalog.mkdocs-ng.org/plugins/mkdocs-git-committers-plugin-2/)**<br><sub>ojacques · An MkDocs plugin to create a list of contributors on the page</sub> | 88k | 943 | <sub>Not tested</sub> |
-| 4 | <img src="https://avatars.githubusercontent.com/zhaoterryy?s=40" width="20" height="20" alt="" align="top"> **[git-revision-date](https://catalog.mkdocs-ng.org/plugins/mkdocs-git-revision-date-plugin/)**<br><sub>zhaoterryy · MkDocs plugin for setting revision date from git per markdown file.</sub> | 98k | 988 | ●●●○&nbsp;3/4 |
-| 5 | <img src="https://avatars.githubusercontent.com/jaywhj?s=40" width="20" height="20" alt="" align="top"> **[document-dates](https://catalog.mkdocs-ng.org/plugins/mkdocs-document-dates/)**<br><sub>jaywhj · A new generation MkDocs plugin for displaying exact creation date…</sub> | 34k | 42 | ●●●○&nbsp;3/4 |
+| 1 | <img src="https://avatars.githubusercontent.com/timvink?s=40" width="20" height="20" alt="" align="top"> **[git-revision-date-localized](https://catalog.mkdocs-ng.org/plugins/mkdocs-git-revision-date-localized-plugin/)**<br><sub>timvink · MkDocs plugin to add a last updated date to your site pages.</sub> | 1.3M | 7,009 | ●●●●&nbsp;4/4 |
+| 2 | <img src="https://avatars.githubusercontent.com/timvink?s=40" width="20" height="20" alt="" align="top"> **[git-authors](https://catalog.mkdocs-ng.org/plugins/mkdocs-git-authors-plugin/)**<br><sub>timvink · MkDocs plugin to display git authors of a page.</sub> | 323k | 906 | ●●●●&nbsp;4/4 |
+| 3 | <img src="https://avatars.githubusercontent.com/ojacques?s=40" width="20" height="20" alt="" align="top"> **[git-committers-2](https://catalog.mkdocs-ng.org/plugins/mkdocs-git-committers-plugin-2/)**<br><sub>ojacques · An MkDocs plugin to create a list of contributors on the page.</sub> | 85k | 957 | <sub>Not tested</sub> |
+| 4 | <img src="https://avatars.githubusercontent.com/zhaoterryy?s=40" width="20" height="20" alt="" align="top"> **[git-revision-date](https://catalog.mkdocs-ng.org/plugins/mkdocs-git-revision-date-plugin/)**<br><sub>zhaoterryy · MkDocs plugin for setting revision date from git per Markdown file.</sub> | 99k | 970 | ●●●○&nbsp;3/4 |
+| 5 | <img src="https://avatars.githubusercontent.com/jaywhj?s=40" width="20" height="20" alt="" align="top"> **[document-dates](https://catalog.mkdocs-ng.org/plugins/mkdocs-document-dates/)**<br><sub>jaywhj · A new generation MkDocs plugin for displaying exact creation date…</sub> | 35k | 40 | ●●●○&nbsp;3/4 |
 
-[All 16 in Git repos & info →](https://catalog.mkdocs-ng.org/categories/git-info/)
+[All 18 in Git repos & info →](https://catalog.mkdocs-ng.org/categories/git-info/)
 
 ### Integrations with other tools
 
 | # | Project | Downloads | Used&nbsp;by | Works&nbsp;on |
 | ---: | --- | ---: | ---: | --- |
-| 1 | <img src="https://avatars.githubusercontent.com/backstage?s=40" width="20" height="20" alt="" align="top"> **[techdocs-core](https://catalog.mkdocs-ng.org/plugins/mkdocs-techdocs-core/)**<br><sub>backstage · The core MkDocs plugin used by Backstages TechDocs as a wrapper around…</sub> | 952k | 2,155 | ●●●○&nbsp;3/4 |
-| 2 | <img src="https://avatars.githubusercontent.com/pawamoy?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-coverage](https://catalog.mkdocs-ng.org/plugins/mkdocs-coverage/)**<br><sub>pawamoy · MkDocs plugin to integrate your coverage HTML report into your site.</sub> | 48k | 172 | ●●●○&nbsp;3/4 |
-| 3 | <img src="https://avatars.githubusercontent.com/mkdocs-publisher?s=40" width="20" height="20" alt="" align="top"> **[Publisher for MkDocs - obsidian](https://catalog.mkdocs-ng.org/plugins/mkdocs-publisher_4/)**<br><sub>mkdocs-publisher · Obsidian.md integration including with support for wiki links…</sub> | 11k | 27 | ●●●○&nbsp;3/4 |
-| 4 | <img src="https://avatars.githubusercontent.com/GooRoo?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-obsidian-bridge](https://catalog.mkdocs-ng.org/plugins/mkdocs-obsidian-bridge/)**<br><sub>GooRoo · Use Obsidians syntax for your website with this MkDocs plugin.</sub> | 4.6k | 48 | ●●●○&nbsp;3/4 |
-| 5 | <img src="https://avatars.githubusercontent.com/foliant-docs?s=40" width="20" height="20" alt="" align="top"> **[MkDocs Backend for Foliant](https://catalog.mkdocs-ng.org/plugins/foliantcontribmkdocs/)**<br><sub>foliant-docs · MkDocs backend for Foliant.</sub> | 232 |  | <sub>Not tested</sub> |
+| 1 | <img src="https://avatars.githubusercontent.com/backstage?s=40" width="20" height="20" alt="" align="top"> **[techdocs-core](https://catalog.mkdocs-ng.org/plugins/mkdocs-techdocs-core/)**<br><sub>backstage · The MkDocs plugin behind Backstage TechDocs, bundling several MkDocs…</sub> | 981k | 2,170 | ●●●○&nbsp;3/4 |
+| 2 | <img src="https://avatars.githubusercontent.com/pawamoy?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-coverage](https://catalog.mkdocs-ng.org/plugins/mkdocs-coverage/)**<br><sub>pawamoy · MkDocs plugin to integrate your coverage HTML report into your site.</sub> | 46k | 174 | ●●●○&nbsp;3/4 |
+| 3 | <img src="https://avatars.githubusercontent.com/mkdocs-publisher?s=40" width="20" height="20" alt="" align="top"> **[Publisher for MkDocs - obsidian](https://catalog.mkdocs-ng.org/plugins/mkdocs-publisher_4/)**<br><sub>mkdocs-publisher · Obsidian.md integration including with support for wiki links…</sub> | 13k | 24 | ●●●○&nbsp;3/4 |
+| 4 | <img src="https://avatars.githubusercontent.com/GooRoo?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-obsidian-bridge](https://catalog.mkdocs-ng.org/plugins/mkdocs-obsidian-bridge/)**<br><sub>GooRoo · Use Obsidians syntax for your website with this MkDocs plugin.</sub> | 4.8k | 46 | ●●●○&nbsp;3/4 |
+| 5 | <img src="https://avatars.githubusercontent.com/foliant-docs?s=40" width="20" height="20" alt="" align="top"> **[MkDocs Backend for Foliant](https://catalog.mkdocs-ng.org/plugins/foliantcontribmkdocs/)**<br><sub>foliant-docs · MkDocs backend for Foliant.</sub> | 268 |  | <sub>Not tested</sub> |
 
-[All 14 in Integrations with other tools →](https://catalog.mkdocs-ng.org/categories/integrations/)
+[All 18 in Integrations with other tools →](https://catalog.mkdocs-ng.org/categories/integrations/)
+
+### Notebooks & runnable code
+
+| # | Project | Downloads | Used&nbsp;by | Works&nbsp;on |
+| ---: | --- | ---: | ---: | --- |
+| 1 | <img src="https://avatars.githubusercontent.com/danielfrg?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-jupyter](https://catalog.mkdocs-ng.org/plugins/mkdocs-jupyter/)**<br><sub>danielfrg · Use Jupyter Notebook in MkDocs.</sub> | 339k | 3,581 | ●●●○&nbsp;3/4 |
+| 2 | <img src="https://avatars.githubusercontent.com/pawamoy?s=40" width="20" height="20" alt="" align="top"> **[markdown-exec](https://catalog.mkdocs-ng.org/plugins/markdown-exec/)**<br><sub>pawamoy · Utilities to execute code blocks in Markdown files.</sub> | 1.3M | 631 | ●●●●&nbsp;4/4 |
+| 3 | <img src="https://avatars.githubusercontent.com/greenape?s=40" width="20" height="20" alt="" align="top"> **[mknotebooks](https://catalog.mkdocs-ng.org/plugins/mknotebooks/)**<br><sub>greenape · A plugin for MkDocs to help you include Jupyter notebooks in your…</sub> | 81k | 404 | ●●●○&nbsp;3/4 |
+| 4 | <img src="https://avatars.githubusercontent.com/smarie?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-gallery](https://catalog.mkdocs-ng.org/plugins/mkdocs-gallery/)**<br><sub>smarie · Same features as sphinx-gallery (https://sphinx-gallery.github.io/)…</sub> | 9.5k | 56 | <sub>Not tested</sub> |
+| 5 | <img src="https://avatars.githubusercontent.com/marimo-team?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-marimo](https://catalog.mkdocs-ng.org/plugins/mkdocs-marimo/)**<br><sub>marimo-team · MkDocs plugin for reactive and interactive docs with marimo.</sub> | 1.5k | 18 | <sub>Not tested</sub> |
+
+[All 17 in Notebooks & runnable code →](https://catalog.mkdocs-ng.org/categories/notebooks/)
+
+### Variables & templating
+
+| # | Project | Downloads | Used&nbsp;by | Works&nbsp;on |
+| ---: | --- | ---: | ---: | --- |
+| 1 | <img src="https://avatars.githubusercontent.com/fralau?s=40" width="20" height="20" alt="" align="top"> **[macros](https://catalog.mkdocs-ng.org/plugins/mkdocs-macros-plugin/)**<br><sub>fralau · Create richer and more beautiful pages in MkDocs, by using variables…</sub> | 1.2M | 3,482 | ●●●●&nbsp;4/4 |
+| 2 | <img src="https://avatars.githubusercontent.com/oprypin?s=40" width="20" height="20" alt="" align="top"> **[gen-files](https://catalog.mkdocs-ng.org/plugins/mkdocs-gen-files/)**<br><sub>oprypin · MkDocs plugin to programmatically generate documentation pages during…</sub> | 1.3M | 2,354 | ●●●○&nbsp;3/4 |
+| 3 | <img src="https://avatars.githubusercontent.com/rosscdh?s=40" width="20" height="20" alt="" align="top"> **[markdownextradata](https://catalog.mkdocs-ng.org/plugins/mkdocs-markdownextradata-plugin/)**<br><sub>rosscdh · A MkDocs plugin that injects the mkdocs.yml extra variables into the…</sub> | 63k | 438 | ●●●●&nbsp;4/4 |
+| 4 | <img src="https://avatars.githubusercontent.com/aklajnert?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-simple-hooks](https://catalog.mkdocs-ng.org/plugins/mkdocs-simple-hooks/)**<br><sub>aklajnert · Define your own hooks for MkDocs, without having to create a new…</sub> | 70k | 316 | ●●●○&nbsp;3/4 |
+| 5 | <img src="https://avatars.githubusercontent.com/six-two?s=40" width="20" height="20" alt="" align="top"> **[placeholder](https://catalog.mkdocs-ng.org/plugins/mkdocs-placeholder-plugin/)**<br><sub>six-two · Add placeholders to your MkDocs pages.</sub> | 8.1k | 11 | <sub>Not tested</sub> |
+
+[All 17 in Variables & templating →](https://catalog.mkdocs-ng.org/categories/code-exec-templating/)
 
 ### Versioning & multi-repo
 
 | # | Project | Downloads | Used&nbsp;by | Works&nbsp;on |
 | ---: | --- | ---: | ---: | --- |
-| 1 | <img src="https://avatars.githubusercontent.com/jimporter?s=40" width="20" height="20" alt="" align="top"> **[mike](https://catalog.mkdocs-ng.org/plugins/mike/)**<br><sub>jimporter · Manage multiple versions of your MkDocs-powered documentation via Git.</sub> | 1.3M | 1,857 | ●●●●&nbsp;4/4 |
-| 2 | <img src="https://avatars.githubusercontent.com/backstage?s=40" width="20" height="20" alt="" align="top"> **[monorepo](https://catalog.mkdocs-ng.org/plugins/mkdocs-monorepo-plugin/)**<br><sub>backstage · Build multiple documentation folders in a single Mkdocs. Designed for…</sub> | 1.5M | 301 | ●●●○&nbsp;3/4 |
-| 3 | <img src="https://avatars.githubusercontent.com/jdoiro3?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-multirepo-plugin](https://catalog.mkdocs-ng.org/plugins/mkdocs-multirepo-plugin/)**<br><sub>jdoiro3 · Build documentation in multiple repos into one site.</sub> | 72k | 71 | ●●●○&nbsp;3/4 |
-| 4 | <img src="https://avatars.githubusercontent.com/zayd62?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-versioning](https://catalog.mkdocs-ng.org/plugins/mkdocs-versioning/)**<br><sub>zayd62 · A tool that allows for versioning sites built with mkdocs.</sub> | 2k | 12 | <sub>Not tested</sub> |
-| 5 | <img src="https://avatars.githubusercontent.com/ovasquez?s=40" width="20" height="20" alt="" align="top"> **[MkDocs Merge](https://catalog.mkdocs-ng.org/plugins/mkdocs-merge/)**<br><sub>ovasquez · Merge the source of multiple MkDocs sites into a single one.</sub> | 2.9k |  | <sub>Not tested</sub> |
+| 1 | <img src="https://avatars.githubusercontent.com/jimporter?s=40" width="20" height="20" alt="" align="top"> **[mike](https://catalog.mkdocs-ng.org/plugins/mike/)**<br><sub>jimporter · Manage multiple versions of your MkDocs-powered documentation via Git.</sub> | 1.3M | 1,845 | ●●●●&nbsp;4/4 |
+| 2 | <img src="https://avatars.githubusercontent.com/backstage?s=40" width="20" height="20" alt="" align="top"> **[monorepo](https://catalog.mkdocs-ng.org/plugins/mkdocs-monorepo-plugin/)**<br><sub>backstage · Build multiple documentation folders in a single MkDocs. Designed for…</sub> | 1.5M | 304 | ●●●○&nbsp;3/4 |
+| 3 | <img src="https://avatars.githubusercontent.com/jdoiro3?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-multirepo-plugin](https://catalog.mkdocs-ng.org/plugins/mkdocs-multirepo-plugin/)**<br><sub>jdoiro3 · Build documentation in multiple repos into one site.</sub> | 61k | 68 | ●●●○&nbsp;3/4 |
+| 4 | <img src="https://avatars.githubusercontent.com/zayd62?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-versioning](https://catalog.mkdocs-ng.org/plugins/mkdocs-versioning/)**<br><sub>zayd62 · A tool that allows for versioning sites built with MkDocs.</sub> | 2.7k | 12 | <sub>Not tested</sub> |
+| 5 | <img src="https://avatars.githubusercontent.com/ovasquez?s=40" width="20" height="20" alt="" align="top"> **[MkDocs Merge](https://catalog.mkdocs-ng.org/plugins/mkdocs-merge/)**<br><sub>ovasquez · Merge the source of multiple MkDocs sites into a single one.</sub> | 2.8k |  | <sub>Not tested</sub> |
 
 [All 11 in Versioning & multi-repo →](https://catalog.mkdocs-ng.org/categories/versions-repos/)
 
@@ -251,66 +251,78 @@ The top 5 of each category, from data of 2026-12-11. The website has all 481, wi
 
 | # | Project | Downloads | Used&nbsp;by | Works&nbsp;on |
 | ---: | --- | ---: | ---: | --- |
-| 1 | <img src="https://avatars.githubusercontent.com/manuzhang?s=40" width="20" height="20" alt="" align="top"> **[htmlproofer](https://catalog.mkdocs-ng.org/plugins/mkdocs-htmlproofer-plugin/)**<br><sub>manuzhang · A MkDocs plugin that validates URL in rendered html files.</sub> | 84k | 269 | ●●●○&nbsp;3/4 |
-| 2 | <img src="https://avatars.githubusercontent.com/pawamoy?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-spellcheck](https://catalog.mkdocs-ng.org/plugins/mkdocs-spellcheck/)**<br><sub>pawamoy · A spell checker plugin for MkDocs.</sub> | 61k | 52 | ●●●○&nbsp;3/4 |
-| 3 | <img src="https://avatars.githubusercontent.com/koaning?s=40" width="20" height="20" alt="" align="top"> **[mktestdocs](https://catalog.mkdocs-ng.org/plugins/mktestdocs/)**<br><sub>koaning · Run pytest against markdown files/docstrings.</sub> | 58k |  | <sub>Not tested</sub> |
-| 4 | <img src="https://avatars.githubusercontent.com/wilhelmer?s=40" width="20" height="20" alt="" align="top"> **[unused-files](https://catalog.mkdocs-ng.org/plugins/mkdocs-unused-files/)**<br><sub>wilhelmer · An MkDocs plugin to find unused (orphaned) files in your project.</sub> | 16k | 15 | ●●●○&nbsp;3/4 |
-| 5 | <img src="https://avatars.githubusercontent.com/oprypin?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-code-validator](https://catalog.mkdocs-ng.org/plugins/mkdocs-code-validator/)**<br><sub>oprypin · Checks Markdown code blocks in a MkDocs site against user-defined…</sub> | 1.8k | 7 | <sub>Not tested</sub> |
+| 1 | <img src="https://avatars.githubusercontent.com/manuzhang?s=40" width="20" height="20" alt="" align="top"> **[htmlproofer](https://catalog.mkdocs-ng.org/plugins/mkdocs-htmlproofer-plugin/)**<br><sub>manuzhang · MkDocs plugin that checks the links and URLs in the built HTML pages.</sub> | 77k | 288 | ●●●○&nbsp;3/4 |
+| 2 | <img src="https://avatars.githubusercontent.com/pawamoy?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-spellcheck](https://catalog.mkdocs-ng.org/plugins/mkdocs-spellcheck/)**<br><sub>pawamoy · A spell checker plugin for MkDocs.</sub> | 63k | 50 | ●●●○&nbsp;3/4 |
+| 3 | <img src="https://avatars.githubusercontent.com/koaning?s=40" width="20" height="20" alt="" align="top"> **[mktestdocs](https://catalog.mkdocs-ng.org/plugins/mktestdocs/)**<br><sub>koaning · Run pytest against Markdown files/docstrings.</sub> | 48k |  | <sub>Not tested</sub> |
+| 4 | <img src="https://avatars.githubusercontent.com/wilhelmer?s=40" width="20" height="20" alt="" align="top"> **[unused-files](https://catalog.mkdocs-ng.org/plugins/mkdocs-unused-files/)**<br><sub>wilhelmer · An MkDocs plugin to find unused (orphaned) files in your project.</sub> | 17k | 15 | ●●●○&nbsp;3/4 |
+| 5 | <img src="https://avatars.githubusercontent.com/ISE-FIZKarlsruhe?s=40" width="20" height="20" alt="" align="top"> **[ontoink](https://catalog.mkdocs-ng.org/plugins/ontoink/)**<br><sub>ISE-FIZKarlsruhe · Interactive ontology visualization, SHACL validation, and live TTL…</sub> | 626 |  | <sub>Not tested</sub> |
 
-[All 9 in Quality checks →](https://catalog.mkdocs-ng.org/categories/quality/)
+[All 10 in Quality checks →](https://catalog.mkdocs-ng.org/categories/quality/)
 
 ### Blogging
 
 | # | Project | Downloads | Used&nbsp;by | Works&nbsp;on |
 | ---: | --- | ---: | ---: | --- |
-| 1 | <img src="https://avatars.githubusercontent.com/Guts?s=40" width="20" height="20" alt="" align="top"> **[rss](https://catalog.mkdocs-ng.org/plugins/mkdocs-rss-plugin/)**<br><sub>Guts · MkDocs plugin to generate a RSS feeds for created and updated pages…</sub> | 85k | 720 | ●●●●&nbsp;4/4 |
-| 2 | <img src="https://avatars.githubusercontent.com/liang2kl?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-blogging-plugin](https://catalog.mkdocs-ng.org/plugins/mkdocs-blogging-plugin/)**<br><sub>liang2kl · Add blogging feature to your MkDocs site.</sub> | 4.8k | 75 | ●●●○&nbsp;3/4 |
-| 3 | <img src="https://avatars.githubusercontent.com/mkdocs-publisher?s=40" width="20" height="20" alt="" align="top"> **[Publisher for MkDocs - blog](https://catalog.mkdocs-ng.org/plugins/mkdocs-publisher/)**<br><sub>mkdocs-publisher · Blogging engine with support for categories, tags and archive</sub> | 11k | 27 | ●●●○&nbsp;3/4 |
-| 4 | <img src="https://avatars.githubusercontent.com/fmaida?s=40" width="20" height="20" alt="" align="top"> **[Blogs for MkDocs](https://catalog.mkdocs-ng.org/plugins/mkdocs-blog-plugin/)**<br><sub>fmaida · This plugin for MkDocs allows to keeps a really simple blog section…</sub> | 2.5k | 28 | <sub>Not tested</sub> |
-| 5 | <img src="https://avatars.githubusercontent.com/lyz-code?s=40" width="20" height="20" alt="" align="top"> **[newsletter](https://catalog.mkdocs-ng.org/plugins/mkdocs-newsletter/)**<br><sub>lyz-code · Automatically create newsletters from the changes in a mkdocs…</sub> | 87 |  | <sub>Not tested</sub> |
+| 1 | <img src="https://avatars.githubusercontent.com/Guts?s=40" width="20" height="20" alt="" align="top"> **[rss](https://catalog.mkdocs-ng.org/plugins/mkdocs-rss-plugin/)**<br><sub>Guts · MkDocs plugin that generates RSS feeds for new and updated pages, from…</sub> | 85k | 707 | ●●●●&nbsp;4/4 |
+| 2 | <img src="https://avatars.githubusercontent.com/liang2kl?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-blogging-plugin](https://catalog.mkdocs-ng.org/plugins/mkdocs-blogging-plugin/)**<br><sub>liang2kl · Add blogging feature to your MkDocs site.</sub> | 4.5k | 71 | ●●●○&nbsp;3/4 |
+| 3 | <img src="https://avatars.githubusercontent.com/mkdocs-publisher?s=40" width="20" height="20" alt="" align="top"> **[Publisher for MkDocs - blog](https://catalog.mkdocs-ng.org/plugins/mkdocs-publisher/)**<br><sub>mkdocs-publisher · Blogging engine with support for categories, tags and archive.</sub> | 13k | 24 | ●●●○&nbsp;3/4 |
+| 4 | <img src="https://avatars.githubusercontent.com/fmaida?s=40" width="20" height="20" alt="" align="top"> **[Blogs for MkDocs](https://catalog.mkdocs-ng.org/plugins/mkdocs-blog-plugin/)**<br><sub>fmaida · This plugin for MkDocs allows to keeps a really simple blog section…</sub> | 2.5k | 27 | <sub>Not tested</sub> |
+| 5 | <img src="https://avatars.githubusercontent.com/lyz-code?s=40" width="20" height="20" alt="" align="top"> **[newsletter](https://catalog.mkdocs-ng.org/plugins/mkdocs-newsletter/)**<br><sub>lyz-code · Automatically create newsletters from the changes in a MkDocs…</sub> | 124 |  | <sub>Not tested</sub> |
 
-[All 8 in Blogging →](https://catalog.mkdocs-ng.org/categories/blogging/)
-
-### SEO & social sharing
-
-| # | Project | Downloads | Used&nbsp;by | Works&nbsp;on |
-| ---: | --- | ---: | ---: | --- |
-| 1 | <img src="https://avatars.githubusercontent.com/prcr?s=40" width="20" height="20" alt="" align="top"> **[meta-descriptions](https://catalog.mkdocs-ng.org/plugins/mkdocs-meta-descriptions-plugin/)**<br><sub>prcr · Generate meta descriptions from the first paragraphs in your MkDocs…</sub> | 12k | 250 | ●●●●&nbsp;4/4 |
-| 2 | <img src="https://avatars.githubusercontent.com/mkdocs-publisher?s=40" width="20" height="20" alt="" align="top"> **[Publisher for MkDocs - social](https://catalog.mkdocs-ng.org/plugins/mkdocs-publisher_5/)**<br><sub>mkdocs-publisher · Social media sharing helper</sub> | 11k | 27 | ●●●○&nbsp;3/4 |
-| 3 | <img src="https://avatars.githubusercontent.com/timmeinerzhagen?s=40" width="20" height="20" alt="" align="top"> **[meta-manager](https://catalog.mkdocs-ng.org/plugins/mkdocs-meta-manager/)**<br><sub>timmeinerzhagen · MkDocs plugin for managing meta tags across folders and files.</sub> | 30k | 11 | ●●●○&nbsp;3/4 |
-| 4 | <img src="https://avatars.githubusercontent.com/wilhelmer?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-add-teaser](https://catalog.mkdocs-ng.org/plugins/mkdocs-add-teaser/)**<br><sub>wilhelmer · An MkDocs plugin to customize the first paragraph of your pages, and…</sub> | 206 |  | <sub>Not tested</sub> |
-| 5 | <img src="https://avatars.githubusercontent.com/leonardehrenfried?s=40" width="20" height="20" alt="" align="top"> **[no-sitemap](https://catalog.mkdocs-ng.org/plugins/mkdocs-no-sitemap-plugin/)**<br><sub>leonardehrenfried · Disable Mkdocs sitemap generation.</sub> | 1.6k | 15 | <sub>Not tested</sub> |
-
-[All 8 in SEO & social sharing →](https://catalog.mkdocs-ng.org/categories/seo-social/)
+[All 9 in Blogging →](https://catalog.mkdocs-ng.org/categories/blogging/)
 
 ### Search & tables of content
 
 | # | Project | Downloads | Used&nbsp;by | Works&nbsp;on |
 | ---: | --- | ---: | ---: | --- |
-| 1 | <img src="https://avatars.githubusercontent.com/wilhelmer?s=40" width="20" height="20" alt="" align="top"> **[localsearch](https://catalog.mkdocs-ng.org/plugins/mkdocs-localsearch/)**<br><sub>wilhelmer · A MkDocs plugin to make the native search plugin work locally (file://…</sub> | 3.2k | 6 | ●●●○&nbsp;3/4 |
-| 2 | <img src="https://avatars.githubusercontent.com/chrieke?s=40" width="20" height="20" alt="" align="top"> **[exclude-search](https://catalog.mkdocs-ng.org/plugins/mkdocs-exclude-search/)**<br><sub>chrieke · A mkdocs plugin that excludes selected chapters from the docs search…</sub> | 28k | 183 | ●●●○&nbsp;3/4 |
-| 3 | <img src="https://avatars.githubusercontent.com/xjodoin?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-rangefind](https://catalog.mkdocs-ng.org/plugins/mkdocs-rangefind/)**<br><sub>xjodoin · Range-packed static search for large sites with no search server.</sub> | 19 |  | <sub>Not tested</sub> |
-| 4 | <img src="https://avatars.githubusercontent.com/try0?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-toc-md](https://catalog.mkdocs-ng.org/plugins/mkdocs-toc-md/)**<br><sub>try0 · mkdocs-toc-md is an mkdocs plugin that generates a toc (table of…</sub> | 2k | 5 | <sub>Not tested</sub> |
-| 5 | <img src="https://avatars.githubusercontent.com/zachhannum?s=40" width="20" height="20" alt="" align="top"> **[toc-sidebar](https://catalog.mkdocs-ng.org/plugins/mkdocs-toc-sidebar-plugin/)**<br><sub>zachhannum · An MkDocs plugin that allows users to add additional content to the…</sub> | 639 |  | <sub>Not tested</sub> |
+| 1 | <img src="https://avatars.githubusercontent.com/wilhelmer?s=40" width="20" height="20" alt="" align="top"> **[localsearch](https://catalog.mkdocs-ng.org/plugins/mkdocs-localsearch/)**<br><sub>wilhelmer · A MkDocs plugin to make the native search plugin work locally (file://…</sub> | 3.1k | 7 | ●●●○&nbsp;3/4 |
+| 2 | <img src="https://avatars.githubusercontent.com/chrieke?s=40" width="20" height="20" alt="" align="top"> **[exclude-search](https://catalog.mkdocs-ng.org/plugins/mkdocs-exclude-search/)**<br><sub>chrieke · A MkDocs plugin that excludes selected chapters from the docs search…</sub> | 26k | 181 | ●●●○&nbsp;3/4 |
+| 3 | <img src="https://avatars.githubusercontent.com/xjodoin?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-rangefind](https://catalog.mkdocs-ng.org/plugins/mkdocs-rangefind/)**<br><sub>xjodoin · Range-packed static search for large sites with no search server.</sub> | 51 |  | <sub>Not tested</sub> |
+| 4 | <img src="https://avatars.githubusercontent.com/try0?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-toc-md](https://catalog.mkdocs-ng.org/plugins/mkdocs-toc-md/)**<br><sub>try0 · Mkdocs-toc-md is an MkDocs plugin that generates a toc (table of…</sub> | 2k | 5 | <sub>Not tested</sub> |
+| 5 | <img src="https://avatars.githubusercontent.com/zachhannum?s=40" width="20" height="20" alt="" align="top"> **[toc-sidebar](https://catalog.mkdocs-ng.org/plugins/mkdocs-toc-sidebar-plugin/)**<br><sub>zachhannum · An MkDocs plugin that allows users to add additional content to the…</sub> | 611 |  | <sub>Not tested</sub> |
 
-[All 8 in Search & tables of content →](https://catalog.mkdocs-ng.org/categories/search-toc/)
+[All 9 in Search & tables of content →](https://catalog.mkdocs-ng.org/categories/search-toc/)
+
+### SEO & social sharing
+
+| # | Project | Downloads | Used&nbsp;by | Works&nbsp;on |
+| ---: | --- | ---: | ---: | --- |
+| 1 | <img src="https://avatars.githubusercontent.com/prcr?s=40" width="20" height="20" alt="" align="top"> **[meta-descriptions](https://catalog.mkdocs-ng.org/plugins/mkdocs-meta-descriptions-plugin/)**<br><sub>prcr · Generate meta descriptions from the first paragraphs in your MkDocs…</sub> | 12k | 247 | ●●●●&nbsp;4/4 |
+| 2 | <img src="https://avatars.githubusercontent.com/mkdocs-publisher?s=40" width="20" height="20" alt="" align="top"> **[Publisher for MkDocs - social](https://catalog.mkdocs-ng.org/plugins/mkdocs-publisher_5/)**<br><sub>mkdocs-publisher · Social media sharing helper.</sub> | 13k | 24 | ●●●○&nbsp;3/4 |
+| 3 | <img src="https://avatars.githubusercontent.com/timmeinerzhagen?s=40" width="20" height="20" alt="" align="top"> **[meta-manager](https://catalog.mkdocs-ng.org/plugins/mkdocs-meta-manager/)**<br><sub>timmeinerzhagen · MkDocs plugin for managing meta tags across folders and files.</sub> | 74k | 10 | ●●●○&nbsp;3/4 |
+| 4 | <img src="https://avatars.githubusercontent.com/wilhelmer?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-add-teaser](https://catalog.mkdocs-ng.org/plugins/mkdocs-add-teaser/)**<br><sub>wilhelmer · An MkDocs plugin to customize the first paragraph of your pages, and…</sub> | 238 |  | <sub>Not tested</sub> |
+| 5 | <img src="https://avatars.githubusercontent.com/leonardehrenfried?s=40" width="20" height="20" alt="" align="top"> **[no-sitemap](https://catalog.mkdocs-ng.org/plugins/mkdocs-no-sitemap-plugin/)**<br><sub>leonardehrenfried · Disable MkDocs sitemap generation.</sub> | 1.5k | 16 | <sub>Not tested</sub> |
+
+[All 8 in SEO & social sharing →](https://catalog.mkdocs-ng.org/categories/seo-social/)
 
 ### Internationalization & localization
 
 | # | Project | Downloads | Used&nbsp;by | Works&nbsp;on |
 | ---: | --- | ---: | ---: | --- |
-| 1 | <img src="https://avatars.githubusercontent.com/ultrabug?s=40" width="20" height="20" alt="" align="top"> **[static-i18n](https://catalog.mkdocs-ng.org/plugins/mkdocs-static-i18n/)**<br><sub>ultrabug · MkDocs i18n plugin using static translation markdown files.</sub> | 451k | 2,444 | ●●●○&nbsp;3/4 |
-| 2 | <img src="https://avatars.githubusercontent.com/mondeja?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-mdpo](https://catalog.mkdocs-ng.org/plugins/mkdocs-mdpo-plugin/)**<br><sub>mondeja · Mkdocs translation plugin using PO files.</sub> | 141 |  | <sub>Not tested</sub> |
-| 3 | <img src="https://avatars.githubusercontent.com/sondregronas?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-google-translate](https://catalog.mkdocs-ng.org/plugins/mkdocs-google-translate/)**<br><sub>sondregronas · A mkdocs plugin to add relative paths to Google Translate queries.</sub> | 120 | 4 | <sub>Not tested</sub> |
-| 4 | <img src="https://avatars.githubusercontent.com/KemoPanzah?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-material-langly](https://catalog.mkdocs-ng.org/plugins/mkdocs-material-langly/)**<br><sub>KemoPanzah · Multilingual content for Material for MkDocs sites, with automatic…</sub> | 16 |  | <sub>Not tested</sub> |
-| 5 | <img src="https://avatars.githubusercontent.com/Aldo-f?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-autotranslate](https://catalog.mkdocs-ng.org/plugins/mkdocs-autotranslate/)**<br><sub>Aldo-f · Finds blog posts missing in a language tree and translates them with…</sub> | 21 |  | <sub>Not tested</sub> |
+| 1 | <img src="https://avatars.githubusercontent.com/ultrabug?s=40" width="20" height="20" alt="" align="top"> **[static-i18n](https://catalog.mkdocs-ng.org/plugins/mkdocs-static-i18n/)**<br><sub>ultrabug · MkDocs i18n plugin using static translation Markdown files.</sub> | 444k | 2,512 | ●●●○&nbsp;3/4 |
+| 2 | <img src="https://avatars.githubusercontent.com/mondeja?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-mdpo](https://catalog.mkdocs-ng.org/plugins/mkdocs-mdpo-plugin/)**<br><sub>mondeja · MkDocs translation plugin using PO files.</sub> | 215 |  | <sub>Not tested</sub> |
+| 3 |  **[mkdocs-i18n](https://catalog.mkdocs-ng.org/plugins/mkdocs-i18n/)**<br><sub>mkdocs-i18n · MkDocs i18n plugin.</sub> | 3k |  | <sub>Not tested</sub> |
+| 4 | <img src="https://avatars.githubusercontent.com/sondregronas?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-google-translate](https://catalog.mkdocs-ng.org/plugins/mkdocs-google-translate/)**<br><sub>sondregronas · A MkDocs plugin to add relative paths to Google Translate queries.</sub> | 146 | 5 | <sub>Not tested</sub> |
+| 5 | <img src="https://avatars.githubusercontent.com/KemoPanzah?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-material-langly](https://catalog.mkdocs-ng.org/plugins/mkdocs-material-langly/)**<br><sub>KemoPanzah · Multilingual content for Material for MkDocs sites, with automatic…</sub> | 36 |  | <sub>Not tested</sub> |
 
-[All 6 in Internationalization & localization →](https://catalog.mkdocs-ng.org/categories/i18n-l10n/)
+[All 7 in Internationalization & localization →](https://catalog.mkdocs-ng.org/categories/i18n-l10n/)
+
+### Others
+
+| # | Project | Downloads | Used&nbsp;by | Works&nbsp;on |
+| ---: | --- | ---: | ---: | --- |
+| 1 | <img src="https://avatars.githubusercontent.com/NASA-JPL-Teamtools-Studio?s=40" width="20" height="20" alt="" align="top"> **[tts-ci-cd](https://catalog.mkdocs-ng.org/plugins/tts-ci-cd/)**<br><sub>NASA-JPL-Teamtools-Studio · Common CI/CD tooling for JPL Teamtools Studio.</sub> | 1.5k |  | <sub>Not tested</sub> |
+| 2 | <img src="https://avatars.githubusercontent.com/Mara-Li?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-ezlinked-plugin](https://catalog.mkdocs-ng.org/plugins/mkdocs-ezlinked-plugin/)**<br><sub>Mara-Li · Plugin for MkDocs which enables easier linking between pages.</sub> | 2.6k |  | <sub>Not tested</sub> |
+| 3 | <img src="https://avatars.githubusercontent.com/provide-io?s=40" width="20" height="20" alt="" align="top"> **[provide-foundry](https://catalog.mkdocs-ng.org/plugins/provide-foundry/)**<br><sub>provide-io · Shared documentation infrastructure for provide.io ecosystem.</sub> | 49 |  | <sub>Not tested</sub> |
+| 4 | <img src="https://avatars.githubusercontent.com/ntt4?s=40" width="20" height="20" alt="" align="top"> **[mkdocs-timetoread-plugin](https://catalog.mkdocs-ng.org/plugins/mkdocs-timetoread-plugin/)**<br><sub>ntt4 · A lightweight estimated time to read generator for MkDocs.</sub> | 7.7k |  | <sub>Not tested</sub> |
+| 5 |  **[datamaestro](https://catalog.mkdocs-ng.org/plugins/datamaestro/)**<br><sub>Add your description here.</sub> | 975 |  | <sub>Not tested</sub> |
+
+[All 7 in Others →](https://catalog.mkdocs-ng.org/categories/other/)
 
 ## How the catalog works
 
-- **Ranked by real use.** A score from GitHub and PyPI data: stars, downloads, dependents, contributors and recent activity. Download trends come from [ClickPy](https://clickpy.clickhouse.com/).
-- **Built on every engine.** The 150 most used projects are built every week on MkDocs 1.6.1, MkDocs NG and ProperDocs; Zensical's support comes from its own docs. [Compatibility](https://catalog.mkdocs-ng.org/compatibility/)
+- **Ranked by real use.** A score from GitHub, GitLab, Codeberg and PyPI data: stars, downloads, dependents, contributors and recent activity. Download trends come from [ClickPy](https://clickpy.clickhouse.com/).
+- **Built on every engine.** The 151 most used projects are built every week on MkDocs 1.6.1, MkDocs NG and ProperDocs; Zensical's support comes from its own docs. [Compatibility](https://catalog.mkdocs-ng.org/compatibility/)
 - **Used by.** A weekly scan of public `mkdocs.yml` files on GitHub counts the sites that turn each project on. [Most used](https://catalog.mkdocs-ng.org/most-used/)
 - **Found automatically.** New MkDocs plugins and themes on PyPI are added every week; the data is refreshed every Thursday.
 
