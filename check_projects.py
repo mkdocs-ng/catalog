@@ -98,10 +98,10 @@ for project in projects:
     if name.lower() in seen_names:
         errors.append(f"Another project is already named {name!r}: names must be unique")
     seen_names.add(name.lower())
+    # A project without a category is listed under Others: CONTRIBUTING.md allows it,
+    # and the weekly discovery adds a project that way when it can't guess one.
     category = project.get("category")
-    if not category:
-        errors.append("Project must have a 'category:'")
-    elif category not in all_categories:
+    if category and category not in all_categories:
         errors.append(f"Unknown category: {category!r} - should be one of: {', '.join(all_categories)}")
     labels = project.get("labels", ())
     for label in labels:
