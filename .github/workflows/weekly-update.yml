@@ -97,13 +97,15 @@ jobs:
             cat "$RUNNER_TEMP/category-review.md" >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      - name: Fetch download trends and Zensical support
-        # data/trends.json (PyPI download history from ClickPy) and
-        # data/zensical.json (Zensical's plugin list) feed the website. If a
-        # source can't be reached, its file stays as it was.
+      - name: Fetch download trends, Zensical support and packaging facts
+        # data/trends.json (PyPI download history from ClickPy),
+        # data/zensical.json (Zensical's plugin list) and data/health.json
+        # (what each package's PyPI page says, for the health score) feed the
+        # website. If a source can't be reached, its file stays as it was.
         run: |
           python .github/scripts/fetch_trends.py
           python .github/scripts/fetch_zensical.py
+          python .github/scripts/fetch_health.py
 
       - name: Write the README and the weekly digest
         # The same top projects, numbers and words as the website.

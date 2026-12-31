@@ -13,13 +13,15 @@ next to the files from ``website/static/``:
 - ``badge/<name>.svg`` and ``.json``: rank badges for READMEs, and
   ``badge/<name>-usage.svg`` and ``.json``: "used by N repos" badges;
 - ``most-used.md``: what public MkDocs sites on GitHub turn on (``usage.py``);
+- ``health.md`` and ``badge/<name>-health.svg``: the health scores (``healthscore.py``);
 - ``ng-tested.md`` and the home page.
 
 It also reads ``data/``: ``trends.json`` (download history, from
 ``.github/scripts/fetch_trends.py``), ``compat.json`` (the weekly build test,
 from ``.github/scripts/compat_test.py``), ``zensical.json`` (from
 ``.github/scripts/fetch_zensical.py``), ``usage.json`` (from
-``.github/scripts/scan_usage.py``) and ``replacements.yaml``. Any of them
+``.github/scripts/scan_usage.py``), ``health.json`` (from
+``.github/scripts/fetch_health.py``) and ``replacements.yaml``. Any of them
 may be missing; the pages then leave that part out.
 
 The pages readers see (home, All projects, categories and project pages) are
@@ -52,6 +54,7 @@ import yaml
 
 import digest
 import guides
+import healthscore
 import readme
 import boards
 import storefront
@@ -349,6 +352,11 @@ def load():
                 "downloads": as_number(row.get("monthly_downloads", "")),
                 "dependents": as_number(row.get("dependent_project_count", "")),
                 "contributors": as_number(row.get("contributor_count", "")),
+                # For the health score (healthscore.py).
+                "recent_commits": as_number(row.get("recent_commit_count", "")),
+                "open_issues": as_number(row.get("open_issue_count", "")),
+                "closed_issues": as_number(row.get("closed_issue_count", "")),
+                "archived": {"True": True, "False": False}.get(row.get("archived", "")),
                 "rank": as_number(row.get("projectrank", "")),
                 "release": row.get("latest_stable_release_number", ""),
                 "release_date": as_date(row.get("latest_stable_release_published_at", "")),
@@ -625,7 +633,9 @@ def enrich(projects: list[dict], data_date: str, now: datetime, category_of) -> 
         if r:
             target = by_pypi.get(normalize(r.get("use", ""))) if r.get("use") else None
             p["replacement"] = {"project": target, "builtin": r.get("builtin", ""), "note": r.get("note", "")}
-    return {"trends": trends, "compat": compat, "zensical": zensical, "usage": used, "by_pypi": by_pypi}
+    scores = healthscore.enrich(projects, compat, sys.modules[__name__], now)
+    return {"trends": trends, "compat": compat, "zensical": zensical, "usage": used, "by_pypi": by_pypi,
+            "health": scores}
 
 
 def is_active(p: dict, now: datetime) -> bool:
@@ -745,6 +755,7 @@ def badge_section(p: dict) -> list[str]:
         "```",
         "",
         *usage.badge_lines(p, sys.modules[__name__]),
+        *healthscore.badge_lines(p, sys.modules[__name__]),
     ]
 
 
@@ -829,6 +840,7 @@ def project_page(p: dict, categories: dict, alternatives: list[dict], now: datet
         page += ["## Downloads", "", chart, "", summary + ".", ""]
 
     page += usage.section(p, meta["usage"], meta["by_pypi"], sys.modules[__name__])
+    page += healthscore.section(p, meta)
 
     facts = []
     if p["stars"]:
@@ -1144,6 +1156,10 @@ def main() -> None:
             p, categories, alternatives, g, meta, data_date, now, compares.get(p["slug"], [])))
     write_badges(projects)
     usage_badges = usage.write_badges(projects, sys.modules[__name__])
+    usage_badges += healthscore.write_badges(projects, g)
+    if meta["health"]["scored"]:
+        write("health.md", with_store(healthscore.page(projects, meta, g), "health.html"))
+        storefront.write("health.html", boards.health_page(projects, meta, g))
     if meta["usage"]:
         write("most-used.md", with_store(usage.page(projects, meta["usage"], meta["by_pypi"], g), "most-used.html"))
         storefront.write("most-used.html", boards.most_used_page(projects, meta["usage"], meta["by_pypi"], g))

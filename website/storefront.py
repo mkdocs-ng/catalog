@@ -20,6 +20,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 import guides
+import healthscore
 import usage
 
 STORE = Path(__file__).resolve().parent / "store"
@@ -51,6 +52,7 @@ ICON = {
     "external": '<path d="M9.5 2.5h4v4m0-4L7.5 8.5m-1-5h-3c-.6 0-1 .4-1 1v8c0 .6.4 1 1 1h8c.6 0 1-.4 1-1v-3"/>',
     "trophy": '<path d="M5 2.5h6v3.8a3 3 0 0 1-6 0Zm0 1H2.5v.8A2.2 2.2 0 0 0 5 6.5m6-3h2.5v.8A2.2 2.2 0 0 1 11 6.5M8 9.3v2.7m-2.5 1.5h5"/>',
     "filter": '<path d="M2.5 3.5h11M4.5 8h7m-5 4.5h3"/>',
+    "pulse": '<path d="M1.5 8.5h2.8l1.9-5 3.4 9.5 1.9-4.5h3"/>',
     "users": '<circle cx="6" cy="5.5" r="2.5"/><path d="M1.8 13.5c.4-2.3 2.1-3.7 4.2-3.7s3.8 1.4 4.2 3.7M10.5 3.2a2.5 2.5 0 0 1 0 4.6m1.6 2.3c1.1.6 1.9 1.8 2.1 3.4"/>',
 }
 GITHUB_PATH = (
@@ -310,7 +312,7 @@ def home(projects: list[dict], categories: dict, g, data_date: str, now: datetim
 <section class="cg-section cg-how">
   <div><h3>Ranked by real use</h3><p>A score from GitHub, GitLab, Codeberg and PyPI data: stars, downloads, dependents, contributors and recent activity. Download trends come from <a href="https://clickpy.clickhouse.com/">ClickPy</a>.</p></div>
   <div><h3>Built on every engine</h3><p>The {weekly} most used projects are built every week on MkDocs 1.6.1, MkDocs NG and ProperDocs; Zensical's support comes from its own docs. <a href="compatibility/">How it works</a></p></div>
-  <div><h3>Show your rank</h3><p>Every project page has README badges with its place in its category and how many MkDocs sites use it. Maintainers can <a href="https://github.com/mkdocs-ng/catalog/issues/new?template=06_claim-project.yml">claim their page</a> to add a note.</p></div>
+  <div><h3>For maintainers</h3><p>Every project page has a <a href="health/">health score</a> that says what would raise it, and README badges for its rank, its users and its health. Maintainers can <a href="https://github.com/mkdocs-ng/catalog/issues/new?template=06_claim-project.yml">claim their page</a> to add a note.</p></div>
 </section>
 """
 
@@ -401,6 +403,7 @@ def project_page(p: dict, categories: dict, alternatives: list[dict], g, meta: d
         stats.append(f'<span>{icon("star")}<b>{g.short_number(p["stars"])}</b> stars</span>')
     if p.get("usage"):
         stats.append(f'<span>{icon("users")}<a href="#used-by"><b>{usage.repos_text(p["usage"]["repos"], g)}</b></a> use it</span>')
+    stats.append(healthscore.stat(p, icon))
     flags = []
     if p["health"] == "unmaintained":
         flags.append('<span class="cg-flag cg-flag--warn">Unmaintained</span>')
@@ -464,6 +467,7 @@ def project_page(p: dict, categories: dict, alternatives: list[dict], g, meta: d
             summary += f", {change} compared with three months before"
         main.append(f'<section class="cg-panel" id="downloads"><h2>Downloads</h2>{chart}<p class="cg-small">{summary}.</p></section>')
     main.append(usage.panel(p, meta, g))
+    main.append(healthscore.panel(p, meta, icon))
 
     if alternatives:
         cards = "".join(card(a, categories, g, "../../", n, now, category=False) for n, a in enumerate(alternatives))
@@ -486,7 +490,7 @@ def project_page(p: dict, categories: dict, alternatives: list[dict], g, meta: d
         f'<p><img class="cg-badge" src="../../badge/{p["slug"]}.svg" alt="{e(alt)}" height="20"></p>'
         f'<div class="cg-cmd cg-cmd--wrap"><code>{e(md)}</code><button type="button" class="cg-copy" data-copy="{e(md)}" '
         f'aria-label="Copy the badge Markdown">{icon("copy")}{icon("check", "cg-copied")}</button></div>'
-        f'{usage.badge_html(p, g)}</section>'
+        f'{usage.badge_html(p, g)}{healthscore.badge_html(p, g, icon)}</section>'
     )
 
     # Sidebar
@@ -554,7 +558,7 @@ def project_page(p: dict, categories: dict, alternatives: list[dict], g, meta: d
     )
 
     tabs = [("setup", "Set up") if snippet else None, ("works-on", "Works on"), ("downloads", "Downloads") if chart else None,
-            ("used-by", "Used by") if p.get("usage") else None,
+            ("used-by", "Used by") if p.get("usage") else None, ("health", "Health") if p.get("hs") else None,
             ("alternatives", "Alternatives") if alternatives else None, ("badge", "Badge")]
     tabs_html = "".join(f'<a href="#{k}">{v}</a>' for k, v in filter(None, tabs))
 

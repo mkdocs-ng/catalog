@@ -7,6 +7,7 @@ the home page, category pages and project pages:
 
 - ``rising.html`` and ``most-used.html``: ranked lists;
 - ``compatibility.html``: the weekly build test, engine by engine;
+- ``health.html``: the health scores and how they are worked out;
 - ``best.html`` and ``best/<case>.html``: the use-case pages;
 - ``compare.html`` and ``compare/<a>-vs-<b>.html``: two projects side by side;
 - ``reports.html`` and ``reports/<period>.html``: monthly and yearly reports.
@@ -27,6 +28,7 @@ from dataclasses import dataclass
 from typing import Callable
 
 import guides
+import healthscore
 import storefront
 import usage
 from storefront import avatar, icon, owner, short_category
@@ -344,6 +346,88 @@ def compat_page(projects: list[dict], meta: dict, s: dict, g) -> str:
         + section("Rewritten in Zensical", f'<div class="cg-chiplinks">{chips}</div>' if chips else "",
                   lead="Zensical ships its own version of these, so they keep working without the original package.")
         + f'<div class="cg-section cg-section--board">{how}</div>'
+    )
+
+
+# Health -------------------------------------------------------------------------------
+
+
+def health_page(projects: list[dict], meta: dict, g) -> str:
+    h = meta["health"]
+    ctx = h["context"]
+    scored = healthscore.ranked(projects)
+    bands = {key: n for key, _, n in healthscore.distribution(projects)}
+    good, fair = healthscore.GRADES[0][0], healthscore.GRADES[1][0]
+
+    tiles = []
+    for key, name, total, rows in healthscore.reference(ctx):
+        question = next(q for k, _, q in healthscore.GROUPS if k == key)
+        items = "".join(
+            f'<li><span><b>{e(check)}</b><span>{inline(e(rule, quote=False))}</span></span><i>{points}</i></li>'
+            for check, points, rule in rows
+        )
+        tiles.append(f'<section class="cg-panel cg-hs-group" id="{key}"><h2>{e(name)}<i>{total} points</i></h2>'
+                     f'<p>{e(question)}</p><ul>{items}</ul></section>')
+
+    gaps = healthscore.common_gaps(projects)[:8]
+    gap_rows = "".join(
+        f'<li><span class="cg-hs-gap-name"><b>{e(c.name)}</b><span>{healthscore._inline(healthscore.TIPS[c.key])}</span></span>'
+        f'<span class="cg-hs-bar"><i style="width:{100 * n / of:.0f}%"></i></span>'
+        f'<span class="cg-hs-gap-n"><b>{round(100 * n / of)}%</b> {n} of {of}</span></li>'
+        for c, n, of in gaps
+    )
+
+    def score_cell(p: dict) -> str:
+        hs = p["hs"]
+        return f'<span class="cg-hs-num cg-hs--{hs["grade"]}" title="{hs["label"]}">{hs["score"]}</span>'
+
+    def group_cell(key: str):
+        def cell(p: dict) -> str:
+            earned, possible = p["hs"]["groups"][key]
+            if not possible:
+                return '<span class="cg-dim">–</span>'
+            return f'{earned}<small class="cg-dim">/{possible}</small>'
+        return cell
+
+    cols = [Col("Health", "64px", score_cell, "r")]
+    cols += [Col(name, "minmax(84px, 108px)", group_cell(key), "r x") for key, name, _ in healthscore.GROUPS]
+    rows = board(scored, cols, "../", sub=lambda p: category_line(p, g), search=True, numbered=False)
+
+    maintainers = [
+        "Your project's page lists every check under <b>Health score</b>: what was found and what would raise it.",
+        "The data is refreshed every Thursday, so a fix shows up within a week of your next release.",
+        f'A result that looks wrong is a bug here. <a href="{g.REPO}/issues/new/choose">Open an issue</a> and it gets fixed.',
+        "The score has a README badge, next to the rank badge at the end of each project page.",
+        'The same numbers are in <a href="../catalog.json">catalog.json</a>, under <code>health_score</code> and '
+        "<code>health_to_improve</code>.",
+    ]
+    return (
+        pagehead("Health scores",
+                 "A score from 0 to 100 for how well a project is looked after. The rank says how much a project is used; "
+                 "the health score looks only at what its maintainers decide, and each project page says what would raise it.",
+                 eyebrow=f"Updated every week · packaging data from {h['updated']}")
+        + kpis([(f"{len(scored)}", "projects scored"), (f"{h['median']}", "median score"),
+                (f"{bands['good']}", f"healthy, {good} and up"), (f"{bands['fair']}", f"fair, {fair} to {good - 1}"),
+                (f"{bands['low']}", f"need care, below {fair}")])
+        + f'<section class="cg-section cg-section--board" id="how-its-scored"><div class="cg-section-head"><h2>How it\'s scored</h2>'
+        f'<p>{sum(len(rows_) for _, _, _, rows_ in healthscore.reference(ctx))} checks, 100 points. A check that can\'t be '
+        f'judged for a project is left out; the score is the share of the points that apply.</p></div>'
+        f'<div class="cg-hs-groups-row">{"".join(tiles)}</div>'
+        + note(f"\"Current\" is read from the catalog itself: Python 3.{ctx['python']} is the newest version that at least "
+               f"{round(healthscore.PYTHON_SHARE * 100)}% of the projects with classifiers name, and MkDocs {e(ctx['mkdocs'])} "
+               f"is the version the weekly test builds on. A project with fewer than {healthscore.MIN_POINTS} points to "
+               "judge gets no score.")
+        + "</section>"
+        + section("What the catalog misses most",
+                  f'<div class="cg-panel"><ul class="cg-hs-gaps">{gap_rows}</ul></div>' if gap_rows else "",
+                  lead="The checks most projects lose points on. Each is a small change to pyproject.toml or the release workflow.",
+                  sid="most-missed")
+        + '<div class="cg-section cg-section--board"><section class="cg-panel cg-how-panel" id="for-maintainers">'
+        '<h2>For maintainers</h2><ul class="cg-steps cg-steps--plain">' + "".join(f"<li>{x}</li>" for x in maintainers)
+        + "</ul></section></div>"
+        + f'<section class="cg-section cg-section--board" id="all-scores"><div class="cg-section-head cg-section-head--tools">'
+        f'<h2>All scores</h2><p>{len(scored)} projects, most used first.</p>{filter_box("Filter projects")}</div>{rows}'
+        '<p class="cg-empty" data-empty hidden>No project matches.</p></section>'
     )
 
 

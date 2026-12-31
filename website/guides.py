@@ -507,6 +507,7 @@ def catalog_json(projects: list[dict], categories: dict, data_date: str, g) -> s
             "used_by_repos": p["usage"]["repos"] if p.get("usage") else None,
             "notable_users": [r for r, _ in p["usage"]["notable"]] if p.get("usage") else None,
             "usage_badge": f"{g.SITE_URL}badge/{p['slug']}-usage.svg" if p.get("usage") else None,
+            **g.healthscore.json_fields(p, g),
         })
     return json.dumps({
         "name": "MkDocs Catalog", "url": g.SITE_URL, "updated": data_date, "license": "CC-BY-SA-4.0",
