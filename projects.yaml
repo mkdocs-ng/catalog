@@ -3225,6 +3225,7 @@ projects:
   github_id: NASA-JPL-Teamtools-Studio/tts_ci_cd
   pypi_id: tts-ci-cd
   labels: [plugin]
+  category: versions-repos
 - name: mkdocs-cdoc
   mkdocs_plugin: cdoc
   github_id: pawelsikora/mkdocs-cdoc
@@ -3236,6 +3237,7 @@ projects:
   description: Add your description here
   pypi_id: datamaestro
   labels: [plugin]
+  category: api-docs
 - name: zensical-gradient-theme
   mkdocs_theme: gradient
   github_id: maxludden/zensical-gradient-theme
@@ -3260,6 +3262,7 @@ projects:
   github_id: provide-io/provide-foundry
   pypi_id: provide-foundry
   labels: [plugin]
+  category: links-refs
 - name: mkdocs-shadcn-lwq
   mkdocs_theme: shadcn-lwq
   mkdocs_plugin: [shadcn-lwq/autonumber, shadcn-lwq/excalidraw, shadcn-lwq/search]
@@ -3285,10 +3288,12 @@ projects:
   github_id: AKSW/mkrdf
   pypi_id: mkrdf
   labels: [plugin]
+  category: code-exec-templating
 - name: mkquartodocs
   mkdocs_plugin: mkquartodocs
   pypi_id: mkquartodocs
   labels: [plugin]
+  category: notebooks
 - name: mkdocs-izsam-search
   mkdocs_plugin: izsam-search
   description: MkDocs plugin to extend search functions
@@ -3404,11 +3409,13 @@ projects:
   pypi_id: mkdocs-ezlinked-plugin
   shadowed: [mkdocs_plugin]
   labels: [plugin]
+  category: links-refs
 - name: mkdocs-timetoread-plugin
   mkdocs_plugin: timetoread
   github_id: ntt4/mkdocs-timetoread-plugin
   pypi_id: mkdocs-timetoread-plugin
   labels: [plugin]
+  category: html-css
 - name: mkdocs-glossary-plugin
   mkdocs_plugin: mkdocs-glossary-plugin
   description: This plugin automatically turns specific words into links to specific pages.
