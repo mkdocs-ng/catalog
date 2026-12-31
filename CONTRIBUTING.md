@@ -68,7 +68,7 @@ Before opening an issue or pull request, please ensure that you adhere to the fo
 | Property | Description |
 | --- | --- |
 | `name` | **Required.** Name of the project, unique in the catalog. |
-| `category` | **Required.** One of the category IDs at the top of `projects.yaml`. |
+| `category` | One of the category IDs at the top of `projects.yaml`. Without it the project is listed under Others. |
 | `github_id` | The GitHub repository, e.g. `mkdocs-ng/mkdocs-sumi`. Stars, activity, releases and contributors come from it. |
 | `gitlab_id` | The GitLab.com repository, for projects that aren't on GitHub. For a self-hosted GitLab, Codeberg or another Forgejo, set `homepage` to the repository's page instead; its data is read from there. |
 | `pypi_id` | The package on [PyPI](https://pypi.org). Monthly downloads come from it. |
