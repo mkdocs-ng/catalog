@@ -28,9 +28,10 @@ from mkdocs.structure.pages import Page
 
 HIDDEN = ("plugins/", "best/", "compare/", "reports/")
 # Top-level order of the overview pages; anything else follows. ng-tested.md is
-# linked from compatibility.md and old links, but kept out of the nav.
+# linked from compatibility.md and old links, but kept out of the nav. health.md is
+# linked from every project page and the footer: a seventh entry doesn't fit the header.
 ORDER = ["index.md", "all.md", "best.md", "most-used.md", "rising.md", "compatibility.md", "reports.md"]
-UNLISTED = {"ng-tested.md", "compare.md"}
+UNLISTED = {"ng-tested.md", "compare.md", "health.md"}
 
 
 def _key(item) -> int:

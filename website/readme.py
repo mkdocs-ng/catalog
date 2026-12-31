@@ -157,17 +157,22 @@ def render(projects: list[dict], categories: dict, g, meta: dict, data_date: str
         f"[Compatibility]({SITE}compatibility/)",
         "- **Used by.** A weekly scan of public `mkdocs.yml` files on GitHub counts the sites that turn each "
         f"project on. [Most used]({SITE}most-used/)",
+        "- **Health score.** A score from 0 to 100 for how well each project is looked after: maintenance, "
+        "compatibility, packaging and security, with what would raise it. "
+        f"[How it's scored]({SITE}health/)",
         "- **Found automatically.** New MkDocs plugins and themes on PyPI are added every week; "
         "the data is refreshed every Thursday.",
         "",
         "## For maintainers",
         "",
-        "Every project page has README badges with the project's place in its category and how many MkDocs "
-        "sites use it. They update every week:",
+        "Every project page has a health score that lists what was found and what would raise it, and README "
+        "badges with the project's place in its category, how many MkDocs sites use it and its health. They "
+        "update every week:",
         "",
         "```markdown",
         f"[![MkDocs Catalog](https://catalog.mkdocs-ng.org/badge/<package>.svg)]({SITE}plugins/<package>/)",
         f"[![Used by](https://catalog.mkdocs-ng.org/badge/<package>-usage.svg)]({SITE}plugins/<package>/)",
+        f"[![Health](https://catalog.mkdocs-ng.org/badge/<package>-health.svg)]({SITE}plugins/<package>/#health)",
         "```",
         "",
         f"- **[Claim your project]({CLAIM})** to add a note from the maintainers to its page.",
@@ -176,7 +181,7 @@ def render(projects: list[dict], categories: dict, g, meta: dict, data_date: str
         "",
         "## Use the data",
         "",
-        f"- [catalog.json]({SITE}catalog.json): every project with its rank, downloads, usage and compatibility.",
+        f"- [catalog.json]({SITE}catalog.json): every project with its rank, downloads, usage, compatibility and health score.",
         f"- [llms.txt]({SITE}llms.txt) and [llms-full.txt]({SITE}llms-full.txt): the website as Markdown, for AI "
         "assistants.",
         f"- [history/](history/): a CSV of every weekly update since 2022, and [releases]({REPO}/releases) with "

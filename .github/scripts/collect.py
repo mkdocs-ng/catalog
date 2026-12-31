@@ -79,6 +79,8 @@ COLUMNS = [
     # Added 2026-12 for projects that aren't on GitHub: their repository on
     # another forge (GitLab's stays in gitlab_url) and an avatar for the cards.
     "source_url", "avatar_url",
+    # Added 2027-01 for the health score: True or False for a GitHub repository.
+    "archived",
 ]
 
 # Licenses the ranking knows (best-of-generator's list); "warning" ones score one point less.
@@ -99,7 +101,7 @@ SEMVER = re.compile(
 )
 
 REPO_FIELDS = """
-    name nameWithOwner description url homepageUrl createdAt updatedAt pushedAt
+    name nameWithOwner description url homepageUrl createdAt updatedAt pushedAt isArchived
     licenseInfo { spdxId }
     stargazerCount
     pullRequests { totalCount }
@@ -224,7 +226,7 @@ def github_rest(github_id: str, token: str, since: str) -> dict | None:
         "url": repo.get("html_url"), "homepageUrl": repo.get("homepage"), "createdAt": repo.get("created_at"),
         "pushedAt": repo.get("pushed_at"), "licenseInfo": {"spdxId": (repo.get("license") or {}).get("spdx_id")},
         "stargazerCount": repo.get("stargazers_count"), "forks": {"totalCount": repo.get("forks_count")},
-        "watchers": {"totalCount": repo.get("subscribers_count")},
+        "watchers": {"totalCount": repo.get("subscribers_count")}, "isArchived": repo.get("archived"),
     }
     branch = repo.get("default_branch")
     if branch:
@@ -290,6 +292,8 @@ def apply_github(p: dict, info: dict, now: datetime) -> None:
                        ("open_issue_count", "openIssues"), ("closed_issue_count", "closedIssues")]:
         keep_max(p, field, (info.get(key) or {}).get("totalCount") or None)
     keep_max(p, "star_count", info.get("stargazerCount") or None)
+    if info.get("isArchived") is not None:
+        p["archived"] = bool(info["isArchived"])
 
     releases = (info.get("releases") or {}).get("nodes") or []
     first_release, asset_downloads = None, 0
